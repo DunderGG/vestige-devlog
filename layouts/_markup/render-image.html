@@ -1,0 +1,12 @@
+{{- /* Screenshots in a post's folder are resized to at most 1600 px wide WebP; the original stays in Git only. A caption comes from the image title: ![alt](shot.png "Caption"). */ -}}
+{{- $img := .Page.Resources.Get .Destination }}
+{{- if $img }}
+  {{- $out := $img }}
+  {{- if gt $img.Width 1600 }}{{ $out = $img.Resize "1600x webp" }}{{ else }}{{ $out = $img.Process "webp" }}{{ end }}
+<figure>
+  <a href="{{ $out.RelPermalink }}"><img src="{{ $out.RelPermalink }}" width="{{ $out.Width }}" height="{{ $out.Height }}" alt="{{ .PlainText }}" loading="lazy"></a>
+  {{- with .Title }}<figcaption>{{ . }}</figcaption>{{ end }}
+</figure>
+{{- else }}
+  {{- errorf "Image %q not found in the folder of %s" .Destination .Page.File.Path }}
+{{- end }}

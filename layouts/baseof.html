@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="{{ site.LanguageCode }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#141821">
+  {{- $title := cond .IsHome site.Title (printf "%s | %s" .Title site.Title) }}
+  {{- $desc := cond .IsHome site.Params.description (.Description | default .Summary | plainify | truncate 160) }}
+  <title>{{ $title }}</title>
+  <meta name="description" content="{{ $desc }}">
+  <meta name="author" content="{{ site.Params.author }}">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <link rel="canonical" href="{{ .Permalink }}">
+  <meta property="og:title" content="{{ $title }}">
+  <meta property="og:description" content="{{ $desc }}">
+  <meta property="og:url" content="{{ .Permalink }}">
+  <meta property="og:site_name" content="{{ site.Title }}">
+  <meta property="og:type" content="{{ cond .IsPage "article" "website" }}">
+  {{- with partial "cover.html" . }}
+  {{- $og := .Process "fill 1200x630 Center jpg q85" }}
+  <meta property="og:image" content="{{ $og.Permalink }}">
+  <meta name="twitter:card" content="summary_large_image">
+  {{- end }}
+  {{- with site.Home.OutputFormats.Get "rss" }}
+  <link rel="alternate" type="application/rss+xml" title="{{ site.Title }}" href="{{ .Permalink }}">
+  {{- end }}
+  <link rel="icon" href="/img/favicon.ico" sizes="any">
+  <link rel="preload" href="/Poppins/Poppins-Regular.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+  {{- $css := resources.Get "css/main.css" | minify | fingerprint }}
+  <link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
+</head>
+<body>
+  <main class="page">
+    <header class="panel site-header">
+      <a class="back" href="{{ site.Params.home }}">&larr; dunder.gg</a>
+      <h1><a href="{{ site.Home.RelPermalink }}">Project Vestige</a></h1>
+      <p class="tagline">Devlog of an open-source farming life sim in a world run by robots</p>
+      <nav class="tabs" aria-label="Devlog">
+        <a class="tab{{ if .IsHome }} active{{ end }}" href="{{ site.Home.RelPermalink }}">Posts</a>
+        <a class="tab" href="{{ site.Params.repo }}" rel="noopener">GitHub</a>
+        {{- with site.Home.OutputFormats.Get "rss" }}
+        <a class="tab" href="{{ .RelPermalink }}">RSS</a>
+        {{- end }}
+      </nav>
+    </header>
+    {{ block "main" . }}{{ end }}
+  </main>
+  <footer class="site-footer">
+    <p>Crafted by robots, verified by humans.</p>
+    <p>&copy; {{ now.Year }} {{ site.Params.author }} &bull; <a href="{{ site.Params.home }}">dunder.gg</a></p>
+  </footer>
+</body>
+</html>

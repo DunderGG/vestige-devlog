@@ -1,0 +1,5 @@
+{{- /* The post's cover image: the image named in front matter "cover", else the first image in the post's folder. Returns nothing when there is none. */ -}}
+{{- $img := "" }}
+{{- with .Params.cover }}{{ $img = $.Resources.Get . }}{{ end }}
+{{- if not $img }}{{ $img = .Resources.GetMatch "*.{png,jpg,jpeg,webp}" }}{{ end }}
+{{- return $img }}

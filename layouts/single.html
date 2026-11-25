@@ -1,0 +1,14 @@
+{{ define "main" }}
+<article class="panel post">
+  <h2>{{ .Title }}</h2>
+  <p class="meta"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 January 2006" }}</time></p>
+  <div class="content">
+    {{ .Content }}
+  </div>
+</article>
+<nav class="panel post-nav" aria-label="More posts">
+  {{- with .PrevInSection }}<a href="{{ .RelPermalink }}">&larr; {{ .Title }}</a>{{ end }}
+  <a href="{{ site.Home.RelPermalink }}">All posts</a>
+  {{- with .NextInSection }}<a href="{{ .RelPermalink }}">{{ .Title }} &rarr;</a>{{ end }}
+</nav>
+{{ end }}
