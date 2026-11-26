@@ -5,6 +5,15 @@
   <div class="content">
     {{ .Content }}
   </div>
+  {{- $lines := site.Data.signoffs }}
+  {{- $line := .Params.signoff }}
+  {{- if and (not $line) $lines }}
+    {{- $posts := (where site.RegularPages "Section" "posts").ByDate }}
+    {{- $i := 0 }}
+    {{- range $n, $p := $posts }}{{ if eq $p $ }}{{ $i = $n }}{{ end }}{{ end }}
+    {{- $line = index $lines (mod $i (len $lines)) }}
+  {{- end }}
+  <p class="signoff">{{ with $line }}{{ . }}<br>{{ end }}<span class="signature">DunderGG</span></p>
 </article>
 <nav class="panel post-nav" aria-label="More posts">
   {{- with .PrevInSection }}<a href="{{ .RelPermalink }}">&larr; {{ .Title }}</a>{{ end }}

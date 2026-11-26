@@ -1,0 +1,12 @@
+# Sign-off lines shown under each post, above "DunderGG". Posts take them in turn by date,
+# so two posts in a row never share one. A post can pick a line itself with front matter
+# `signoff: "..."`. Add new lines at the end; every line here is one the maintainer approved.
+- "Keep the soil wet and the robots friendly."
+- "Water the crops. Wave at the robots."
+- "Keep your water clean and your robots cheerful."
+- "Mind the radiation. Thank the robots."
+- "Stay hydrated. The robots don't have to."
+- "Don't drink from the ditch, and be nice to the robots."
+- "Keep the Geiger counter quiet and the robots on your side."
+- "Plant something. The robots are watching."
+- "Wake early, water the crops, be polite to the machines."

@@ -114,6 +114,9 @@ figcaption { margin-top: 6px; color: var(--muted); font-size: 0.85rem; text-alig
 .content code { padding: 1px 5px; border-radius: 4px; background: rgba(255, 255, 255, 0.08); font-size: 0.9em; }
 .content blockquote { margin: 1em 0; padding-left: 14px; border-left: 3px solid var(--accent); color: var(--muted); }
 
+.signoff { margin: 2em 0 0; font-style: italic; color: var(--muted); }
+.signature { font-style: normal; font-weight: 500; color: var(--text); }
+
 .post-nav { display: flex; justify-content: space-between; gap: 12px; font-size: 0.9rem; }
 
 .site-footer {
