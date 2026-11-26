@@ -27,6 +27,10 @@ The game is an early prototype with placeholder art. Until there is a playable b
 
 Good material: a clear before-and-after, a short clip of something working, a lesson learned, a tool or technique others can use (the game is open source, so code and approach are shareable). Weak material: "worked on refactoring", roadmaps, logos, concept art, "please wishlist".
 
+## Voice
+
+Follow the "Sound like a person" section of `vestige-devlog-editor.md` in every draft. Short posts make AI tells stand out even more: no hype words, no emoji walls, no "excited to share".
+
 ## Each round
 
 1. Read the approved post (`content/posts/<date>-<slug>/index.md`, with `draft: false`) and its images.
