@@ -12,7 +12,7 @@ The game itself, its code, art and design documents live in the [ProjectVestige]
 
 ## How it's built
 
-- [Hugo](https://gohugo.io/) turns the Markdown posts into a static site, with a small custom layout in [`layouts/`](layouts/) styled to match [dunder.gg](https://dunder.gg/).
+- [Hugo](https://gohugo.io/) turns the Markdown posts into a static site, with a small custom layout in [`layouts/`](layouts/) over a dawn landscape drawn in the game's palette.
 - A [GitHub Actions workflow](.github/workflows/deploy.yml) builds the site on every push to `main` and uploads it over FTPS.
 - Posts are drafted by AI agents from the game's change history and edited and approved by a human before they go out. Crafted by robots, verified by humans.
 

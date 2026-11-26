@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#141821">
+  <meta name="theme-color" content="#1c1f2b">
   {{- $title := cond .IsHome site.Title (printf "%s | %s" .Title site.Title) }}
   {{- $desc := cond .IsHome site.Params.description (.Description | default .Summary | plainify | truncate 160) }}
   <title>{{ $title }}</title>
@@ -25,21 +25,26 @@
   <link rel="alternate" type="application/rss+xml" title="{{ site.Title }}" href="{{ .Permalink }}">
   {{- end }}
   <link rel="icon" href="/img/favicon.ico" sizes="any">
-  <link rel="preload" href="/Poppins/Poppins-Regular.woff2" as="font" type="font/woff2" crossorigin="anonymous">
   {{- $css := resources.Get "css/main.css" | minify | fingerprint }}
   <link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
 </head>
 <body>
+  {{- $bg := resources.Get "img/bg-dawn.svg" | minify | fingerprint }}
+  <div class="backdrop" style="background-image: url('{{ $bg.RelPermalink }}')" aria-hidden="true"></div>
   <main class="page">
-    <header class="panel site-header">
-      <a class="back" href="{{ site.Params.home }}">&larr; dunder.gg</a>
+    <a class="home-link" href="{{ site.Params.home }}">&larr; dunder.gg</a>
+    <header class="site-header">
+      <div class="kicker">Devlog</div>
       <h1><a href="{{ site.Home.RelPermalink }}">Project Vestige</a></h1>
-      <p class="tagline">Devlog of an open-source farming life sim in a world run by robots</p>
-      <nav class="tabs" aria-label="Devlog">
-        <a class="tab{{ if .IsHome }} active{{ end }}" href="{{ site.Home.RelPermalink }}">Posts</a>
-        <a class="tab" href="{{ site.Params.repo }}" rel="noopener">GitHub</a>
+      <p class="tagline">An open-source farming life sim in a world run by robots</p>
+      <nav class="site-nav" aria-label="Devlog">
+        <a href="{{ site.Home.RelPermalink }}"{{ if or .IsHome (eq .Section "posts") }} aria-current="page"{{ end }}>Posts</a>
+        {{- with site.GetPage "/about" }}
+        <a href="{{ .RelPermalink }}"{{ if eq $.RelPermalink .RelPermalink }} aria-current="page"{{ end }}>About the game</a>
+        {{- end }}
+        <a class="external" href="{{ site.Params.repo }}" rel="noopener">Source code</a>
         {{- with site.Home.OutputFormats.Get "rss" }}
-        <a class="tab" href="{{ .RelPermalink }}">RSS</a>
+        <a href="{{ .RelPermalink }}">RSS</a>
         {{- end }}
       </nav>
     </header>

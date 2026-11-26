@@ -21,7 +21,8 @@ Screenshots: drop them in the post's folder as PNG or JPEG, any size. Write `![W
 | Path | What |
 |---|---|
 | `content/posts/` | The posts, one folder each |
-| `layouts/`, `assets/css/main.css` | The page layout and style (matches dunder.gg) |
+| `layouts/`, `assets/css/main.css`, `assets/img/` | The page layout, style and background |
+| `content/about/` | The "About the game" page |
 | `.github/workflows/deploy.yml` | Build and upload |
 | `.claude/agents/` | The devlog editor and promoter agents |
 | `promotion/` | Sites, their rules, and the log of posts elsewhere |

@@ -1,15 +1,16 @@
-/* Matches dunder.gg: dark panels with a red glow over a blurred photo. Fonts and the background come from the main site, so nothing is copied. */
-@font-face { font-family: Poppins; src: url("/Poppins/Poppins-Regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }
-@font-face { font-family: Poppins; src: url("/Poppins/Poppins-Medium.woff2") format("woff2"); font-weight: 500; font-display: swap; }
-@font-face { font-family: Poppins; src: url("/Poppins/Poppins-Bold.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+/* Dark panels over a dawn landscape drawn in the game's palette (assets/img/bg-dawn.svg).
+   Colours come from the game's prop palette: teal paint, brass, dark metal. The game's water blue
+   and contamination pink are left out on purpose: in the game they mean something.
+   System fonts only, so nothing is loaded from another site and there is no font licence to track. */
 
 :root {
-	--accent: #e60032;
-	--panel: rgba(8, 10, 12, 0.85);
-	--line: rgba(255, 255, 255, 0.12);
-	--text: #f1f3f5;
-	--muted: rgba(255, 255, 255, 0.6);
-	--glow: 0 0 10px rgba(0, 0, 0, 0.6), 0 0 22px rgba(230, 0, 50, 0.28);
+	--teal: #2f7f7a;
+	--brass: #d9b77e;
+	--panel: rgba(22, 24, 28, 0.95);
+	--line: rgba(176, 141, 87, 0.35);
+	--text: #efe9df;
+	--muted: #b9ad9c;
+	--sky: #1c1f2b;
 }
 
 * { box-sizing: border-box; }
@@ -21,82 +22,91 @@ body {
 	min-height: 100vh;
 	display: flex;
 	flex-direction: column;
-	font-family: Poppins, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+	font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 	line-height: 1.65;
 	color: var(--text);
-	background-color: #0e1215;
+	background-color: var(--sky);
 }
 
-body::before {
-	content: "";
+/* The landscape stays put while the posts scroll over it; its horizon sits at the bottom. */
+.backdrop {
 	position: fixed;
 	inset: 0;
 	height: 100lvh;
-	background: url("/img/backgrounds-blurred/sunlight.webp") center / cover no-repeat;
+	background: center bottom / cover no-repeat;
 	z-index: -1;
 }
 
-@media (orientation: portrait) {
-	body::before { background-image: url("/img/backgrounds-blurred/sunlight-portrait.webp"); }
-}
-
-a { color: #fff; text-decoration-color: rgba(230, 0, 50, 0.7); text-underline-offset: 3px; }
-a:hover { color: #ffd6de; }
-a:focus-visible { outline: 2px solid rgba(230, 0, 50, 0.8); outline-offset: 3px; }
+a { color: var(--text); text-decoration-color: rgba(217, 183, 126, 0.7); text-underline-offset: 3px; }
+a:hover { color: #fff; text-decoration-color: var(--brass); }
+a:focus-visible { outline: 2px solid var(--brass); outline-offset: 3px; }
 
 .page {
+	position: relative;
 	flex-grow: 1;
 	width: 100%;
-	max-width: 780px;
+	max-width: 760px;
 	margin: 0 auto;
 	padding: 16px;
 }
 
+.home-link {
+	position: absolute;
+	left: 16px;
+	top: 12px;
+	font-size: 0.8rem;
+	color: #e8dccb;
+	text-decoration: none;
+	opacity: 0.85;
+}
+
+.site-header {
+	padding: 36px 8px 28px;
+	text-align: center;
+	text-shadow: 0 2px 12px rgba(0, 0, 0, 0.5);
+}
+
+.kicker { font-size: 0.75rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--brass); }
+.site-header h1 { margin: 4px 0 6px; font-size: 2.4rem; line-height: 1.2; letter-spacing: 0.02em; }
+.site-header h1 a { text-decoration: none; }
+.tagline { margin: 0 0 18px; color: #e8dccb; }
+
+/* Plain links, not tabs: only Posts and About are pages of this site, and the link that leaves it says so. */
+.site-nav {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 6px 22px;
+	font-size: 0.92rem;
+}
+
+.site-nav a {
+	padding-bottom: 3px;
+	border-bottom: 2px solid transparent;
+	color: #f3e7d3;
+	text-decoration: none;
+	white-space: nowrap;
+}
+
+.site-nav a[aria-current="page"], .site-nav a:hover { border-color: var(--brass); }
+.external::after { content: " \2197"; font-size: 0.8em; opacity: 0.7; }
+
 .panel {
 	background-color: var(--panel);
 	border: 1px solid var(--line);
-	border-radius: 5px;
-	box-shadow: var(--glow);
+	border-top: 3px solid var(--teal);
+	border-radius: 6px;
+	box-shadow: 0 8px 30px rgba(0, 0, 0, 0.45);
 	padding: 20px 24px;
-	margin-bottom: 16px;
+	margin-bottom: 18px;
 }
 
-.site-header { position: relative; text-align: center; }
-.site-header h1 { margin: 8px 0 0; font-size: 1.6rem; font-weight: 700; }
-.site-header h1 a { text-decoration: none; }
-.tagline { margin: 0 0 16px; color: var(--muted); font-size: 0.9rem; }
-.back { position: absolute; left: 16px; top: 12px; font-size: 0.8rem; color: var(--muted); text-decoration: none; }
-
-.tabs {
-	display: flex;
-	gap: 6px;
-	padding: 5px;
-	border: 1px solid var(--line);
-	border-radius: 30px;
-}
-
-.tab {
-	flex: 1;
-	padding: 8px 4px;
-	border: 1px solid transparent;
-	border-radius: 24px;
-	color: var(--muted);
-	font-size: 0.9rem;
-	font-weight: 500;
-	text-decoration: none;
-}
-
-.tab.active, .tab:hover {
-	background-color: rgba(230, 0, 50, 0.2);
-	border-color: rgba(230, 0, 50, 0.5);
-	color: #fff;
-}
-
-h2 { margin: 0 0 4px; font-size: 1.35rem; line-height: 1.3; }
+h2 { margin: 0 0 2px; font-size: 1.35rem; line-height: 1.3; }
 h2 a { text-decoration: none; }
 .content h2, .content h3 { margin: 1.6em 0 0.4em; font-size: 1.1rem; }
-.meta { margin: 0 0 12px; color: var(--muted); font-size: 0.85rem; }
-.more { font-size: 0.9rem; }
+.meta { margin: 0 0 10px; color: var(--brass); font-size: 0.82rem; letter-spacing: 0.05em; }
+.more { color: var(--brass); font-size: 0.9rem; text-decoration: none; }
+.more:hover { color: #fff; }
 
 .cover {
 	display: block;
@@ -104,7 +114,7 @@ h2 a { text-decoration: none; }
 	max-width: none;
 	height: auto;
 	margin: -20px -24px 16px;
-	border-radius: 5px 5px 0 0;
+	border-radius: 3px 3px 0 0;
 }
 
 figure { margin: 1.4em 0; }
@@ -112,24 +122,32 @@ figure img { display: block; width: 100%; height: auto; border: 1px solid var(--
 figcaption { margin-top: 6px; color: var(--muted); font-size: 0.85rem; text-align: center; }
 
 .content code { padding: 1px 5px; border-radius: 4px; background: rgba(255, 255, 255, 0.08); font-size: 0.9em; }
-.content blockquote { margin: 1em 0; padding-left: 14px; border-left: 3px solid var(--accent); color: var(--muted); }
+.content blockquote { margin: 1em 0; padding-left: 14px; border-left: 3px solid var(--teal); color: var(--muted); }
 
 .signoff { margin: 2em 0 0; font-style: italic; color: var(--muted); }
-.signature { font-style: normal; font-weight: 500; color: var(--text); }
+.signature { font-style: normal; font-weight: 600; color: var(--text); }
 
 .post-nav { display: flex; justify-content: space-between; gap: 12px; font-size: 0.9rem; }
 
 .site-footer {
-	padding: 8px 16px 24px;
+	padding: 8px 16px 28px;
 	text-align: center;
-	color: var(--muted);
+	color: #d8cbb8;
 	font-size: 0.85rem;
+	text-shadow: 0 1px 6px #000;
 }
 
 .site-footer p { margin: 0; }
 
 @media (max-width: 520px) {
+	.site-header { padding-top: 20px; }
+	.site-header h1 { font-size: 1.9rem; }
+	.site-nav { gap: 6px 14px; font-size: 0.88rem; }
+	.home-link { position: static; display: block; }
 	.panel { padding: 16px; }
 	.cover { width: calc(100% + 32px); margin: -16px -16px 12px; }
-	.back { position: static; display: block; text-align: left; }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+	.panel { background-color: #16181c; }
 }
