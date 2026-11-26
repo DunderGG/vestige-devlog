@@ -1,27 +1,23 @@
 # Project Vestige devlog
 
-The news page of [Project Vestige](https://github.com/DunderGG/ProjectVestige), live at **https://dunder.gg/vestige-devlog/**.
+News from the development of **[Project Vestige](https://github.com/DunderGG/ProjectVestige)**, an open-source cozy farming life sim in a retro-futuristic world run by robots, made by one developer in Unreal Engine 5.
 
-## How a post gets out
+📰 **Read it at [dunder.gg/vestige-devlog](https://dunder.gg/vestige-devlog/)**, or follow the [RSS feed](https://dunder.gg/vestige-devlog/index.xml).
 
-1. Once a week, the `vestige-devlog-editor` agent drafts a post from the game's commits since the last one: `content/posts/<date>-<slug>/index.md`, with `draft: true`, plus screenshots in the same folder.
-2. You read and edit it. To preview, run `hugo server -D -F` and open http://localhost:1313/vestige-devlog/.
-3. To publish, delete the `draft: true` line, commit and push. GitHub Actions builds the site and uploads it to Inleed over FTPS (see the Actions tab). A post dated in the future waits until a push after that date.
+## What's here
 
-Screenshots: drop them in the post's folder as PNG or JPEG, any size. Write `![What the picture shows](shot.png "Caption")` in the text. The site makes 1600 px WebP copies, and only those get uploaded.
+This repository is the source of the devlog site. A new post comes out about once a week, showing what changed in the game: new features, screenshots and what's still rough. Each post is a Markdown file in [`content/posts/`](content/posts/), with its screenshots next to it.
 
-## Setup (once)
+The game itself, its code, art and design documents live in the [ProjectVestige](https://github.com/DunderGG/ProjectVestige) repository.
 
-- Repository secrets (Settings > Secrets and variables > Actions): `FTP_SERVER`, `FTP_USERNAME`, `FTP_PASSWORD`, for the FTP account that only reaches the `vestige-devlog` folder.
-- Optional, for previews: `winget install Hugo.Hugo.Extended`.
+## How it's built
 
-## Where things are
+- [Hugo](https://gohugo.io/) turns the Markdown posts into a static site, with a small custom layout in [`layouts/`](layouts/) styled to match [dunder.gg](https://dunder.gg/).
+- A [GitHub Actions workflow](.github/workflows/deploy.yml) builds the site on every push to `main` and uploads it over FTPS.
+- Posts are drafted by AI agents from the game's change history and edited and approved by a human before they go out. Crafted by robots, verified by humans.
 
-| Path | What |
-|---|---|
-| `content/posts/` | The posts, one folder each |
-| `layouts/`, `assets/css/main.css` | The page layout and style (matches dunder.gg) |
-| `.github/workflows/deploy.yml` | Build and upload |
-| `.claude/agents/` | The devlog editor and promoter agents |
-| `promotion/` | Sites, their rules, and the log of posts elsewhere |
-| `inbox/` | Screenshots you want used in the next post |
+To preview the site locally, install Hugo (extended) and run `hugo server`, then open http://localhost:1313/vestige-devlog/.
+
+## Feedback
+
+Spotted a mistake in a post? Open an issue here. Questions or ideas about the game itself belong in the [game's repository](https://github.com/DunderGG/ProjectVestige/issues).
