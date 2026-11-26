@@ -39,4 +39,4 @@ Most of it, to be honest. The farm is a test field, the shop is boxes and the to
 
 ## Next
 
-Next up: the first conversations.
+Next time: the farm's first conversations.
