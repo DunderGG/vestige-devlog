@@ -21,3 +21,9 @@ To preview the site locally, install Hugo (extended) and run `hugo server`, then
 ## Feedback
 
 Spotted a mistake in a post? Open an issue here. Questions or ideas about the game itself belong in the [game's repository](https://github.com/DunderGG/ProjectVestige/issues).
+
+## License
+
+The posts, screenshots and site code in this repository are licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) (full text in [`LICENSE`](LICENSE)). Please credit "DunderGG / Project Vestige devlog".
+
+The game itself is licensed separately; see the game repository's [LICENSING.md](https://github.com/DunderGG/ProjectVestige/blob/main/LICENSING.md).
