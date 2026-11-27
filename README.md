@@ -26,4 +26,6 @@ Spotted a mistake in a post? Open an issue here. Questions or ideas about the ga
 
 The posts, screenshots and site code in this repository are licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) (full text in [`LICENSE`](LICENSE)). Please credit "DunderGG / Project Vestige devlog".
 
+The handwriting font on the postcards, [Caveat](https://github.com/googlefonts/caveat) by The Caveat Project Authors, is under the [SIL Open Font License 1.1](static/fonts/Caveat-OFL.txt), not CC BY-NC-SA.
+
 The game itself is licensed separately; see the game repository's [LICENSING.md](https://github.com/DunderGG/ProjectVestige/blob/main/LICENSING.md).

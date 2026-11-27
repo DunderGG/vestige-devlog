@@ -1,7 +1,8 @@
 /* Dark panels over a dawn landscape drawn in the game's palette (assets/img/bg-dawn.svg).
    Colours come from the game's prop palette: teal paint, brass, dark metal. The game's water blue
    and contamination pink are left out on purpose: in the game they mean something.
-   System fonts only, so nothing is loaded from another site and there is no font licence to track. */
+   System fonts for the site, so nothing is loaded from another site. The one exception is the
+   postcard's handwriting, Caveat, served from this site with its licence in static/fonts/. */
 
 :root {
 	--teal: #2f7f7a;
@@ -127,27 +128,54 @@ figcaption { margin-top: 6px; color: var(--muted); font-size: 0.85rem; text-alig
 .signoff { margin: 2em 0 0; font-style: italic; color: var(--muted); }
 .signature { font-style: normal; font-weight: 600; color: var(--text); }
 
-/* An optional piece of fiction from the game's world under some posts (front matter `inworld`).
-   It sits on a paper card, inset from the post, so it never reads as the post's own voice. */
-.inworld-rule { margin: 2em 0 1.4em; border: 0; border-top: 1px solid var(--line); }
+/* Caveat, a handwriting font (SIL Open Font License 1.1, static/fonts/Caveat-OFL.txt), only for the postcard. */
+@font-face { font-family: "Caveat"; src: url("../fonts/caveat-500.woff2") format("woff2"); font-weight: 500; font-display: swap; }
 
-.inworld {
-	margin: 0 12px 6px;
-	padding: 16px 20px 14px;
-	background-color: #e9dfcc;
+/* An optional piece of fiction from the game's world under some posts (front matter `inworld`),
+   drawn as a postcard: message on the left, stamp, postmark and empty address lines on the right.
+   It sits below the sign-off on cream card, so it never reads as the post's own voice. */
+.inworld-rule { margin: 2em 0 1.2em; border: 0; border-top: 1px solid var(--line); }
+
+.inworld { margin: 0 8px 10px; }
+.inworld-header { margin: 0 0 10px; font-style: italic; font-size: 0.85rem; color: var(--muted); text-align: center; }
+
+.postcard {
+	display: grid;
+	grid-template-columns: 1fr 1px 38%;
+	gap: 0 20px;
+	min-height: 220px;
+	padding: 18px 20px 16px 22px;
 	color: #2b2721;
-	border: 1px solid #c9b48f;
-	border-left: 4px solid var(--teal);
-	border-radius: 3px;
-	box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
-	font-size: 0.95rem;
-	line-height: 1.6;
+	background-color: #efe5d1;
+	background-image:
+		radial-gradient(circle at 18% 22%, rgba(255, 255, 255, 0.5), transparent 55%),
+		radial-gradient(circle at 85% 90%, rgba(150, 120, 80, 0.16), transparent 50%),
+		repeating-linear-gradient(0deg, rgba(120, 95, 60, 0.035) 0 1px, transparent 1px 3px);
+	border-radius: 4px;
+	box-shadow: 0 1px 0 rgba(255, 255, 255, 0.5) inset, 0 10px 24px rgba(0, 0, 0, 0.45), 0 2px 4px rgba(0, 0, 0, 0.3);
+	transform: rotate(-0.8deg);
 }
 
-.inworld-header { margin: 0 0 10px; font-style: italic; font-size: 0.82rem; color: #6b5a40; }
-.inworld-text p { margin: 0 0 0.7em; }
-.inworld-text a { color: #2b2721; }
-.inworld-stamp { margin: 10px 0 0; font-style: italic; font-size: 0.85rem; color: #6b5a40; text-align: right; }
+/* The divider between message and address, as on a real card. */
+.postcard::before {
+	content: "";
+	grid-column: 2;
+	grid-row: 1;
+	background: rgba(60, 58, 90, 0.35);
+	margin: 6px 0;
+}
+
+.pc-message { grid-column: 1; grid-row: 1; font-family: Caveat, "Segoe Print", "Bradley Hand", cursive; font-weight: 500; font-size: 1.3rem; line-height: 1.45; color: #24304a; }
+.inworld-text p { margin: 0 0 0.6em; }
+.inworld-text a { color: inherit; }
+.inworld-stamp { margin: 8px 0 0; font-size: 1.1rem; color: #4a4f6a; }
+
+.pc-address { grid-column: 3; grid-row: 1; display: flex; flex-direction: column; justify-content: flex-start; }
+.pc-franking { position: relative; height: 92px; margin-bottom: 26px; }
+.pc-stamp { position: absolute; right: 0; top: 0; filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.25)); }
+.pc-postmark { position: absolute; right: 30px; top: 30px; transform: rotate(-12deg); }
+/* Address lines left empty: the card has no address. */
+.pc-line { display: block; height: 0; margin: 0 0 26px; border-bottom: 1px solid rgba(60, 58, 90, 0.35); }
 
 .post-nav { display: flex; justify-content: space-between; gap: 12px; font-size: 0.9rem; }
 
@@ -168,7 +196,13 @@ figcaption { margin-top: 6px; color: var(--muted); font-size: 0.85rem; text-alig
 	.home-link { position: static; display: block; }
 	.panel { padding: 16px; }
 	.cover { width: calc(100% + 32px); margin: -16px -16px 12px; }
-	.inworld { margin: 0 0 6px; padding: 14px 16px 12px; }
+	.inworld { margin: 0 0 10px; }
+	.postcard { grid-template-columns: 1fr; padding: 14px 16px; min-height: 0; transform: rotate(-0.5deg); }
+	.postcard::before { display: none; }
+	.pc-address { grid-row: 1; grid-column: 1; display: block; }
+	.pc-franking { height: 80px; margin: 0 0 4px; }
+	.pc-line { display: none; }
+	.pc-message { grid-row: 2; }
 }
 
 @media (prefers-reduced-transparency: reduce) {

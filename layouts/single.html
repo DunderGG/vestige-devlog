@@ -18,8 +18,16 @@
   <hr class="inworld-rule">
   <aside class="inworld" aria-label="A piece of fiction from the game's world">
     {{- with .header }}<p class="inworld-header">{{ . }}</p>{{ end }}
-    {{- with .text }}<div class="inworld-text">{{ . | markdownify }}</div>{{ end }}
-    {{- with .stamp }}<p class="inworld-stamp">{{ . }}</p>{{ end }}
+    <div class="postcard">
+      <div class="pc-message">
+        {{- with .text }}<div class="inworld-text">{{ . | markdownify }}</div>{{ end }}
+        {{- with .stamp }}<p class="inworld-stamp">{{ . }}</p>{{ end }}
+      </div>
+      <div class="pc-address" aria-hidden="true">
+        {{ partial "postcard-stamp.html" . }}
+        <span class="pc-line"></span><span class="pc-line"></span><span class="pc-line"></span>
+      </div>
+    </div>
   </aside>
   {{- end }}
 </article>
