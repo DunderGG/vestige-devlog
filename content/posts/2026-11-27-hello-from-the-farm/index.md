@@ -17,7 +17,7 @@ inworld:
     Sure-Sprout. Because a garden should look like it's trying.
 
     Small print: growth visible from standard kitchen-window height only.
-  stamp: "07:10. Haze, light wind."
+  stamp: "Spring catalogue, page 12."
 ---
 
 I thought my cabbage wasn't growing. I planted it, watered it and slept, four nights in a row, and every morning it looked the same as the day I put it in. The potato next to it had only just changed for the first time.
