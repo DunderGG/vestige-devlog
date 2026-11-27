@@ -13,13 +13,13 @@ In-world pieces: about one post in four (irregular, never two in a row, never an
 
 ```yaml
 inworld:
-  header: "From the world of the game: ..."
+  header: "A postcard with no address, held at the post office for collection."
   text: |
     A few short lines, in Markdown.
   stamp: "18:20. Haze thinning."
 ```
 
-The devlog editor never writes these. The writer (`../ProjectVestige/.claude/agents/vestige-writer.md`) writes each one under the rules in `../ProjectVestige/Docs/Spoilers/Devlog.md`, and you approve each piece before it goes out. For now they are unnamed postcards; other in-world voices (old ads, notices, other people in the world) may alternate with them, and radio transmissions may come later, once the game has voices. Without the field, nothing is shown.
+The `header` is a short in-world description of what the piece is, with no label saying it is fiction: the card styling under the sign-off already sets it apart. The devlog editor never writes these. The writer (`../ProjectVestige/.claude/agents/vestige-writer.md`) writes each one under the rules in `../ProjectVestige/Docs/Spoilers/Devlog.md`, and you approve each piece before it goes out. For now they are unnamed postcards; other in-world voices (old ads, notices, other people in the world) may alternate with them, and radio transmissions may come later, once the game has voices. Without the field, nothing is shown.
 
 Screenshots: drop them in the post's folder as PNG or JPEG, any size. Write `![What the picture shows](shot.png "Caption")` in the text. The site makes 1600 px WebP copies, and only those get uploaded.
 
