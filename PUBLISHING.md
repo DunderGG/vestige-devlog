@@ -9,17 +9,18 @@ How posts get from a draft to dunder.gg. For the maintainer and the agents.
 3. You read and edit it. To preview, run `hugo server -D -F` and open http://localhost:1313/vestige-devlog/.
 4. To publish, delete the `draft: true` line, commit and push. GitHub Actions builds the site and uploads it to Inleed over FTPS (see the Actions tab; the upload uses `lftp`). A post dated in the future waits until a push after that date.
 
-In-world pieces: about one post in four (irregular, never two in a row, never announced as a series) ends with a short piece of fiction from the game's world, set in the post's front matter:
+In-world pieces: every post (never announced as a series) ends with a short piece of fiction from the game's world, set in the post's front matter:
 
 ```yaml
 inworld:
+  kind: postcard  # or notice (an ad, notice or sign) or transmission; postcard when left out
   header: "A postcard with no address, held at the post office for collection."
   text: |
     A few short lines, in Markdown.
   stamp: "18:20. Haze thinning."
 ```
 
-The `header` is a short in-world description of what the piece is, with no label saying it is fiction: the card styling under the sign-off already sets it apart. The devlog editor never writes these. The writer (`../ProjectVestige/.claude/agents/vestige-writer.md`) writes each one under the rules in `../ProjectVestige/Docs/Spoilers/Devlog.md`, and you approve each piece before it goes out. For now they are unnamed postcards; other in-world voices (old ads, notices, other people in the world) may alternate with them, and radio transmissions may come later, once the game has voices. Without the field, nothing is shown.
+The `header` is a short in-world description of what the piece is, with no label saying it is fiction: the card styling under the sign-off already sets it apart. The devlog editor never writes these. The writer (`../ProjectVestige/.claude/agents/vestige-writer.md`) writes each one under the rules in `../ProjectVestige/Docs/Spoilers/Devlog.md`, and you approve each piece before it goes out. The voice changes from post to post: unsigned postcards, old ads, notices, short intercepted transmissions, and characters the game already shows. A piece never names or introduces anyone a player hasn't met yet; an unseen writer or speaker stays unnamed and unexplained. Without the field, nothing is shown.
 
 Screenshots: drop them in the post's folder as PNG or JPEG, any size. Write `![What the picture shows](shot.png "Caption")` in the text. The site makes 1600 px WebP copies, and only those get uploaded.
 

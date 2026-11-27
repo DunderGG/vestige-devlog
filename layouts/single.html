@@ -18,6 +18,8 @@
   <hr class="inworld-rule">
   <aside class="inworld" aria-label="A piece of fiction from the game's world">
     {{- with .header }}<p class="inworld-header">{{ . }}</p>{{ end }}
+    {{- $kind := .kind | default "postcard" }}
+    {{- if eq $kind "postcard" }}
     <div class="postcard">
       <div class="pc-message">
         {{- with .text }}<div class="inworld-text">{{ . | markdownify }}</div>{{ end }}
@@ -28,6 +30,12 @@
         <span class="pc-line"></span><span class="pc-line"></span><span class="pc-line"></span>
       </div>
     </div>
+    {{- else }}
+    <div class="inworld-{{ $kind }}">
+      {{- with .text }}<div class="inworld-text">{{ . | markdownify }}</div>{{ end }}
+      {{- with .stamp }}<p class="inworld-stamp">{{ . }}</p>{{ end }}
+    </div>
+    {{- end }}
   </aside>
   {{- end }}
 </article>
