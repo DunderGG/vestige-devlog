@@ -14,6 +14,14 @@
     {{- $line = index $lines (mod $i (len $lines)) }}
   {{- end }}
   <p class="signoff">{{ with $line }}{{ . }}<br>{{ end }}<span class="signature">DunderGG</span></p>
+  {{- with .Params.inworld }}
+  <hr class="inworld-rule">
+  <aside class="inworld" aria-label="A piece of fiction from the game's world">
+    {{- with .header }}<p class="inworld-header">{{ . }}</p>{{ end }}
+    {{- with .text }}<div class="inworld-text">{{ . | markdownify }}</div>{{ end }}
+    {{- with .stamp }}<p class="inworld-stamp">{{ . }}</p>{{ end }}
+  </aside>
+  {{- end }}
 </article>
 <nav class="panel post-nav" aria-label="More posts">
   {{- with .PrevInSection }}<a href="{{ .RelPermalink }}">&larr; {{ .Title }}</a>{{ end }}
