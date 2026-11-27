@@ -10,13 +10,13 @@ inworld:
   text: |
     Worried your cabbage isn't growing? Stop worrying!
 
-    Every Sure-Sprout seed is grown to be seen: bigger leaves, sooner, guaranteed.
+    Every Sure-Sprout seed is grown to be seen: bigger leaves, sooner, guaranteed.*
 
     Your home robot can check the rows each morning, so you never have to.
 
     Sure-Sprout. Because a garden should look like it's trying.
 
-    Small print: growth visible from standard kitchen-window height only.
+    *Growth visible from standard kitchen-window height only.
   stamp: "Spring catalogue, page 12."
 ---
 
