@@ -32,7 +32,7 @@
   {{- $bg := resources.Get "img/bg-dawn.svg" | minify | fingerprint }}
   <div class="backdrop" style="background-image: url('{{ $bg.RelPermalink }}')" aria-hidden="true"></div>
   <main class="page">
-    <a class="home-link" href="{{ site.Params.home }}">&larr; dunder.gg</a>
+    <a class="home-link" href="{{ site.Params.homeSkills }}">&larr; dunder.gg</a>
     <header class="site-header">
       <div class="kicker">Devlog</div>
       <h1><a href="{{ site.Home.RelPermalink }}">Project Vestige</a></h1>
