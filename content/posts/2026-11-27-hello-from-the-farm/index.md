@@ -1,7 +1,6 @@
 ---
 title: "Hello from the farm"
 date: 2026-11-27
-draft: true
 covers_until: "2026-11-24 23:59"
 description: "What Project Vestige is, and what you can already do on the farm."
 cover: "turnips.jpg"
