@@ -7,7 +7,7 @@ enableRobotsTXT = false
   description = "News from the development of Project Vestige, an open-source farming life sim in a world run by robots."
   author = "David Bennehag"
   repo = "https://github.com/DunderGG/ProjectVestige"
-  home = "https://dunder.gg/"
+  home = "https://dunder.gg/#skills"
 
 [outputs]
   home = ["html", "rss"]
