@@ -2,6 +2,9 @@
 
 News from the development of **[Project Vestige](https://github.com/DunderGG/ProjectVestige)**, an open-source cozy farming life sim in a retro-futuristic world run by robots, made by one developer in Unreal Engine 5.
 
+> [!CAUTION]
+> **Story spoilers in this repository.** The devlog site is spoiler-free, but its source here is not. The posts' front matter and the agents' instructions carry notes about the story and its characters, and they point into the game's spoiler documents. If you want to find out the story by playing, read the posts on the [site](https://dunder.gg/vestige-devlog/) and stop reading this repository here.
+
 📰 **Read it at [dunder.gg/vestige-devlog](https://dunder.gg/vestige-devlog/)**, or follow the [RSS feed](https://dunder.gg/vestige-devlog/index.xml).
 
 ## What's here
