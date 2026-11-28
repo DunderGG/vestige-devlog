@@ -10,9 +10,9 @@ inworld:
   text: |
     Put in a row of turnips behind the house where I'm staying. Nobody asked me to. I just wanted to.
 
-    The ground is mostly stones. Took two days to clear it.
+    The ground is mostly stones. Took two days to clear it. First one's up now, a bit crooked.
 
-    First one's up now, a bit crooked. Nobody else lives on this road, just weeds and empty windows.
+    Nobody else lives on this road, just weeds and empty windows.
 
     The robot at the corner still sweeps it every morning. It swept round my bucket today and kept going.
   stamp: "07:10. Haze, ground still wet."
