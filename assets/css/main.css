@@ -180,7 +180,7 @@ figcaption { margin-top: 6px; color: var(--muted); font-size: 0.85rem; text-alig
 /* Address lines left empty: the card has no address. */
 .pc-line { display: block; height: 0; margin: 0 0 26px; border-bottom: 1px solid rgba(60, 58, 90, 0.35); }
 
-/* Paper textures: static/img/paper-*.jpg from ambientCG (CC0), see static/img/paper-textures-CREDITS.txt. */
+/* Paper textures: static/img/paper-*.jpg from ambientCG (CC0), see CREDITS.md. */
 
 /* kind: notice. A printed sheet (an old ad, a notice, a sign) left pinned up for decades: yellowed, water-stained,
    faded print, a folded-down corner and a rusty tack. */
