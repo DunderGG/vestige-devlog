@@ -7,12 +7,14 @@ cover: "first-blender-art.png"
 inworld:
   header: "A postcard with no address, held at the post office for collection."
   text: |
-    Planted a row of turnips behind the place I'm staying. Nobody asked me to, which is most of the reason.
+    Put in a row of turnips behind the house where I'm staying. Nobody asked me to. I just wanted to.
 
-    The first one came up lopsided. I'm told that's normal for a first one. I asked twice, to be sure.
+    The ground is mostly stones. Took two days to clear it.
 
-    I'm keeping it anyway.
-  stamp: "18:20. Haze thinning."
+    First one's up now, a bit crooked. Nobody else lives on this road, just weeds and empty windows.
+
+    The robot at the corner still sweeps it every morning. It swept round my bucket today and kept going.
+  stamp: "07:10. Haze, ground still wet."
 ---
 
 *Written later, in late November, looking back at the first two weeks.*
