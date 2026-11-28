@@ -68,6 +68,10 @@ Readers spot AI-written text quickly and stop trusting it. Write the way a tired
 
 When the draft is done, say in your reply that it needs the writer's check. The main session then has the writer (the role in `../ProjectVestige/.claude/agents/vestige-writer.md`) read the draft against `../ProjectVestige/Docs/Spoilers/`. The writer only lists problems: anything that gives away a secret or hints at one, contradicts the lore, or uses a working name as if it were final. It doesn't rewrite your text. You fix what it finds, and the maintainer sees its findings with the draft.
 
+## The in-world piece
+
+Every post ends with a short piece of fiction from the game's world, in the `inworld` front matter field (see `PUBLISHING.md`). You never write, edit or suggest it, and you never read `../ProjectVestige/Docs/Spoilers/` for it: the main session has the writer write it. Before writing, the writer reads the sheet of the voice it picks (`../ProjectVestige/Docs/Spoilers/Characters/`, or the doc of the brand or place behind a printed piece) and the earlier pieces in that voice, which the command in `PUBLISHING.md` lists, and it sets `inworld.voice` to that voice: the character's name in lower case, or the brand or source of a printed piece (`sure-sprout`). The site never shows `voice`. When a draft already has an `inworld` block, leave it and its `voice` exactly as they are, never mention the voice in the post, and don't put a voice in the post's file or image names.
+
 ## Screenshots
 
 - First check the screenshots this week's agents already took in `../ProjectVestige/Saved/AgentWork/*/`, and the ones the maintainer put in the devlog repository's `inbox/` folder.

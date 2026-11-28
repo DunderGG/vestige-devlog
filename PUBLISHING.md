@@ -13,6 +13,7 @@ In-world pieces: every post (never announced as a series) ends with a short piec
 
 ```yaml
 inworld:
+  voice: who-wrote-it  # never shown on the site, see below
   kind: postcard  # or notice (an ad, notice or sign) or transmission; postcard when left out
   header: "A postcard with no address, held at the post office for collection."
   text: |
@@ -23,6 +24,14 @@ inworld:
 The `stamp` is a 24-hour time and the weather on a postcard or a transmission; on a notice it is the printed thing's own small line instead (a catalogue page, a print code), never a time.
 
 The `header` is a short in-world description of what the piece is, with no label saying it is fiction: the card styling under the sign-off already sets it apart. The devlog editor never writes these. The writer (`../ProjectVestige/.claude/agents/vestige-writer.md`) writes each one under the rules in `../ProjectVestige/Docs/Spoilers/Devlog.md`, and you approve each piece before it goes out. The voice changes from post to post: unsigned postcards, old ads, notices, short intercepted transmissions, and characters the game already shows. A piece never names or introduces anyone a player hasn't met yet; an unseen writer or speaker stays unnamed and unexplained. Without the field, nothing is shown.
+
+The `voice` says who wrote the piece: the character's name in lower case, or, for a printed piece with no character behind it, the brand or source that printed it (`sure-sprout`). It is for you and the agents only, to keep each voice consistent and to make sure two posts in a row don't share one. The writer sets it and reads that voice's sheet in `../ProjectVestige/Docs/Spoilers/` before writing. No layout reads it, so it is never on the site, in the RSS feed or in the page metadata (checked on 2026-11-28 by building with and without it: the output was identical). It is visible on GitHub, since this repository is public; the sheets it points to are public in the game repository too. To list the pieces by voice, run this in the repository folder (PowerShell):
+
+```powershell
+Select-String -Path content\posts\*\index.md -Pattern '^\s+voice:\s*(\S+)' | ForEach-Object { '{0,-14} {1}' -f $_.Matches[0].Groups[1].Value, (Split-Path (Split-Path $_.Path) -Leaf) } | Sort-Object
+```
+
+or in Git Bash: `grep -H '^  voice:' content/posts/*/index.md | sed -E 's#^content/posts/([^/]+)/index\.md: +voice: *([^[:space:]]+).*#\2 \1#' | sort`. If a layout ever uses `.Params.inworld` as a whole (`jsonify`, a loop over its keys, a JSON output format), check again that `voice` stays out.
 
 Screenshots: drop them in the post's folder as PNG or JPEG, any size. Write `![What the picture shows](shot.png "Caption")` in the text. The site makes 1600 px WebP copies, and only those get uploaded.
 
