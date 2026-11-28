@@ -12,9 +12,7 @@ inworld:
 
     The ground is mostly stones. Took two days to clear it. First one's up now, a bit crooked.
 
-    Nobody else lives on this road, just weeds and empty windows.
-
-    The robot at the corner still sweeps it every morning. It swept round my bucket today and kept going.
+    Nobody else lives on this road, just weeds and empty windows. The robot at the corner still sweeps it every morning. It swept round my bucket today and kept going.
   stamp: "07:10. Haze, ground still wet."
 ---
 
