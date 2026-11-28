@@ -1,0 +1,10 @@
+Paper textures for the devlog's in-world pieces
+
+paper-ad.jpg        made from "Paper 005" by ambientCG (https://ambientcg.com/view?id=Paper005)
+paper-postcard.jpg  made from "Paper 006" by ambientCG (https://ambientcg.com/view?id=Paper006)
+
+Both are released under CC0 1.0 Universal (public domain): https://docs.ambientcg.com/license/
+For the devlog, the colour map was combined with the normal map's shading and turned into a light,
+warm detail map that the stylesheet multiplies over the paper colour.
+
+paper-blotch.svg is drawn for the devlog with an SVG noise filter.

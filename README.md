@@ -28,4 +28,6 @@ The posts, screenshots and site code in this repository are licensed under [CC B
 
 The handwriting font on the postcards, [Caveat](https://github.com/googlefonts/caveat) by The Caveat Project Authors, is under the [SIL Open Font License 1.1](static/fonts/Caveat-OFL.txt), not CC BY-NC-SA.
 
+The paper textures under the in-world pieces are made from [Paper 005](https://ambientcg.com/view?id=Paper005) and [Paper 006](https://ambientcg.com/view?id=Paper006) by [ambientCG](https://ambientcg.com), released under [CC0 1.0](https://docs.ambientcg.com/license/) (details in [`static/img/paper-textures-CREDITS.txt`](static/img/paper-textures-CREDITS.txt)).
+
 The game itself is licensed separately; see the game repository's [LICENSING.md](https://github.com/DunderGG/ProjectVestige/blob/main/LICENSING.md).
