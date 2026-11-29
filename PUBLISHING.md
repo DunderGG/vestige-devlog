@@ -50,4 +50,4 @@ Screenshots: drop them in the post's folder as PNG or JPEG, any size. Write `![W
 | `.github/workflows/deploy.yml` | Build and upload |
 | `.claude/agents/` | The devlog editor and promoter agents |
 | `promotion/` | Sites, their rules, and the log of posts elsewhere |
-| `inbox/` | Screenshots you want used in the next post |
+| `inbox/` | Screenshots for the next post: game sessions drop `<date>-<slug>.png` with a `.txt` caption beside it; a caption's second line `Spoiler: ...` means the shot can't be used as it is |
