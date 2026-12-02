@@ -80,7 +80,7 @@ Every post ends with a short piece of fiction from the game's world, in the `inw
 
 ## Sound clips
 
-- Use a clip only when the post is about a sound worth hearing on its own (ambience, music); a short effect means little without the action it goes with. At most one or two per post, each with a caption saying what you hear.
+- Use a clip only when the post is about a sound worth hearing on its own (ambience, music, a character's voice line); a short effect means little without the action it goes with. At most one or two per post, each with a caption saying what you hear.
 - Take them from `inbox/` (`<date>-<slug>.mp3` with a `.txt` caption, put there by game sessions). Leave out any whose caption has a `Spoiler:` line. Don't make or record clips yourself; ask the maintainer for one you wanted but couldn't get.
 - Copy the clip into the post's folder and write `{{< audio src="clip.mp3" caption="What you hear" >}}` on its own line (format and size limits in `PUBLISHING.md`).
 
