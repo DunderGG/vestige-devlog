@@ -1,0 +1,17 @@
+{{- /* A sound clip from the post's folder, played by the browser's own player: {{< audio src="clip.mp3" caption="What you hear" >}}. MP3 only, as every browser plays it; the caption is required, since a player alone says nothing to a reader who can't or won't play it. */ -}}
+{{- $src := .Get "src" }}
+{{- $caption := .Get "caption" }}
+{{- $clip := "" }}
+{{- with $src }}{{ $clip = $.Page.Resources.Get . }}{{ end }}
+{{- if not $clip }}
+  {{- errorf "Audio %q not found in the folder of %s" $src .Page.File.Path }}
+{{- else if ne $clip.MediaType.Type "audio/mpeg" }}
+  {{- errorf "Audio %q in %s is %s; use an MP3" $src .Page.File.Path $clip.MediaType.Type }}
+{{- else if not $caption }}
+  {{- errorf "Audio %q in %s needs a caption" $src .Page.File.Path }}
+{{- else }}
+<figure class="audio">
+  <audio controls preload="none" src="{{ $clip.RelPermalink }}"><a href="{{ $clip.RelPermalink }}">{{ $caption }}</a></audio>
+  <figcaption>{{ $caption }}</figcaption>
+</figure>
+{{- end }}

@@ -35,6 +35,8 @@ or in Git Bash: `grep -H '^  voice:' content/posts/*/index.md | sed -E 's#^conte
 
 Screenshots: drop them in the post's folder as PNG or JPEG, any size. Write `![What the picture shows](shot.png "Caption")` in the text. The site makes 1600 px WebP copies, and only those get uploaded.
 
+Sound clips: drop an MP3 in the post's folder and write `{{< audio src="clip.mp3" caption="What you hear" >}}` on its own line. The browser's own player plays it; the caption is required, and the build stops on a missing file, a missing caption or a file that isn't MP3. Keep a clip to 5 to 20 seconds at 128 kbps (under about 350 KB), loudness about -16 LUFS with peaks under -1 dBTP; with FFmpeg: `ffmpeg -i in.wav -t 20 -af "afade=t=out:st=18:d=2,loudnorm=I=-16:TP=-1" -ar 44100 -c:a libmp3lame -b:a 128k clip.mp3`. A clip works best when it is worth hearing on its own (ambience, music); a short effect means little without the action it goes with. RSS readers usually don't show the player.
+
 ## Setup (once)
 
 - Repository secrets (Settings > Secrets and variables > Actions): `FTP_SERVER` (`ns7.inleed.net`, the name on Inleed's certificate), `FTP_USERNAME` and `FTP_PASSWORD`, for the FTP account that only reaches the `vestige-devlog` folder.
@@ -50,4 +52,4 @@ Screenshots: drop them in the post's folder as PNG or JPEG, any size. Write `![W
 | `.github/workflows/deploy.yml` | Build and upload |
 | `.claude/agents/` | The devlog editor and promoter agents |
 | `promotion/` | Sites, their rules, and the log of posts elsewhere |
-| `inbox/` | Screenshots for the next post: game sessions drop `<date>-<slug>.png` with a `.txt` caption beside it; a caption's second line `Spoiler: ...` means the shot can't be used as it is |
+| `inbox/` | Screenshots and sound clips for the next post: game sessions drop `<date>-<slug>.png` or `<date>-<slug>.mp3` with a `.txt` caption beside it; a caption's second line `Spoiler: ...` means the shot or clip can't be used as it is |

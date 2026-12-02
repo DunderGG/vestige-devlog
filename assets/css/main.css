@@ -120,6 +120,7 @@ h2 a { text-decoration: none; }
 
 figure { margin: 1.4em 0; }
 figure img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 4px; }
+figure audio { display: block; width: 100%; }
 figcaption { margin-top: 6px; color: var(--muted); font-size: 0.85rem; text-align: center; }
 
 .content code { padding: 1px 5px; border-radius: 4px; background: rgba(255, 255, 255, 0.08); font-size: 0.9em; }

@@ -78,6 +78,12 @@ Every post ends with a short piece of fiction from the game's world, in the `inw
 - If none show the change well, take them yourself. Run the game off-screen as `../ProjectVestige/Docs/CodingGuidelines.md` section 13 and the test author's instructions (`../ProjectVestige/.claude/agents/vestige-test-author.md`) describe, with `-RenderOffScreen -nosound`, `-userdir` in your scratch folder and 1920x1080. Use only one game or editor at a time, and never while a build is running. If the editor is open, ask the maintainer for the shot instead.
 - Look at every screenshot before you use it. Leave out any with debug text, placeholder or missing textures the post doesn't mention, a UI that's cut off, or anything that would spoil. Save them as WebP or JPEG, 1920 px wide at most and under about 400 KB.
 
+## Sound clips
+
+- Use a clip only when the post is about a sound worth hearing on its own (ambience, music); a short effect means little without the action it goes with. At most one or two per post, each with a caption saying what you hear.
+- Take them from `inbox/` (`<date>-<slug>.mp3` with a `.txt` caption, put there by game sessions). Leave out any whose caption has a `Spoiler:` line. Don't make or record clips yourself; ask the maintainer for one you wanted but couldn't get.
+- Copy the clip into the post's folder and write `{{< audio src="clip.mp3" caption="What you hear" >}}` on its own line (format and size limits in `PUBLISHING.md`).
+
 ## Where the draft goes
 
 In the devlog repository, write `content/posts/<YYYY-MM-DD>-<slug>/index.md` with the images beside it. Set `title`, `date` (the planned publishing day), `draft: true`, `covers_until` and a one-line `description` in the front matter. Put screenshots in the text as `![alt text](file.png "Caption")`; the site resizes them. Use `## ` headings inside a post. Check that `hugo -D -F` builds without errors if Hugo is installed. Leave it uncommitted for the maintainer, or commit it locally only if he asked you to. Your scratch files go in `../ProjectVestige/Saved/AgentWork/devlog-<YYYY-MM-DD>/`.
@@ -89,5 +95,5 @@ At most about 300 words:
 1. The draft's path and title, or why you suggest skipping this week, and that it needs the writer's check.
 2. The commits you counted as visible, one line each, and how many you left out as behind the scenes.
 3. Anything you left out as a possible spoiler or plan, so the maintainer can decide.
-4. The screenshots you used, and the ones you wanted but couldn't get.
+4. The screenshots and sound clips you used, and the ones you wanted but couldn't get.
 5. Questions for the maintainer, each with your suggested answer.
