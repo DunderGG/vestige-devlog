@@ -28,7 +28,7 @@ All of it is open source [on GitHub](https://github.com/DunderGG/ProjectVestige)
 
 ## Why I'm making it
 
-This is my first game, and I wanted to learn what making one really takes by building a whole one, start to finish, where anyone can watch. A farming game fits that well: the daily loop is small enough to get working early, and there's always one more thing to grow out of it. What keeps me at it is the picture at its centre: a patch of green coming back in a world that gave up on it, looked after by machines that never stopped doing their jobs.
+This is my first game, and I'm making it in the open, so anyone can see how it's put together and who, or what, does the work. What keeps me at it is the picture at its centre: a patch of green coming back in a world that gave up on it, looked after by machines that never stopped doing their jobs, and a person waking up to find out how much is still theirs to decide.
 
 ## What you'll find here
 
