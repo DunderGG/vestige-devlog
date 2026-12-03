@@ -26,6 +26,10 @@ Me, DunderGG. There's no studio and no team, though not every hand on it is a hu
 
 All of it is open source [on GitHub](https://github.com/DunderGG/ProjectVestige): the code, the art, the design documents, the setup of the tools that help me write and review it, and a written note on why each decision went the way it did (the story notes are in there too, so watch for spoilers). If you have Unreal Engine, you can build it and play it yourself. It's built with mods in mind, though it doesn't support them yet.
 
+## Why I'm making it
+
+This is my first game, and I wanted to learn what making one really takes by building a whole one, start to finish, where anyone can watch. A farming game fits that well: the daily loop is small enough to get working early, and there's always one more thing to grow out of it. What keeps me at it is the picture at its centre: a patch of green coming back in a world that gave up on it, looked after by machines that never stopped doing their jobs.
+
 ## What you'll find here
 
 About one post a week on what changed. Mostly that means what broke, what I tried instead and what I'm still unsure about. The pictures are of the game itself, screenshots or renders of its own models, never paintings of how it might look one day.
