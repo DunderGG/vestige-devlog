@@ -2,7 +2,7 @@
 title: "About the game"
 description: "Project Vestige is a farming game set long after a war, in a world the robots kept running. What it is, who's making it and what you'll find here."
 layout: "about"
-cover: "farm-at-night.jpg"
+cover: "the-farm.jpg"
 # Not a post: keep it out of the post list and the RSS feed.
 build:
   list: never
@@ -10,7 +10,7 @@ build:
 
 You wake up in a cryo pod under an old farmhouse. Nobody has lived up there for decades. The fields are overgrown, the soil is poisoned, and the water comes from a well across the yard. The farm's robot has kept the place barely alive the whole time, waiting for someone to wake up. Now someone has.
 
-That's the start of Project Vestige, a farming game set long after a war. People are nearly gone. Robots run what's left. Some of the older ones are still doing the jobs people gave them, often for nobody, and most robots no longer think they need a human for anything.
+That's the start of Project Vestige, a farming, adventuring game set long after a war. People are nearly gone. Robots run what's left. Some of the older ones are still doing the jobs people gave them, often for nobody, and most robots no longer think they need a human for anything.
 
 ## What kind of game it is
 
@@ -18,13 +18,13 @@ A cozy farming game in a place that isn't cozy at all. You clear the ground, pla
 
 Past the fence there's meant to be a robot town that's falling apart because nobody can keep the pump or the power line running, full of robots who would rather not admit they need your help. Past the town, the wasteland. The world is grim, but the game isn't: it's full of machines stuck in pre-war routines and old advertising that aged badly.
 
-![The farm before dawn: a bright moon and stars between grey clouds over a dark checkered floor, with a few crops and the well at the bottom edge](farm-at-night.jpg "Before dawn on the farm. The floor is still a placeholder. The night sky isn't.")
+![The farm from above: a square field, part tilled with a few turnips and part cracked pink with poison, with the farm robot, the well and the shipping bin nearby on a checkered floor](the-farm.jpg "The whole farm so far, with the robot, the well and soil still cracked with poison. The floor is a placeholder.")
 
 ## Who's making it
 
 Me, DunderGG. There's no studio and no team, though not every hand on it is a human one. I know C++ well, but this is my first game, and Unreal Engine and Blender I'm learning as I go.
 
-All of it is open source [on GitHub](https://github.com/DunderGG/ProjectVestige): the code, the art, the design documents, the setup of the tools that help me write and review it, and a written note on why each decision went the way it did (the story notes are in there too, so watch for spoilers). If you have Unreal Engine, you can build it and play it yourself. It's built with mods in mind, though it doesn't support them yet.
+All of it is open source [on GitHub](https://github.com/DunderGG/ProjectVestige): the code, the art, the design documents, the setup of the tools that help me write and review it, and a written note on why each decision went the way it did (the story notes are in there too, so watch out for spoilers). If you have Unreal Engine, you can build it and play it yourself.
 
 ## Why I'm making it
 
