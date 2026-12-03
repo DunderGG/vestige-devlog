@@ -10,7 +10,7 @@ build:
 
 You wake up in a cryo pod under an old farmhouse. Nobody has lived up there for decades. The fields are overgrown, the soil is poisoned, and the water comes from a well across the yard. The farm's robot has kept the place barely alive the whole time, waiting for someone to wake up. Now someone has.
 
-That's the start of Project Vestige (a working title), a farming game set long after a war. People are nearly gone. Robots run what's left. Some of the older ones are still doing the jobs people gave them, often for nobody, and most robots no longer think they need a human for anything.
+That's the start of Project Vestige, a farming game set long after a war. People are nearly gone. Robots run what's left. Some of the older ones are still doing the jobs people gave them, often for nobody, and most robots no longer think they need a human for anything.
 
 ## What kind of game it is
 
@@ -22,9 +22,9 @@ Past the fence there's meant to be a robot town that's falling apart because nob
 
 ## Who's making it
 
-Me, DunderGG, on my own. I know C++ well, but this is my first game, and Unreal Engine and Blender I'm learning as I go.
+Me, DunderGG. There's no studio and no team, though not every hand on it is a human one. I know C++ well, but this is my first game, and Unreal Engine and Blender I'm learning as I go.
 
-All of it is open source [on GitHub](https://github.com/DunderGG/ProjectVestige): the code, the art, the design documents and a written note on why each decision went the way it did (the story notes are in there too, so watch for spoilers). If you have Unreal Engine, you can build it and play it yourself. It's built with mods in mind, though it doesn't support them yet.
+All of it is open source [on GitHub](https://github.com/DunderGG/ProjectVestige): the code, the art, the design documents, the setup of the tools that help me write and review it, and a written note on why each decision went the way it did (the story notes are in there too, so watch for spoilers). If you have Unreal Engine, you can build it and play it yourself. It's built with mods in mind, though it doesn't support them yet.
 
 ## What you'll find here
 
