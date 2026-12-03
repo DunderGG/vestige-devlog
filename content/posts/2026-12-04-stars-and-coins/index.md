@@ -6,20 +6,20 @@ covers_until: "2026-12-01 23:59"
 description: "The farm gets a real night sky, ripe crops start to glow, and the shipping bin learns to count."
 cover: "moonlit-sky.jpg"
 inworld:
-  voice: civitas
-  kind: notice
-  header: "A printed card behind the glass of a coin counter, still lit long after closing."
+  voice: hearthwell
+  kind: transmission
+  header: "An evening programme on an old household band, still going out on schedule."
   text: |
-    Notice to all coin users.
+    Good evening, household. Your evening check-in begins now.
 
-    Every coin is counted once, out loud, so that you may hear it counted.
+    Skies are clear. More stars are showing tonight than were forecast. We apologise for the error.
 
-    Please do not count along. Counting along slows the count.
+    If everyone is home, please answer after the tone.
 
-    Coins left after dark are counted overnight and credited at first light.
+    *(The tone. A long hiss.)*
 
-    Thank you for your patience, which has been noted.
-  stamp: "Card 7-C. Replace when faded."
+    Thank you. We have marked everyone as home. Sleep well.
+  stamp: "21:00. Clear, the haze thin."
 ---
 
 The farm needed stars, and I couldn't use the real ones. The star maps I found are built from catalogue data that only allows non-commercial use, and I didn't want to tie the game to that. So a script scatters about 10,000 stars over the sky instead, and they fade in after sunset and out before dawn.
