@@ -4,7 +4,7 @@ How posts get from a draft to dunder.gg. For the maintainer and the agents.
 
 ## How a post gets out
 
-1. Every second week, the `vestige-devlog-editor` agent drafts a post from the game's commits since the last one: `content/posts/<date>-<slug>/index.md`, with `draft: true`, plus screenshots in the same folder.
+1. Once a week, the `vestige-devlog-editor` agent drafts a post from the game's commits since the last one: `content/posts/<date>-<slug>/index.md`, with `draft: true`, plus screenshots in the same folder.
 2. The writer checks it for spoilers and lore mistakes (it lists problems, it doesn't rewrite), and the editor fixes them.
 3. You read and edit it. To preview, run `hugo server -D -F` and open http://localhost:1313/vestige/.
 4. To publish, delete the `draft: true` line, commit and push. GitHub Actions builds the site and uploads it to Inleed over FTPS (see the Actions tab; the upload uses `lftp`). A post dated in the future waits until a push after that date.
@@ -39,7 +39,7 @@ Sound clips: drop an MP3 in the post's folder and write `{{< audio src="clip.mp3
 
 ## When posts go out
 
-Every second Friday, starting 2026-12-04 (so 2026-12-18, 2027-01-01, and so on). The draft is ready by the Wednesday before, so there are two days to read it and approve the in-world piece. A post is dated its Friday, and its `covers_until` is the last game commit it covers, so the next draft starts from there. If a fortnight has nothing a player would notice, skip it rather than pad it; the next post just covers four weeks. A post can go out early when something is worth showing, and then the schedule counts on from that post's Friday.
+Every Friday. The draft is ready by the Wednesday before, so there are two days to read it and approve the in-world piece. A post is dated its Friday, and its `covers_until` is the last game commit it covers, so the next draft starts from there. If a week has nothing a player would notice, skip it rather than pad it; the next post just covers two weeks.
 
 ## Setup (once)
 

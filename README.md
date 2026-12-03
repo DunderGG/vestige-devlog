@@ -9,7 +9,7 @@ News from the development of **[Project Vestige](https://github.com/DunderGG/Pro
 
 ## What's here
 
-This repository is the source of the devlog site. A new post comes out every second Friday, showing what changed in the game: new features, screenshots and what's still rough. Each post is a Markdown file in [`content/posts/`](content/posts/), with its screenshots next to it.
+This repository is the source of the devlog site. A new post comes out about once a week, showing what changed in the game: new features, screenshots and what's still rough. Each post is a Markdown file in [`content/posts/`](content/posts/), with its screenshots next to it.
 
 The game itself, its code, art and design documents live in the [ProjectVestige](https://github.com/DunderGG/ProjectVestige) repository.
 

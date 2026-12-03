@@ -52,12 +52,10 @@ A ripe crop now glows softly from its edges, so you can see from across the fiel
 
 ## Things to hear
 
-The farm has more sound than one splash now. The hoe strikes soil (four takes, so a row doesn't sound like a loop), the can pours, a harvest pulls, a withered crop comes out with a duller pull, and the bin gives a wooden thud when you drop a stack in. Trying something the game won't let you do gets a short, low double beep. And the well's weird metallic cling from last time is gone, swapped for a recording of real water being poured.
-
-All of it is free-to-use recordings, credited in the repository. The bag and the hotbar are on screen too now, which mostly means I can see what I'm holding.
+The farm has more sound than one splash now. The hoe strikes soil (four takes, so a row doesn't sound like a loop), the can pours, a harvest pulls, a withered crop comes out with a duller pull, and the bin gives a wooden thud when you drop a stack in. Trying something the game won't let you do gets a short, low double beep. And the well's weird metallic cling from last time is gone, swapped for a recording of real water being poured. The recordings are all free to use and credited in the repository.
 
 ## What's rough
 
-Still the test field, still the grey floor. Last time I said this post would be about the farm's first conversations. They work, but they aren't ready to show, so you got the sky instead. I also said I'd post about once a week. Every two weeks is closer to the truth, so that's the plan from here.
+Still the test field, still the grey floor. Last time I said this post would be about the farm's first conversations. They work, but they aren't ready to show, so you got the sky instead.
 
 Next time: what the farm sounds like when nobody's doing anything.
