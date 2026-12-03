@@ -58,4 +58,4 @@ The farm has more sound than one splash now. The hoe strikes soil (four takes, s
 
 Still the test field, still the grey floor. Last time I said this post would be about the farm's first conversations. They work, but they aren't ready to show, so you got the sky instead.
 
-Next time: what the farm sounds like when nobody's doing anything.
+Next time: the bag, and what the farm sounds like when nobody's doing anything.
