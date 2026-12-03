@@ -32,6 +32,12 @@
     </div>
     {{- else }}
     <div class="inworld-{{ $kind }}">
+      {{- with .audio }}
+      {{- $clip := $.Resources.Get . }}
+      {{- if not $clip }}{{ errorf "In-world audio %q not found in the folder of %s" . $.File.Path }}{{ end }}
+      {{- if ne $clip.MediaType.Type "audio/mpeg" }}{{ errorf "In-world audio %q in %s is not an MP3" . $.File.Path }}{{ end }}
+      <audio class="inworld-audio" controls preload="none" src="{{ $clip.RelPermalink }}"><a href="{{ $clip.RelPermalink }}">Listen</a></audio>
+      {{- end }}
       {{- with .text }}<div class="inworld-text">{{ . | markdownify }}</div>{{ end }}
       {{- with .stamp }}<p class="inworld-stamp">{{ . }}</p>{{ end }}
     </div>

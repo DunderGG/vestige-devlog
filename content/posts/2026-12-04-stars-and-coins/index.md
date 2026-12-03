@@ -7,15 +7,28 @@ description: "The farm gets a real night sky, ripe crops start to glow, and the 
 cover: "moonlit-sky.jpg"
 inworld:
   voice: morrow
-  kind: postcard
-  header: "A postcard with no address, held at the post office for collection."
+  kind: transmission
+  audio: late-transmission.mp3
+  header: "A short transmission on an open band, picked up late at night."
   text: |
-    Stayed up for the stars. First clear night since I got here, and there are more of them than I remembered.
+    Clear tonight. First time in weeks.
 
-    Somebody's cabbages down the hill were glowing, soft, like lamps left on in an empty house. I watched them a while. They didn't need anything from me.
+    *(static)*
 
-    Found a coin in my coat pocket, worn smooth. Put it on the windowsill so it could see too.
-  stamp: "23:40. Clear, a little cold."
+    I counted the stars from the step. Gave up at a hundred. They kept coming.
+
+    *(static)*
+
+    There's a field down the hill. The ripe ones glow, just a little. Like someone left the lights on.
+
+    *(static)*
+
+    Nobody needs anything from me out here. I could get used to that.
+
+    *(static)*
+
+    Anyway. Clear tonight.
+  stamp: "23:10. Clear, wind dropping."
 ---
 
 The farm needed stars, and I couldn't use the real ones. The star maps I found are built from catalogue data that only allows non-commercial use, and I didn't want to tie the game to that. So a script scatters about 10,000 stars over the sky instead, and they fade in after sunset and out before dawn.

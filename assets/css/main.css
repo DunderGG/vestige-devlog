@@ -253,6 +253,7 @@ figcaption { margin-top: 6px; color: var(--muted); font-size: 0.85rem; text-alig
 	font-family: Consolas, "Courier New", monospace;
 	font-size: 0.92rem;
 }
+.inworld-audio { display: block; width: 100%; margin-bottom: 0.9rem; }
 .inworld-transmission .inworld-stamp { color: #7fa38a; font-size: 0.8rem; }
 
 .post-nav { display: flex; justify-content: space-between; gap: 12px; font-size: 0.9rem; }
