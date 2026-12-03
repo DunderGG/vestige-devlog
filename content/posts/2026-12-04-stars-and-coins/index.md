@@ -6,20 +6,16 @@ covers_until: "2026-12-01 23:59"
 description: "The farm gets a real night sky, ripe crops start to glow, and the shipping bin learns to count."
 cover: "moonlit-sky.jpg"
 inworld:
-  voice: hearthwell
-  kind: transmission
-  header: "An evening programme on an old household band, still going out on schedule."
+  voice: morrow
+  kind: postcard
+  header: "A postcard with no address, held at the post office for collection."
   text: |
-    Good evening, household. Your evening check-in begins now.
+    Stayed up for the stars. First clear night since I got here, and there are more of them than I remembered.
 
-    Skies are clear. More stars are showing tonight than were forecast. We apologise for the error.
+    Somebody's cabbages down the hill were glowing, soft, like lamps left on in an empty house. I watched them a while. They didn't need anything from me.
 
-    If everyone is home, please answer after the tone.
-
-    *(The tone. A long hiss.)*
-
-    Thank you. We have marked everyone as home. Sleep well.
-  stamp: "21:00. Clear, the haze thin."
+    Found a coin in my coat pocket, worn smooth. Put it on the windowsill so it could see too.
+  stamp: "23:40. Clear, a little cold."
 ---
 
 The farm needed stars, and I couldn't use the real ones. The star maps I found are built from catalogue data that only allows non-commercial use, and I didn't want to tie the game to that. So a script scatters about 10,000 stars over the sky instead, and they fade in after sunset and out before dawn.
