@@ -6,7 +6,7 @@ How posts get from a draft to dunder.gg. For the maintainer and the agents.
 
 1. Once a week, the `vestige-devlog-editor` agent drafts a post from the game's commits since the last one: `content/posts/<date>-<slug>/index.md`, with `draft: true`, plus screenshots in the same folder.
 2. The writer checks it for spoilers and lore mistakes (it lists problems, it doesn't rewrite), and the editor fixes them.
-3. You read and edit it. To preview, run `hugo server -D -F` and open http://localhost:1313/vestige-devlog/.
+3. You read and edit it. To preview, run `hugo server -D -F` and open http://localhost:1313/vestige/.
 4. To publish, delete the `draft: true` line, commit and push. GitHub Actions builds the site and uploads it to Inleed over FTPS (see the Actions tab; the upload uses `lftp`). A post dated in the future waits until a push after that date.
 
 In-world pieces: every post (never announced as a series) ends with a short piece of fiction from the game's world, set in the post's front matter:
@@ -39,7 +39,7 @@ Sound clips: drop an MP3 in the post's folder and write `{{< audio src="clip.mp3
 
 ## Setup (once)
 
-- Repository secrets (Settings > Secrets and variables > Actions): `FTP_SERVER` (`ns7.inleed.net`, the name on Inleed's certificate), `FTP_USERNAME` and `FTP_PASSWORD`, for the FTP account that only reaches the `vestige-devlog` folder.
+- Repository secrets (Settings > Secrets and variables > Actions): `FTP_SERVER` (`ns7.inleed.net`, the name on Inleed's certificate), `FTP_USERNAME` and `FTP_PASSWORD`, for the FTP account that only reaches the `vestige` folder (`public_html/vestige`).
 - Optional, for previews: `winget install Hugo.Hugo.Extended`.
 
 ## Where things are

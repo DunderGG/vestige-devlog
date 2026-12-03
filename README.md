@@ -3,9 +3,9 @@
 News from the development of **[Project Vestige](https://github.com/DunderGG/ProjectVestige)**, an open-source cozy farming life sim in a retro-futuristic world run by robots, made by one developer in Unreal Engine 5.
 
 > [!CAUTION]
-> **Story spoilers in this repository.** The devlog site is spoiler-free, but its source here is not. The posts' front matter and the agents' instructions carry notes about the story and its characters, and they point into the game's spoiler documents. If you want to find out the story by playing, read the posts on the [site](https://dunder.gg/vestige-devlog/) and stop reading this repository here.
+> **Story spoilers in this repository.** The devlog site is spoiler-free, but its source here is not. The posts' front matter and the agents' instructions carry notes about the story and its characters, and they point into the game's spoiler documents. If you want to find out the story by playing, read the posts on the [site](https://dunder.gg/vestige/) and stop reading this repository here.
 
-📰 **Read it at [dunder.gg/vestige-devlog](https://dunder.gg/vestige-devlog/)**, or follow the [RSS feed](https://dunder.gg/vestige-devlog/index.xml).
+📰 **Read it at [dunder.gg/vestige](https://dunder.gg/vestige/)**, or follow the [RSS feed](https://dunder.gg/vestige/index.xml).
 
 ## What's here
 
@@ -19,7 +19,7 @@ The game itself, its code, art and design documents live in the [ProjectVestige]
 - A [GitHub Actions workflow](.github/workflows/deploy.yml) builds the site on every push to `main` and uploads it over FTPS.
 - Posts are drafted by AI agents from the game's change history and edited and approved by a human before they go out. Crafted by robots, verified by humans.
 
-To preview the site locally, install Hugo (extended) and run `hugo server`, then open http://localhost:1313/vestige-devlog/.
+To preview the site locally, install Hugo (extended) and run `hugo server`, then open http://localhost:1313/vestige/.
 
 ## Feedback
 

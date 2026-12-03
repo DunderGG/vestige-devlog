@@ -1,6 +1,6 @@
 # Project Vestige devlog
 
-The devlog of Project Vestige, published at https://dunder.gg/vestige-devlog/. Built with Hugo; posts are Markdown in `content/posts/<YYYY-MM-DD>-<slug>/index.md` with their screenshots beside them.
+The devlog of Project Vestige, published at https://dunder.gg/vestige/. Built with Hugo; posts are Markdown in `content/posts/<YYYY-MM-DD>-<slug>/index.md` with their screenshots beside them.
 
 - The game repository is the sibling folder `../ProjectVestige`. Read it, never change it.
 - How publishing works: `PUBLISHING.md`.

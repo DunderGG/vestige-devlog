@@ -1,8 +1,8 @@
-# Builds the devlog with Hugo and uploads it to dunder.gg/vestige-devlog/ over FTPS.
+# Builds the devlog with Hugo and uploads it to dunder.gg/vestige/ over FTPS.
 # Runs on every push to main that changes the site. Drafts (draft: true) are never built.
 # Needs three repository secrets (Settings > Secrets and variables > Actions):
 #   FTP_SERVER    the Inleed FTP host name
-#   FTP_USERNAME  the FTP account limited to the vestige-devlog folder
+#   FTP_USERNAME  the FTP account limited to the vestige folder
 #   FTP_PASSWORD  that account's password
 name: Deploy devlog
 
