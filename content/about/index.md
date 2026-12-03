@@ -10,11 +10,11 @@ build:
 
 You wake up in a cryo pod under an old farmhouse. Nobody has lived up there for decades. The fields are overgrown, the soil is poisoned, and the water comes from a well across the yard. The farm's robot has kept the place barely alive the whole time, waiting for someone to wake up. Now someone has.
 
-That's the start of Project Vestige, a farming, adventuring game set long after a war. People are nearly gone. Robots run what's left. Some of the older ones are still doing the jobs people gave them, often for nobody, and most robots no longer think they need a human for anything.
+That's the start of Project Vestige. Set long after a war, people are nearly gone and robots now run what's left. Some of the older ones are still doing the jobs people gave them, often for nobody, and most robots no longer think they need a human for anything.
 
 ## What kind of game it is
 
-A cozy farming game in a place that isn't cozy at all. You clear the ground, plant, water and sell, one day at a time, and the reward is the farm itself: a patch of green in a dead landscape. The land doesn't make it easy. Much of the field is contaminated, water has to be carried, and a crop grown on bad soil can come out mutated.
+A cozy farming, adventuring game in a place that isn't cozy at all. You clear the ground, plant, water and sell, one day at a time, and the reward is the farm itself: a patch of green in a dead landscape. The land doesn't make it easy. Much of the field is contaminated, water has to be carried, and a crop grown on bad soil can come out mutated.
 
 Past the fence there's meant to be a robot town that's falling apart because nobody can keep the pump or the power line running, full of robots who would rather not admit they need your help. Past the town, the wasteland. The world is grim, but the game isn't: it's full of machines stuck in pre-war routines and old advertising that aged badly.
 
