@@ -9,26 +9,26 @@ inworld:
   voice: morrow
   kind: transmission
   audio: late-transmission.mp3
-  header: "A short transmission on an open band, picked up late at night."
+  header: "A short transmission on an open band, picked up in the small hours."
   text: |
-    Clear tonight. First time in weeks.
+    Clear tonight. Road was empty. I checked twice.
 
     *(static)*
 
-    I counted the stars from the step. Gave up at a hundred. They kept coming.
+    There's a field below me. The ripe ones glow. Easy to see from up here. Easy to be seen, too.
 
     *(static)*
 
-    There's a field down the hill. The ripe ones glow, just a little. Like someone left the lights on.
+    I won't say where I am. Habit.
 
     *(static)*
 
-    Nobody needs anything from me out here. I could get used to that.
+    I'm being careful. I always am.
 
     *(static)*
 
-    Anyway. Clear tonight.
-  stamp: "23:10. Clear, wind dropping."
+    The stars are nice, though. That part's just mine.
+  stamp: "02:40. Clear, no wind."
 ---
 
 The farm needed stars, and I couldn't use the real ones. The star maps I found are built from catalogue data that only allows non-commercial use, and I didn't want to tie the game to that. So a script scatters about 10,000 stars over the sky instead, and they fade in after sunset and out before dawn.
