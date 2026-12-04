@@ -1,7 +1,6 @@
 ---
 title: "Stars, and the sound of money"
 date: 2026-12-04
-draft: true
 covers_until: "2026-12-01 23:59"
 description: "The farm gets a real night sky, ripe crops start to glow, and the shipping bin learns to count."
 cover: "moonlit-sky.jpg"
