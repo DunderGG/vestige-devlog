@@ -1,0 +1,17 @@
+{{- /* A sound clip from the post's folder on the field receiver: {{< radio src="clip.mp3" caption="What you hear" >}}. MP3 only; the caption is required. For in-world sound (a transmission, a recording); plain clips use the audio shortcode. */ -}}
+{{- $src := .Get "src" }}
+{{- $caption := .Get "caption" }}
+{{- $clip := "" }}
+{{- with $src }}{{ $clip = $.Page.Resources.Get . }}{{ end }}
+{{- if not $clip }}
+  {{- errorf "Audio %q not found in the folder of %s" $src .Page.File.Path }}
+{{- else if ne $clip.MediaType.Type "audio/mpeg" }}
+  {{- errorf "Audio %q in %s is %s; use an MP3" $src .Page.File.Path $clip.MediaType.Type }}
+{{- else if not $caption }}
+  {{- errorf "Audio %q in %s needs a caption" $src .Page.File.Path }}
+{{- else }}
+<figure class="audio">
+  {{- partial "radio.html" (dict "page" .Page "clip" $clip "label" $caption) }}
+  <figcaption>{{ $caption }}</figcaption>
+</figure>
+{{- end }}

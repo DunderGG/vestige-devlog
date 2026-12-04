@@ -1,0 +1,29 @@
+{{- /* A sound clip played on an old field receiver. Called with (dict "page" .Page "clip" <MP3 resource> "label" "What you hear").
+  The real <audio controls> stays in the page and is what plays the clip; without JavaScript it is all a reader sees.
+  assets/js/radio.js hides it and wires the receiver's button, dial and readout to it. */ -}}
+{{- $clip := .clip }}
+{{- $label := .label | default "Play the clip" }}
+<div class="radio" data-radio>
+  <audio class="radio-native" controls preload="metadata" src="{{ $clip.RelPermalink }}"><a href="{{ $clip.RelPermalink }}">{{ $label }}</a></audio>
+  <div class="radio-set" hidden>
+    <span class="radio-screw radio-screw-tl" aria-hidden="true"></span><span class="radio-screw radio-screw-tr" aria-hidden="true"></span>
+    <span class="radio-screw radio-screw-bl" aria-hidden="true"></span><span class="radio-screw radio-screw-br" aria-hidden="true"></span>
+    <div class="radio-grille" aria-hidden="true"></div>
+    <div class="radio-face">
+      <div class="radio-dial">
+        <div class="radio-scale" aria-hidden="true"><span>2</span><span>4</span><span>6</span><span>8</span><span>10</span><span>12</span></div>
+        <div class="radio-needle" aria-hidden="true"></div>
+        <input class="radio-seek" type="range" min="0" max="1000" step="1" value="0" aria-label="Position in the clip">
+      </div>
+      <div class="radio-controls">
+        <button class="radio-play" type="button" aria-label="Play: {{ $label }}" data-label="{{ $label }}"><span class="radio-play-icon" aria-hidden="true"></span></button>
+        <span class="radio-lamp" aria-hidden="true"></span>
+        <span class="radio-time" aria-live="off"><span data-radio-now>0:00</span> / <span data-radio-total>0:00</span></span>
+        <span class="radio-badge" aria-hidden="true">RX&#8209;7</span>
+      </div>
+    </div>
+  </div>
+</div>
+{{- /* Each receiver brings the script; the browser fetches it once and the script sets up each receiver once. */}}
+{{- $js := resources.Get "js/radio.js" | minify | fingerprint }}
+<script src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}" defer></script>
