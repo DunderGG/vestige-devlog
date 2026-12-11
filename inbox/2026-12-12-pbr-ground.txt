@@ -1,0 +1,1 @@
+The farm's ground now has fine texture, with darker soil in the tilled rows.
