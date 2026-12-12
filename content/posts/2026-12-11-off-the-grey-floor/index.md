@@ -1,7 +1,6 @@
 ---
 title: "Off the grey floor"
 date: 2026-12-11
-draft: true
 covers_until: "2026-12-11 18:28"
 description: "The farm gets real ground, the tools get a proper swing, and the farm finally makes noise when you stand still."
 cover: "new-ground.jpg"
