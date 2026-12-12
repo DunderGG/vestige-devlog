@@ -14,7 +14,7 @@ In-world pieces: every post (never announced as a series) ends with a short piec
 ```yaml
 inworld:
   voice: who-wrote-it  # never shown on the site, see below
-  kind: postcard  # or notice (an ad, notice or sign) or transmission; postcard when left out
+  kind: postcard  # or notice (an ad, notice or sign), form (a pre-printed card: **bold** = typed-in blanks, *italics* = pencil) or transmission; postcard when left out
   header: "A postcard with no address, held at the post office for collection."
   text: |
     A few short lines, in Markdown.
@@ -23,7 +23,7 @@ inworld:
 
 A transmission or notice can carry a sound clip of the piece read aloud: put the MP3 in the post's folder and add `audio: clip.mp3` to the block; the card shows it on an old field receiver above the text (the build stops if the file is missing or isn't MP3). Name the file for what it is (`late-transmission.mp3`), never for the voice. Morrow's clips are made with her locked voice profile in the game repository (`Tools/voice_lines.py`, `Docs/VoiceActing.md` section 17), with any radio sound added at export.
 
-The `stamp` is a 24-hour time and the weather on a postcard or a transmission; on a notice it is the printed thing's own small line instead (a catalogue page, a print code), never a time.
+The `stamp` is a 24-hour time and the weather on a postcard or a transmission; on a notice or a form it is the printed thing's own small line instead (a catalogue page, a print code), never a time.
 
 The `header` is a short in-world description of what the piece is, with no label saying it is fiction: the card styling under the sign-off already sets it apart. The devlog editor never writes these. The writer (`../ProjectVestige/.claude/agents/vestige-writer.md`) writes each one under the rules in `../ProjectVestige/Docs/Spoilers/Devlog.md`, and you approve each piece before it goes out. The voice changes from post to post: unsigned postcards, old ads, notices, short intercepted transmissions, and characters the game already shows. A piece never names or introduces anyone a player hasn't met yet; an unseen writer or speaker stays unnamed and unexplained. Without the field, nothing is shown.
 
