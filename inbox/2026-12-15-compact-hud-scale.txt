@@ -1,0 +1,1 @@
+A smaller HUD leaves more of the farm visible at 60% UI scale.
