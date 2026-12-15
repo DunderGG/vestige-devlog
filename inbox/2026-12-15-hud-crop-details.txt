@@ -1,0 +1,1 @@
+The HUD shows a turnip's growth and water level as the farmer tends the field.
