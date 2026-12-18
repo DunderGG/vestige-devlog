@@ -3,12 +3,12 @@ title: "Room for the farm"
 date: 2026-12-18
 draft: true
 covers_until: "2026-12-18 18:07"
-description: "Dry crops are easier to spot, mutations have their own shapes, and the farm interface can finally get out of the way."
+description: "Thirsty crops are easier to spot, mutations have distinct shapes, and the farm’s on-screen interface is getting a redesign."
 cover: "mutated-crops.jpg"
 inworld:
-  voice: farm-maintenance
+  voice: hearthwell-mechanical
   kind: service-tag
-  header: "An inspection tag looped around the brass neck of a sprinkler."
+  header: "An inspection tag tied to the brass neck of a sprinkler"
   text: |
     **ROTARY SPRINKLER**
 
@@ -17,14 +17,14 @@ inworld:
     The centre plot was marked “failed to germinate.” On closer inspection, it was a sprinkler.
 
     **PASSED**
-  stamp: "Irrigation inspection card 08."
+  stamp: "Hearthwell Mechanical • Irrigation inspection 08"
 ---
 
 A turnip on dry soil can look healthy enough while you walk past it. Then you go to bed and it hasn't grown. I wanted to be able to spot which row I'd missed while I still had the watering can in hand.
 
-Growing crops now go a little pale and droop when their soil is dry. I kept some green in their leaves so you can still tell a thirsty plant from one that's already withered. The test rows below put all the growth stages in one place. The front row runs from withered on the left to the smallest seedling on the right. Those seedling leaves are the ones I wanted to be able to see from standing height.
+Growing crops now go a little pale and droop when their soil is dry. I kept some green in their leaves so you can still tell a thirsty plant from one that's already withered. In the front row below, the smallest seedlings are on the right.
 
-![Three rows of test crops on dry brown soil, with pale leaves and small seedlings at the right](thirsty-crops.jpg "Dry test rows in daylight. The leaves lose some colour before the crop withers")
+![Three rows of test crops on dry brown soil, with pale leaves and small seedlings at the right](thirsty-crops.jpg "Dry test rows in daylight. Pale leaves mark the crops that need water.")
 
 ## The turnip has changed shape
 
@@ -32,8 +32,30 @@ Colour was doing most of the work on mutated crops, too. The ripe turnip, potato
 
 ![Test rows with ripe crops beside taller, twisted pink variants, including two turnips side by side in the foreground](mutated-crops.jpg "Ordinary and mutated crops side by side in the test field")
 
-## A smaller frame around the field
+## What will grow tonight?
 
-When you want a closer look, aim at a crop and its card tells you whether it'll grow tonight. For the crops in these rows, a short meter fills in one segment for every day the plant has grown. There's a compass across the top now, and the hotbar stays level when you switch tools. A ring shows the selected slot, and the tab above it tells you what's in your hand. If you have something you can use, the tab shows the button for it too.
+Aim at a crop and the card in the lower right tells you whether it'll grow tonight. A watered crop on lightly contaminated soil may still need a second night with water in the soil before it grows. The card tells you how many of those nights remain, or whether the soil is too contaminated for that crop to grow at all.
 
-The interface scale in Settings runs from 60% to 150%. It changes the menus as well and remembers your choice. I still want to see how quickly the compass and the crop card read while turning on the handheld, with the field taking up most of the screen.
+For the crops in these rows, the meter fills one segment for each day the plant has grown. A ripe crop gets a full meter and “Ready to harvest”. At the bed, the same card tells you that you'll sleep until morning and puts the button prompt underneath.
+
+## Redesigning the HUD
+
+The HUD is still very much a work in progress. This week I focused on leaving more of the field visible and making the compass easier to read as you turn.
+
+![The farmer standing by a turnip seedling, with a compass at the top, tools along the bottom and crop details on the right](hud-work-in-progress.jpg "An early HUD test from 15 December, with the compass, hotbar and crop card still in development")
+
+Since that test, I've narrowed the compass frame and widened the view it shows from 120 to 225 degrees. In the PC play-test, the old frame took up too much of the screen, and its direction labels slid sideways when the camera trailed the farmer. The new strip fits four or five directions and turns with the camera. When the farmer drifts off-centre, only the orange marker shifts sideways.
+
+The hotbar has a ring around the selected slot, and the row stays level as you switch tools. The tab above it names what's in your hand and shows the use button when there is one.
+
+I still want the lights along the HUD frames to respond as you play. In the current build, the lamp by the stamina meter lights up when you run out. I'm still working out what the other lights should tell you.
+
+Even 80% interface scale felt too big on the farm, so Settings now goes down to 60% and up to 150%. The change shows up immediately in the menus and around the field, and the game remembers your choice.
+
+## A line in the bag
+
+Last time I said the bag hadn't changed. Now there's a short description below the name of whatever item you're looking at. All fourteen items have one, and the panel stays the same height when you move to an empty slot.
+
+A new game also makes a save as soon as the first morning begins. If you quit before going to bed, you can come back to that morning with your starter bag.
+
+I'm trying out harvest pictures on the crop card, so you can see at a glance what you'll pick when the plant is ripe.
