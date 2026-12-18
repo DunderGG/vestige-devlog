@@ -5,7 +5,7 @@
   <div class="content">
     {{ .Content }}
   </div>
-  {{- $lines := site.Data.signoffs }}
+  {{- $lines := hugo.Data.signoffs }}
   {{- $line := .Params.signoff }}
   {{- if and (not $line) $lines }}
     {{- $posts := (where site.RegularPages "Section" "posts").ByDate }}

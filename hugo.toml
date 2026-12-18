@@ -1,5 +1,5 @@
 baseURL = "https://dunder.gg/vestige/"
-languageCode = "en-gb"
+locale = "en-GB"
 title = "Project Vestige devlog"
 enableRobotsTXT = false
 
@@ -23,6 +23,11 @@ enableRobotsTXT = false
   unsafe = false
 
 [imaging]
-  quality = 82
   resampleFilter = "Lanczos"
+
+[imaging.jpeg]
+  quality = 82
+
+[imaging.webp]
+  quality = 82
 

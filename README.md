@@ -19,7 +19,7 @@ The game itself, its code, art and design documents live in the [ProjectVestige]
 - A [GitHub Actions workflow](.github/workflows/deploy.yml) builds the site on every push to `main` and uploads it over FTPS.
 - Posts are drafted by AI agents from the game's change history and edited and approved by a human before they go out. Crafted by robots, verified by humans.
 
-To preview the site locally, install Hugo (extended) and run `hugo server`, then open http://localhost:1313/vestige/.
+To preview the site locally, install standard Hugo 0.172.3 or later and run `hugo server -D -F`, then open http://localhost:1313/vestige/.
 
 ## Feedback
 

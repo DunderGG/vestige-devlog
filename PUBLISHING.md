@@ -46,7 +46,7 @@ Every Friday. The draft is ready by the Wednesday before, so there are two days 
 ## Setup (once)
 
 - Repository secrets (Settings > Secrets and variables > Actions): `FTP_SERVER` (`ns7.inleed.net`, the name on Inleed's certificate), `FTP_USERNAME` and `FTP_PASSWORD`, for the FTP account that only reaches the `vestige` folder (`public_html/vestige`).
-- Optional, for previews: `winget install Hugo.Hugo.Extended`.
+- Optional, for previews on Windows: `winget install -e --id Hugo.Hugo` (Hugo 0.172.3 or later).
 
 ## Where things are
 
