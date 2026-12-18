@@ -240,6 +240,49 @@ figcaption { margin-top: 6px; color: var(--muted); font-size: 0.85rem; text-alig
 .inworld-notice .inworld-text p:last-child { font-size: 0.78rem; font-style: italic; color: #3f3427; }
 .inworld-notice .inworld-stamp { font-size: 0.8rem; color: #3f3427; letter-spacing: 0.05em; }
 
+/* kind: service-tag. A punched tag for an equipment inspection. */
+.inworld-service-tag {
+	max-width: 380px;
+	margin: 0 auto;
+	padding: 42px clamp(16px, 5vw, 28px) 14px;
+	clip-path: polygon(20px 0, calc(100% - 20px) 0, 100% 20px, 100% 100%, 0 100%, 0 20px);
+	background:
+		radial-gradient(circle at 50% 20px, #1a1918 0 4px, #8b633d 4.5px 7.5px, transparent 8px),
+		repeating-linear-gradient(0deg, #48361d08 0 1px, transparent 1px 3px),
+		linear-gradient(145deg, #efe2b9, #d5be88);
+	color: #2f2a22;
+	font: 0.9rem/1.6 Consolas, "Courier New", monospace;
+}
+.inworld-service-tag .inworld-text p:first-child {
+	margin-bottom: 0.8em;
+	padding-block: 0.35em;
+	border-block: 2px solid #3b473b;
+	color: #2d3e32;
+	font-size: 1rem;
+	letter-spacing: 0.08em;
+}
+.inworld-service-tag .inworld-text p:last-child {
+	margin: 0.8em 0;
+	text-align: right;
+}
+.inworld-service-tag .inworld-text p:last-child strong {
+	display: inline-block;
+	padding: 0.1em 0.45em;
+	border: 2px solid currentColor;
+	border-radius: 2px;
+	color: #842d2a;
+	font-size: 1.05rem;
+	letter-spacing: 0.12em;
+	transform: rotate(-6deg);
+}
+.inworld-service-tag .inworld-stamp {
+	margin: 0;
+	padding-top: 0.55em;
+	border-top: 1px solid #897751;
+	color: #51432d;
+	font-size: 0.72rem;
+}
+
 /* kind: transmission. A few lines picked up on a radio, as a printout from a receiver. */
 .inworld-transmission {
 	max-width: 520px;
