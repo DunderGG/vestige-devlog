@@ -1,7 +1,6 @@
 ---
 title: "Room for the farm"
 date: 2026-12-18
-draft: true
 covers_until: "2026-12-18 18:07"
 description: "Thirsty crops are easier to spot, mutations have distinct shapes, and the farm’s on-screen interface is getting a redesign."
 cover: "mutated-crops.jpg"
