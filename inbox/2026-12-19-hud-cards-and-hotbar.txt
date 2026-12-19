@@ -1,0 +1,1 @@
+The clock, stamina and coins, the hotbar, and the notes on the tile ahead now look like parts of the same machine.
