@@ -1,0 +1,57 @@
+<p>What happens if you try to harvest with a full bag? The crop stays in the ground.
+  That check is one of 116 farming tests in the editor. Checking whether Escape closes
+  the bag takes a separate run in an off-screen game, where the key reaches the actual menu.</p>
+
+{{/* Count TEST_METHOD declarations under Source/Vestige/Tests by enclosing class.
+     ClientContext goes in Game. Each group uses its largest displayed area as the scale. */}}
+{{ $groups := slice
+  (dict "name" "Editor" "total" (slice 394 1149 1515) "max" 116 "rows" (slice
+    (dict "area" "Farming" "counts" (slice 51 98 116) "file" "Farming" "rule" "A full bag blocks harvest but still lets you clear a withered crop.")
+    (dict "area" "Tile state" "counts" (slice 7 43 43) "file" "FarmTileState" "rule" "A dry crop stops growing. Watering soaked soil leaves it unchanged.")
+    (dict "area" "Wallet" "counts" (slice 0 21 20) "file" "VestigeWallet" "rule" "Trying to spend more than you have leaves your balance intact.")))
+  (dict "name" "Game" "total" (slice 0 5 70) "max" 18 "rows" (slice
+    (dict "area" "Bag" "counts" (slice 0 5 5) "file" "VestigeBagInput" "rule" "Tab closes the bag even when a slot has keyboard focus.")
+    (dict "area" "Settings" "counts" (slice 0 0 18) "file" "VestigeSettingsInput" "rule" "Pressing down on the gamepad skips the disabled resolution setting.")))
+}}
+<p class="meta">CQTest methods in 2026. Totals include all areas. Bars compare selected areas
+  within each table. Method counts show suite size. Pass rates and code coverage require separate measurements.</p>
+{{ range $groups }}
+<table>
+  <caption>{{ .name }} run</caption>
+  <thead>
+    <tr><th scope="col">Area</th><th scope="col">15 Nov</th><th scope="col">30 Nov</th><th scope="col">20 Dec</th></tr>
+  </thead>
+  <tbody>
+    {{ $scale := .max }}
+    {{ range .rows }}
+    <tr>
+      <th scope="row">{{ .area }}</th>
+      {{ range .counts }}
+      <td>{{ . }}<svg aria-hidden="true" width="100%" height="5" style="display:block" viewBox="0 0 {{ $scale }} 5" preserveAspectRatio="none"><rect width="{{ . }}" height="5" fill="currentColor"/></svg></td>
+      {{ end }}
+    </tr>
+    {{ end }}
+  </tbody>
+  <tfoot><tr><th scope="row">All areas</th>{{ range .total }}<td>{{ . }}</td>{{ end }}</tr></tfoot>
+</table>
+<details>
+  <summary>What do the {{ lower .name }} tests check?</summary>
+  <ul>
+    {{ range .rows }}
+    <li><a href="{{ site.Params.repo }}/blob/main/Source/Vestige/Tests/{{ .file }}Tests.cpp">{{ .area }}</a> — {{ .rule }}</li>
+    {{ end }}
+  </ul>
+</details>
+{{ end }}
+<details>
+  <summary>How the counts were collected</summary>
+  <p>Each <code>TEST_METHOD</code> in the test folder counts once, including screenshot checks.
+    Classes marked <code>ClientContext</code> go in the game table. One method can check several
+    cases, so combining tests can lower a count while keeping the same rules covered.</p>
+  <p>Browse the snapshots for
+    <a href="{{ site.Params.repo }}/tree/0006231087d5459ab01f916cef75de516f7f0465/Source/Vestige/Tests">15 November</a>,
+    <a href="{{ site.Params.repo }}/tree/8606d483da6e474358e1beb28d2220613f777e89/Source/Vestige/Tests">30 November</a> and
+    <a href="{{ site.Params.repo }}/tree/d9c97e29a932838f010cfc09ce8fb95a23ca83b9/Source/Vestige/Tests">20 December</a>,
+    or see the <a href="{{ site.Params.repo }}/blob/main/Docs/TestStrategy.md">test strategy</a>
+    and <a href="{{ site.Params.repo }}/blob/main/Tools/Verify-Vestige.ps1">run script</a>.</p>
+</details>

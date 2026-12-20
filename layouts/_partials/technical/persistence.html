@@ -1,0 +1,23 @@
+<p>One farm save holds a separate record for each system. Follow the bag through a save and the next launch.</p>
+<ol class="tech-flow">
+  <li><strong>Register the bag</strong>
+    When play begins, the inventory component gives the save registry its key, <code>Base.Inventory</code>.</li>
+  <li><strong>Write the farm</strong>
+    Once the new day’s updates finish, the registry collects a versioned record from each owner. The bag records item IDs, counts and slot positions. The save subsystem writes to the other of two slots, keeping the previous save intact.</li>
+  <li><strong>Choose a save</strong>
+    On launch, the subsystem checks both slots and picks the readable save with the highest sequence number for this format. If either save uses a newer format, it stops loading and blocks writes.</li>
+  <li><strong>Restore by key</strong>
+    The registry hands each registered owner its matching record. Owners that join later get theirs when they register. An owner with no record starts with its new-game defaults.</li>
+</ol>
+<details>
+  <summary>What if the bag contains an unknown item ID?</summary>
+  <p>In this <a href="{{ site.Params.repo }}/blob/main/Source/Vestige/Tests/VestigeInventoryTests.cpp#L219-L227">inventory test</a>, only the seeds exist in the item catalogue.</p>
+  <ul>
+    <li><strong>Slot 0</strong> held three <code>SomeMod.Pumpkin</code> items. The bag skips the whole stack and leaves the slot empty.</li>
+    <li><strong>Slot 1</strong> held two <code>Base.Seeds</code> items. Both go back into that slot.</li>
+  </ul>
+  <p>The bag reports one skipped stack. The player gets a missing-content notice and can keep playing.</p>
+</details>
+<p class="meta">Source · <a href="{{ site.Params.repo }}/blob/main/Source/Vestige/Core/VestigeSaveRegistry.cpp">Save registry</a> ·
+  <a href="{{ site.Params.repo }}/blob/main/Source/Vestige/Save/VestigeSaveSubsystem.cpp">Slot selection and saving</a> ·
+  <a href="{{ site.Params.repo }}/blob/main/Source/Vestige/Inventory/VestigeInventoryComponent.cpp">Bag restoration</a></p>

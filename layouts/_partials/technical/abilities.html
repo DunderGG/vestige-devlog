@@ -1,0 +1,35 @@
+<p>When does a swing of the hoe cost stamina? Follow one swing from the button press to the patch of soil.</p>
+<ol class="tech-flow">
+  <li>
+    <strong>Press the tool button</strong>
+    With the hoe in hand, the <a href="{{ site.Params.repo }}/blob/main/Source/Vestige/Player/VestigePlayerCharacter.cpp#L157">character</a>
+    passes the press to the <a href="{{ site.Params.repo }}/blob/main/Source/Vestige/Farming/FarmingComponent.cpp#L131">farming component</a>.
+    It asks Unreal’s ability system to activate the hoe’s tilling ability.
+  </li>
+  <li>
+    <strong>Check the ground</strong>
+    The hoe needs an unoccupied tile of grass.
+    <details>
+      <summary>What if the soil is already tilled?</summary>
+      <p>The <a href="{{ site.Params.repo }}/blob/main/Source/Vestige/Farming/FarmTileState.h#L142">tile check</a>
+      stops the swing before it starts. You spend no stamina. Keep the button down and the ability tries again when your target changes.</p>
+    </details>
+  </li>
+  <li>
+    <strong>Lock in the tile and swing time</strong>
+    Turning mid-swing won’t move the hit. With zero stamina you can still swing, but the
+    <a href="{{ site.Params.repo }}/blob/main/Source/Vestige/Farming/VestigeGameplayAbility_UseTool.h#L206">default duration doubles</a>.
+    A swing that spends your last point still runs at full speed.
+  </li>
+  <li>
+    <strong>Land the hit</strong>
+    After the wind-up, the ability checks the tile again. If it’s now occupied, the hit falls through for free.
+    Otherwise, if the grass is still tillable, the <a href="{{ site.Params.repo }}/blob/main/Source/Vestige/Farming/FarmGameplayAbility_Till.cpp">hoe tills it</a>
+    and triggers the tilling effects.
+  </li>
+  <li>
+    <strong>Pay for the change</strong>
+    Only after the field changes does the <a href="{{ site.Params.repo }}/blob/main/Source/Vestige/Farming/VestigeGameplayAbility_UseTool.cpp">tool ability</a>
+    apply the hoe’s stamina cost through a Gameplay Effect. Hold the button through the end of the swing to try again.
+  </li>
+</ol>

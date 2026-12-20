@@ -1,9 +1,22 @@
 {{ define "main" }}
 {{ $map := hugo.Data.architecture }}
 {{ $source := printf "%s/tree/main/Source/Vestige" site.Params.repo }}
-<article class="panel tech">
+{{ $topics := slice
+  (dict "id" "morning" "title" "Game systems")
+  (dict "id" "abilities" "title" "Gameplay Ability System")
+  (dict "id" "persistence" "title" "Persistence")
+  (dict "id" "testing" "title" "Testing")
+  (dict "id" "performance" "title" "Performance")
+  (dict "id" "history" "title" "Development history")
+}}
+<article class="panel tech" id="topics">
   <p class="kicker">Unreal Engine 5.8 · C++ · Blueprints</p>
   <h2>{{ .Title }}</h2>
+  <nav class="topic-index" aria-label="Engineering topics">
+    <a href="#architecture">Architecture</a>
+    {{ range $topics }}<a href="#{{ .id }}">{{ .title }}</a>{{ end }}
+  </nav>
+  <h3 id="architecture">Architecture</h3>
   <p>Which parts of the game need to know about each other? Each arrow points from a folder to one it includes. Follow the arrows down to see how the systems fit together.</p>
   <section class="atlas" aria-label="C++ dependency explorer" hidden>
     <div class="map-head">
@@ -57,6 +70,13 @@
   <p class="method">Each arrow counts one direct relationship found in quoted C++ includes. The scan skips Tests and Template. It shows what the code uses, not every allowed dependency or runtime event. Source links open the latest public code.</p>
   <div class="content">{{ .Content }}</div>
   <p><a href="{{ $source }}/Tests/VestigeArchitectureTests.cpp">Read the architecture test</a> · <a href="{{ site.Params.repo }}/blob/main/Docs/Architecture.md">Architecture guide</a></p>
+  {{ range $topics }}
+    <section class="tech-topic" id="{{ .id }}" aria-labelledby="{{ .id }}-title">
+      <h3 id="{{ .id }}-title">{{ .title }}</h3>
+      {{ partial (printf "technical/%s.html" .id) $ }}
+      <a class="topic-top" href="#topics">↑ All topics</a>
+    </section>
+  {{ end }}
 </article>
 {{ $script := resources.Get "js/technical.js" | minify | fingerprint }}
 <script src="{{ $script.RelPermalink }}" integrity="{{ $script.Data.Integrity }}" defer></script>

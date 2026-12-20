@@ -581,3 +581,46 @@ figcaption { margin-top: 6px; color: var(--muted); font-size: 0.85rem; text-alig
 	.tech .atlas { padding: 10px 6px; }
 	#graph button { width: 7rem; font-size: .82rem; }
 }
+
+/* Under the hood chapter links and event sequences. */
+.topic-index { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 16px 0 24px; }
+.topic-index a, .topic-top { color: var(--brass); font-size: .92rem; }
+.topic-top { display: inline-block; margin-top: 16px; }
+.tech-topic, #architecture {
+	border-top: 1px solid var(--line);
+	margin: 28px 0 0;
+	padding-top: 22px;
+	scroll-margin-top: 8px;
+	overflow-wrap: anywhere;
+}
+.tech-topic > h3, #architecture { font-size: 1.32rem; margin-bottom: 8px; }
+.tech-topic > h3 { margin-top: 0; }
+.tech-topic h4 { color: var(--brass); margin: 20px 0 6px; }
+.tech-topic details { margin: 10px 0; }
+.tech-topic summary { padding: 4px 0; }
+.tech-topic table { table-layout: fixed; width: 100%; border-collapse: collapse; font-size: .9rem; }
+.tech-topic th:first-child { width: 31%; }
+.tech-topic th, .tech-topic td { border-bottom: 1px solid var(--line); padding: 6px 4px; text-align: left; }
+.tech-topic code { color: #a4e0d7; }
+.tech-flow { list-style: none; padding: 0; counter-reset: step; }
+.tech-flow > li {
+	position: relative;
+	counter-increment: step;
+	margin-left: 15px;
+	padding: 0 0 20px 28px;
+	border-left: 2px solid var(--teal);
+}
+.tech-flow > li:last-child { padding-bottom: 0; border-color: transparent; }
+.tech-flow > li::before {
+	content: counter(step);
+	position: absolute;
+	left: -16px;
+	width: 30px;
+	line-height: 30px;
+	text-align: center;
+	background: #22504e;
+	border-radius: 50%;
+	color: #fff;
+	font-size: .86rem;
+}
+.tech-flow > li > strong:first-child { display: block; color: #a4e0d7; margin-bottom: 4px; }

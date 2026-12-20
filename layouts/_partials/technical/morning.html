@@ -1,0 +1,32 @@
+<p>How do the crops and the sun know it’s morning? The fields get a signal once a day. The sky checks the time for itself.</p>
+<ol class="tech-flow">
+  <li>
+    <strong>The clock starts a new day</strong>
+    The <a href="{{ site.Params.repo }}/blob/main/Source/Vestige/Time/VestigeClockSubsystem.cpp#L81-L95">clock</a>
+    advances the date, resets the hour and checks for a change of season.
+  </li>
+  <li>
+    <strong>Event · The fields hear the news</strong>
+    The clock broadcasts <code>OnNewDay</code> with the day number.
+    The <a href="{{ site.Params.repo }}/blob/main/Source/Vestige/Farming/FarmFieldSubsystem.cpp#L224-L235">field subsystem</a>
+    advances every field, then runs the sprinklers.
+    <details>
+      <summary>Can a sprinkler make up for a dry night?</summary>
+      <p>No. Each <a href="{{ site.Params.repo }}/blob/main/Source/Vestige/Farming/FarmTileState.cpp#L116-L136">tile</a>
+        checks whether the crop had enough water to grow before it loses water overnight.
+        By the time the sprinklers run, that night’s growth is settled.</p>
+    </details>
+  </li>
+  <li>
+    <strong>Data read · The sky checks the clock</strong>
+    On its next update, the <a href="{{ site.Params.repo }}/blob/main/Source/Vestige/Time/VestigeSkyLighting.cpp#L85-L93">sky</a>
+    reads the hour and the sunrise and sunset times to position the sun. It needs no signal from the fields.
+  </li>
+</ol>
+<details>
+  <summary>Why does the include graph point the other way?</summary>
+  <p>The event travels from Time to Farming. The code dependency runs from Farming to Time because
+    <a href="{{ site.Params.repo }}/blob/main/Source/Vestige/Farming/FarmFieldSubsystem.cpp#L74">Farming subscribes</a>
+    using the clock’s header. The clock can announce a new day without knowing what a field is.
+    The sky and clock both live in Time, so that read stays within one folder.</p>
+</details>

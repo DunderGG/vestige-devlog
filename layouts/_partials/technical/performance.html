@@ -1,0 +1,37 @@
+<p>How much time does a field of 3,600 ripe turnips leave for the rest of the game?
+  The graphics card already ran over its allowance. Starting a new day used just over a quarter of its own budget.</p>
+
+<p class="meta">5 November 2026 · <a href="{{ site.Params.repo }}/commit/214dc82">214dc82</a> ·
+  60 × 60 field, off screen at 1920 × 1080 High · Packaged Development, Unreal 5.8.4 ·
+  Ryzen 7 9800X3D, RTX 4070 Ti Super, 64 GB RAM</p>
+
+<figure style="margin-inline:0">
+  <figcaption>Each bar shows time as a share of its budget. The vertical line marks 100%. Shorter is better.</figcaption>
+  {{ range slice
+    (dict "label" "Ordinary frame" "time" "5.1" "limit" 16.6 "value" 5.1)
+    (dict "label" "GPU per frame" "time" "4.6" "limit" 3.7 "value" 4.6)
+    (dict "label" "New day on the game thread" "time" "12.6–13.5" "limit" 50 "value" 13.5)
+  }}
+    {{ $percent := div (mul .value 100.0) .limit }}
+    <div style="margin-top:1em">
+      <strong>{{ .label }}</strong><br>
+      {{ .time }} ms of {{ .limit }} ms · {{ printf "%.0f" $percent }}%{{ if gt $percent 100.0 }} (over budget){{ end }}
+      <div aria-hidden="true" style="position:relative;margin-block:.4em;height:.7em">
+        <div style="position:absolute;inset:0;background:currentColor;opacity:.12"></div>
+        <div style="height:100%;width:{{ printf "%.2f" (mul $percent 0.8) }}%;background:currentColor;opacity:.65"></div>
+        <div style="position:absolute;left:80%;top:-.2em;bottom:-.2em;border-left:2px solid currentColor"></div>
+      </div>
+    </div>
+  {{ end }}
+</figure>
+
+<details>
+  <summary>Why can a fast frame still miss the GPU budget?</summary>
+  <p>The whole frame has 16.6 ms for 60 frames a second. This desktop is faster than the target PC,
+    so the project sets tighter limits here. The GPU gets 3.7 ms and the new day gets 50 ms.
+    GPU work overlaps CPU work, so adding the GPU time to the frame time would count it twice.</p>
+  <p>Frame and GPU times are averages. The last bar uses the slower of two runs and covers the
+    entire game thread frame when the day changed, including the save. The original CSV files were lost.
+    See the <a href="{{ site.Params.repo }}/blob/main/Docs/PerformanceBaseline.md#L238-L245">recorded results</a>
+    and <a href="{{ site.Params.repo }}/blob/main/Docs/Architecture.md#checking-the-budget-without-the-target-hardware">desktop budget calculations</a>.</p>
+</details>

@@ -1,0 +1,34 @@
+<p>Follow the inventory through two changes to the game’s code. Arrows point from a folder to the headers it uses in the first diagram, and to the headers it may use in the second.</p>
+<ol class="tech-flow">
+  <li>
+    <strong>Saving by key</strong>
+    <time class="meta" datetime="2026-11-06">6 November 2026</time>
+    <dl>
+      <dt>Before</dt>
+      <dd>Save → Inventory</dd>
+      <dt>After</dt>
+      <dd>Save → Core ← Inventory</dd>
+    </dl>
+    <p>The save system used to find the player’s inventory and copy its contents into a dedicated field. Now the inventory registers with a shared registry in Core. Each owner supplies a key and a version for its part of the save.</p>
+    <details>
+      <summary>What happens when the player changes maps?</summary>
+      <p>The registry lives on the game instance, which survives the trip. It collects the old inventory’s data before the map closes. When the new inventory registers under the same key, it gets that data back without rereading the file.</p>
+      <p>See the <a href="{{ site.Params.repo }}/blob/main/Source/Vestige/Inventory/VestigeInventoryComponent.cpp">inventory registration</a> and the <a href="{{ site.Params.repo }}/blob/main/Source/Vestige/Core/VestigeSaveRegistry.h">registry’s lifetime rules</a>.</p>
+    </details>
+  </li>
+  <li>
+    <strong>Declaring folder dependencies</strong>
+    <time class="meta" datetime="2026-12-20">20 December 2026</time>
+    <dl>
+      <dt>Before</dt>
+      <dd>Inventory → Time → Content</dd>
+      <dt>After</dt>
+      <dd>Inventory → Content ← Time</dd>
+    </dl>
+    <p>Under the old layer order, Inventory could include clock headers just because Time came earlier. Both folders still use Content. Now each needs its own declared link to any other folder outside Core.</p>
+    <details>
+      <summary>Could Save start including Inventory again?</summary>
+      <p>The old order still allowed that shortcut after the registry arrived. Today the <a href="{{ site.Params.repo }}/blob/main/Source/Vestige/Tests/VestigeArchitectureTests.cpp">architecture test</a> rejects that include. It also checks the declared links for cycles, even before anyone uses them.</p>
+    </details>
+  </li>
+</ol>
