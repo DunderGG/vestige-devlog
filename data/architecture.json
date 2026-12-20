@@ -1,0 +1,127 @@
+{
+  "revision": "d108b8e352b4f85fbe04740501c9379d4192a3ec",
+  "date": "2026-12-20",
+  "edges": 56,
+  "folders": {
+    "AbilitySystem": {
+      "files": 9,
+      "uses": [
+        "Core"
+      ]
+    },
+    "Audio": {
+      "files": 13,
+      "uses": [
+        "Characters",
+        "Content",
+        "Core",
+        "Time"
+      ]
+    },
+    "Characters": {
+      "files": 18,
+      "uses": [
+        "AbilitySystem",
+        "Content",
+        "Core",
+        "Farming",
+        "Interaction",
+        "Time"
+      ]
+    },
+    "Content": {
+      "files": 55,
+      "uses": [
+        "AbilitySystem",
+        "Core"
+      ]
+    },
+    "Core": {
+      "files": 23,
+      "uses": []
+    },
+    "Farming": {
+      "files": 65,
+      "uses": [
+        "AbilitySystem",
+        "Content",
+        "Core",
+        "Interaction",
+        "Inventory",
+        "Time"
+      ]
+    },
+    "Game": {
+      "files": 4,
+      "uses": [
+        "AbilitySystem",
+        "Content",
+        "Core",
+        "Farming",
+        "Inventory",
+        "Player",
+        "Time",
+        "UI"
+      ]
+    },
+    "Interaction": {
+      "files": 6,
+      "uses": [
+        "AbilitySystem"
+      ]
+    },
+    "Inventory": {
+      "files": 12,
+      "uses": [
+        "AbilitySystem",
+        "Content",
+        "Core"
+      ]
+    },
+    "Player": {
+      "files": 15,
+      "uses": [
+        "AbilitySystem",
+        "Characters",
+        "Content",
+        "Core",
+        "Farming",
+        "Interaction",
+        "Inventory",
+        "Save",
+        "Time"
+      ]
+    },
+    "Save": {
+      "files": 3,
+      "uses": [
+        "AbilitySystem",
+        "Content",
+        "Core",
+        "Time"
+      ]
+    },
+    "Time": {
+      "files": 10,
+      "uses": [
+        "Content",
+        "Core"
+      ]
+    },
+    "UI": {
+      "files": 58,
+      "uses": [
+        "AbilitySystem",
+        "Audio",
+        "Characters",
+        "Content",
+        "Core",
+        "Farming",
+        "Interaction",
+        "Inventory",
+        "Player",
+        "Time"
+      ]
+    }
+  }
+}

@@ -28,3 +28,12 @@ Spotted a mistake in a post? Open an issue here. Questions or ideas about the ga
 ## License
 
 The posts, screenshots and site code are under CC BY-NC-SA 4.0, full text in [`LICENSE`](LICENSE); third-party material and how to credit the devlog are in [`CREDITS.md`](CREDITS.md).
+
+## Refresh the technical page
+
+With Node.js 20+ and the game checked out beside this repository as ProjectVestige, run
+`node tools/architecture.mjs` from the devlog root. It reads the local game HEAD without
+changing it. Check the revision in `data/architecture.json` before publishing. Review the
+folder summaries and architecture status in `content/technical/index.md`, preview with
+`hugo server`, and commit the snapshot with the page changes. Hugo builds from the
+snapshot alone, so the public site needs neither Node nor the game checkout.

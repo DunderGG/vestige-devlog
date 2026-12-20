@@ -1,0 +1,45 @@
+{{ define "main" }}
+{{ $map := hugo.Data.architecture }}
+{{ $source := printf "%s/tree/main/Source/Vestige" site.Params.repo }}
+<article class="panel tech">
+  <p class="kicker">Unreal Engine 5.8 · C++ · Blueprints</p>
+  <h2>{{ .Title }}</h2>
+  <p>Which parts of the game need to know about each other? Pick a folder or follow an arrow to explore the source.</p>
+  <section class="atlas" aria-label="C++ dependency explorer" hidden>
+    <div class="atlas-head">
+      <label for="folder">Explore folder</label>
+      <select id="folder">
+        {{ range $name, $folder := $map.folders }}
+          {{ $summary := index $.Params.systems (lower $name) }}
+          {{ if not $summary }}{{ errorf "Missing technical summary for %s" $name }}{{ end }}
+          <option value="{{ $name }}" data-summary="{{ $summary }}" data-files="{{ $folder.files }}" data-uses="{{ delimit $folder.uses " " }}" {{ if eq $name "Farming" }}selected{{ end }}>{{ $name }}</option>
+        {{ end }}
+      </select>
+    </div>
+    <div class="network">
+      <div><h3>Included by</h3><div id="callers"></div></div>
+      <span aria-hidden="true">→</span>
+      <div class="focus-node"><strong id="active-folder"></strong><small id="file-count"></small></div>
+      <span aria-hidden="true">→</span>
+      <div><h3>Includes</h3><div id="includes"></div></div>
+    </div>
+    <div aria-live="polite"><p id="summary"></p></div>
+    <a class="external" id="browse" data-root="{{ $source }}">Browse folder</a>
+  </section>
+  <p class="meta">{{ len $map.folders }} folders · {{ $map.edges }} direct links · Snapshot {{ $map.date }}</p>
+  <details>
+    <summary>All folder dependencies</summary>
+    <dl>
+      {{ range $name, $folder := $map.folders }}
+        <dt><a href="{{ $source }}/{{ $name }}">{{ $name }}</a></dt>
+        <dd>{{ delimit $folder.uses ", " | default "No other runtime folders" }}</dd>
+      {{ end }}
+    </dl>
+  </details>
+  <p class="method">Each arrow counts one direct relationship found in quoted C++ includes. The scan skips Tests and Template. It shows what the code uses, not every allowed dependency or runtime event. Source links open the latest public code.</p>
+  <div class="content">{{ .Content }}</div>
+  <p><a href="{{ $source }}/Tests/VestigeArchitectureTests.cpp">Read the architecture test</a> · <a href="{{ site.Params.repo }}/blob/main/Docs/Architecture.md">Architecture guide</a></p>
+</article>
+{{ $script := resources.Get "js/technical.js" | minify | fingerprint }}
+<script src="{{ $script.RelPermalink }}" integrity="{{ $script.Data.Integrity }}" defer></script>
+{{ end }}

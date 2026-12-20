@@ -42,6 +42,9 @@
         {{- with site.GetPage "/about" }}
         <a href="{{ .RelPermalink }}"{{ if eq $.RelPermalink .RelPermalink }} aria-current="page"{{ end }}>About the game</a>
         {{- end }}
+        {{- with site.GetPage "/technical" }}
+        <a href="{{ .RelPermalink }}"{{ if eq $.RelPermalink .RelPermalink }} aria-current="page"{{ end }}>Under the hood</a>
+        {{- end }}
         <a class="external" href="{{ site.Params.repo }}" rel="noopener">Source code</a>
         {{- with site.Home.OutputFormats.Get "rss" }}
         <a href="{{ .RelPermalink }}">RSS</a>
