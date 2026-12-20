@@ -32,4 +32,6 @@ Each system owns its own save data. It registers a record with a shared registry
 
 ### What keeps the systems separate?
 
-The game runs in one Unreal module, **Vestige**. Editor tools live in **VestigeEditor**. Inside the game module, the architecture test reads C++ includes. The proposed change gives each folder a list of allowed dependencies and checks those lists for cycles. That would let Inventory and Time both use Content without giving either permission to reach into the other.
+The game runs in one Unreal module, **Vestige**. Editor tools live in **VestigeEditor**. Inside the game module, the architecture test reads C++ includes. Each folder declares which other folders it can include directly. The test rejects undeclared includes and checks the declarations for cycles. Inventory and Time can both use Content. Neither can include the other, and a dependency of Content does not automatically become available to them.
+
+Every folder can use its own headers and Core. Interaction can include Core, for example, but in this snapshot its only direct dependency is AbilitySystem. That explains the missing arrow from Interaction to Core.

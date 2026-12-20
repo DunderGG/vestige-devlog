@@ -4,8 +4,26 @@
 <article class="panel tech">
   <p class="kicker">Unreal Engine 5.8 · C++ · Blueprints</p>
   <h2>{{ .Title }}</h2>
-  <p>Which parts of the game need to know about each other? Pick a folder or follow an arrow to explore the source.</p>
+  <p>Which parts of the game need to know about each other? Each arrow points from a folder to one it includes. Follow the arrows down to see how the systems fit together.</p>
   <section class="atlas" aria-label="C++ dependency explorer" hidden>
+    <div class="map-head">
+      <h3>Runtime dependencies</h3>
+      <button type="button" id="show-all">Show all</button>
+    </div>
+    <p class="meta">{{ len $map.folders }} folders · {{ $map.edges }} direct links · {{ $map.date }}</p>
+    <p class="map-help">Select a folder to trace its links and see details below.</p>
+    <div id="graph">
+      <svg aria-hidden="true" preserveAspectRatio="none">
+        <defs>
+          {{ range slice "normal" "outgoing" "incoming" }}
+          <marker id="tip-{{ . }}" viewBox="0 0 8 8" refX="8" refY="4" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="6" orient="auto">
+            <path d="M0 0 L8 4 L0 8 Z" class="{{ . }}"/>
+          </marker>
+          {{ end }}
+        </defs>
+      </svg>
+    </div>
+    <div class="key"><span class="incoming">Included by</span><span class="outgoing">Includes</span></div>
     <div class="atlas-head">
       <label for="folder">Explore folder</label>
       <select id="folder">
@@ -26,7 +44,7 @@
     <div aria-live="polite"><p id="summary"></p></div>
     <a class="external" id="browse" data-root="{{ $source }}">Browse folder</a>
   </section>
-  <p class="meta">{{ len $map.folders }} folders · {{ $map.edges }} direct links · Snapshot {{ $map.date }}</p>
+  <p class="meta">{{ len $map.folders }} folders · {{ $map.edges }} direct links · Snapshot <code>{{ substr $map.revision 0 7 }}</code></p>
   <details>
     <summary>All folder dependencies</summary>
     <dl>
