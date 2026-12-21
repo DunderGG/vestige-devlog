@@ -1,5 +1,32 @@
-<p>When does a swing of the hoe cost stamina? Follow one swing from the button press to the patch of soil.</p>
-<ol class="tech-flow">
+<p>Can the hoe land its hit? Set up a swing and see what the tile does.</p>
+<section class="swing-demo" aria-labelledby="swing-demo-title" hidden>
+  <div class="swing-demo-head">
+    <div>
+      <p class="meta">A SMALL FIELD TEST</p>
+      <h4 id="swing-demo-title">Try a hoe swing</h4>
+    </div>
+    <button class="swing-reset" type="button" data-swing-reset>Reset</button>
+  </div>
+  <div class="swing-scene" data-swing-scene>
+    <div class="swing-sequence">
+      <img src="{{ "img/technical-till-sequence-clear.png" | relURL }}" alt="A farm robot holds a hoe in a green field." width="1774" height="887">
+      <img src="{{ "img/technical-till-sequence.png" | relURL }}?v=stationary-rock" alt="" aria-hidden="true" data-swing-obstacle width="1774" height="887">
+    </div>
+    <span class="swing-stage" aria-hidden="true" data-swing-stage>STEP 1 / 4 · READY</span>
+  </div>
+  <div class="swing-console">
+    <div class="swing-options" aria-label="Swing conditions">
+      <label class="swing-switch"><input type="checkbox" data-swing-occupied><span class="switch-track" aria-hidden="true"></span><span>Tile is already occupied</span></label>
+      <label class="swing-switch"><input type="checkbox" data-swing-empty><span class="switch-track" aria-hidden="true"></span><span>No stamina</span></label>
+    </div>
+    <button class="swing-go" type="button" data-swing-go><span aria-hidden="true">↗</span> Swing hoe</button>
+  </div>
+  <p class="swing-result" data-swing-result role="status" aria-live="polite">The hoe locks onto this tile. Try a swing.</p>
+  <p class="swing-note">Choose a starting stamina state. The first switch puts a rock on the tile before the swing; a blocked hit spends no stamina.</p>
+</section>
+<details class="swing-notes">
+  <summary>How the ability handles a swing</summary>
+  <ol class="tech-flow">
   <li>
     <strong>Press the tool button</strong>
     With the hoe in hand, the <a href="{{ site.Params.repo }}/blob/main/Source/Vestige/Player/VestigePlayerCharacter.cpp#L157">character</a>
@@ -33,3 +60,4 @@
     apply the hoe’s stamina cost through a Gameplay Effect. Hold the button through the end of the swing to try again.
   </li>
 </ol>
+</details>

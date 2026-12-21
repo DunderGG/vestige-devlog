@@ -8,6 +8,10 @@ The Project Vestige devlog is made by these people. Thank you!
 
 The posts, screenshots and site code are licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) (full text in [`LICENSE`](LICENSE)). When you share or adapt them, please credit "DunderGG / Project Vestige devlog".
 
+## AI-generated material
+
+- `static/img/technical-till-sequence-clear.png` and `static/img/technical-till-sequence.png`: clear-tile and occupied-tile variants of a four-frame robot tilling illustration, generated with OpenAI image generation on 21 December 2026 at @DunderGG's request. The occupied variant shows the rock on the same tile in all four frames; the tile remains untilled in its final frame. The farm screenshot in `content/posts/2026-11-27-hello-from-the-farm/test-field.jpg` was used as a visual reference. Both illustrations are included in the devlog's CC BY-NC-SA 4.0 material.
+
 The game itself is licensed separately; see the game repository's [LICENSING.md](https://github.com/DunderGG/ProjectVestige/blob/main/LICENSING.md) and [CREDITS.md](https://github.com/DunderGG/ProjectVestige/blob/main/CREDITS.md).
 
 ## Third-party

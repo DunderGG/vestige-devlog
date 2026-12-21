@@ -107,3 +107,92 @@ new ResizeObserver(layout).observe(graph)
 picker.onchange = () => render(picker.value)
 render()
 document.querySelector('.atlas').hidden = false
+
+const swingDemo = document.querySelector('.swing-demo')
+if (swingDemo) {
+  const status = swingDemo.querySelector('[data-swing-result]')
+  const stage = swingDemo.querySelector('[data-swing-stage]')
+  const go = swingDemo.querySelector('[data-swing-go]')
+  const resetSwing = swingDemo.querySelector('[data-swing-reset]')
+  const occupied = swingDemo.querySelector('[data-swing-occupied]')
+  const empty = swingDemo.querySelector('[data-swing-empty]')
+  let swingTimers = []
+
+  function clearSwingTimers() {
+    swingTimers.forEach(window.clearTimeout)
+    swingTimers = []
+  }
+
+  function setSwingFrame(index) {
+    swingDemo.dataset.step = String(index)
+  }
+
+  function setSwingControls(disabled) {
+    go.disabled = disabled
+    occupied.disabled = disabled
+    empty.disabled = disabled
+    go.setAttribute('aria-busy', String(disabled))
+  }
+
+  function resetSwingDemo() {
+    clearSwingTimers()
+    swingDemo.dataset.phase = 'ready'
+    swingDemo.dataset.occupied = 'false'
+    swingDemo.dataset.outcome = 'none'
+    swingDemo.dataset.slow = 'false'
+    setSwingFrame(0)
+    occupied.checked = false
+    empty.checked = false
+    stage.textContent = 'STEP 1 / 4 · READY'
+    status.textContent = 'The hoe locks onto this tile. Try a swing.'
+    setSwingControls(false)
+  }
+
+  function startSwing() {
+    const tileStartsOccupied = occupied.checked
+    const noStamina = empty.checked
+    const duration = noStamina ? 8000 : 4000
+
+    clearSwingTimers()
+    setSwingFrame(0)
+    swingDemo.dataset.phase = 'windup'
+    swingDemo.dataset.occupied = String(tileStartsOccupied)
+    swingDemo.dataset.outcome = 'pending'
+    swingDemo.dataset.slow = String(noStamina)
+    stage.textContent = noStamina ? 'SLOW WIND-UP · STEP 1 / 4' : 'SWINGING · STEP 1 / 4'
+    status.textContent = noStamina
+      ? 'No stamina: this swing takes twice as long.'
+      : 'The hit is locked to this tile while the hoe winds up.'
+    setSwingControls(true)
+
+    for (let frame = 1; frame <= 3; frame += 1) {
+      swingTimers.push(window.setTimeout(() => {
+        setSwingFrame(frame)
+        stage.textContent = `${noStamina ? 'SLOW WIND-UP' : 'SWINGING'} · STEP ${frame + 1} / 4`
+      }, duration * frame / 4))
+    }
+
+    swingTimers.push(window.setTimeout(() => {
+      swingDemo.dataset.phase = 'landed'
+      swingDemo.dataset.occupied = String(tileStartsOccupied)
+      swingDemo.dataset.outcome = tileStartsOccupied ? 'miss' : 'hit'
+      stage.textContent = tileStartsOccupied ? 'STEP 4 / 4 · MISS' : 'STEP 4 / 4 · HIT'
+      status.textContent = tileStartsOccupied
+        ? 'The tile was already occupied. The hit misses, so no stamina is spent.'
+        : noStamina
+          ? 'The soil changes. The stamina cost is applied after the hit; the empty bar only made the swing slower.'
+          : 'The soil changes. The stamina cost is applied after the hit.'
+      setSwingControls(false)
+    }, duration))
+  }
+
+  go.addEventListener('click', startSwing)
+  resetSwing.addEventListener('click', resetSwingDemo)
+  occupied.addEventListener('change', () => {
+    if (swingDemo.dataset.phase === 'ready') {
+      swingDemo.dataset.occupied = String(occupied.checked)
+    }
+  })
+  resetSwingDemo()
+  swingDemo.hidden = false
+}
