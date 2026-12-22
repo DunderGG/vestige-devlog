@@ -114,6 +114,8 @@ if (swingDemo) {
   const stage = swingDemo.querySelector('[data-swing-stage]')
   const go = swingDemo.querySelector('[data-swing-go]')
   const resetSwing = swingDemo.querySelector('[data-swing-reset]')
+  const previousFrame = swingDemo.querySelector('[data-swing-previous]')
+  const nextFrame = swingDemo.querySelector('[data-swing-next]')
   const occupied = swingDemo.querySelector('[data-swing-occupied]')
   const empty = swingDemo.querySelector('[data-swing-empty]')
   let swingTimers = []
@@ -125,13 +127,29 @@ if (swingDemo) {
 
   function setSwingFrame(index) {
     swingDemo.dataset.step = String(index)
+    previousFrame.disabled = index === 0 || swingDemo.dataset.phase === 'windup'
+    nextFrame.disabled = index === 3 || swingDemo.dataset.phase === 'windup'
+
+    if (swingDemo.dataset.phase === 'ready') {
+      stage.textContent = `STEP ${index + 1} / 4 · READY`
+    } else if (swingDemo.dataset.phase === 'landed') {
+      const outcomeLabel = swingDemo.dataset.outcome === 'hit' ? 'HIT' : 'MISS'
+      stage.textContent = `STEP ${index + 1} / 4 · ${outcomeLabel}`
+    }
   }
 
   function setSwingControls(disabled) {
     go.disabled = disabled
     occupied.disabled = disabled
     empty.disabled = disabled
+    previousFrame.disabled = disabled || Number(swingDemo.dataset.step) === 0
+    nextFrame.disabled = disabled || Number(swingDemo.dataset.step) === 3
     go.setAttribute('aria-busy', String(disabled))
+  }
+
+  function navigateSwingFrame(amount) {
+    if (swingDemo.dataset.phase === 'windup') return
+    setSwingFrame(Number(swingDemo.dataset.step) + amount)
   }
 
   function resetSwingDemo() {
@@ -188,6 +206,8 @@ if (swingDemo) {
 
   go.addEventListener('click', startSwing)
   resetSwing.addEventListener('click', resetSwingDemo)
+  previousFrame.addEventListener('click', () => navigateSwingFrame(-1))
+  nextFrame.addEventListener('click', () => navigateSwingFrame(1))
   occupied.addEventListener('change', () => {
     if (swingDemo.dataset.phase === 'ready') {
       swingDemo.dataset.occupied = String(occupied.checked)

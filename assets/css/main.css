@@ -660,6 +660,19 @@ figcaption { margin-top: 6px; color: var(--muted); font-size: 0.85rem; text-alig
 .swing-demo[data-step="1"] .swing-sequence { transform: translateX(-25%); }
 .swing-demo[data-step="2"] .swing-sequence { transform: translateX(-50%); }
 .swing-demo[data-step="3"] .swing-sequence { transform: translateX(-75%); }
+.swing-frame-controls { display: flex; justify-content: space-between; gap: 8px; width: min(100%, 360px); margin: 8px auto 0; }
+.swing-frame-controls button {
+	padding: 6px 10px;
+	border: 1px solid rgba(176, 141, 87, .3);
+	border-radius: 5px;
+	color: #c7c7b9;
+	background: rgba(15, 27, 29, .72);
+	font: inherit;
+	cursor: pointer;
+}
+.swing-frame-controls button:hover { border-color: var(--brass); color: #f3ead4; }
+.swing-frame-controls button:focus-visible { outline: 2px solid var(--brass); outline-offset: 2px; }
+.swing-frame-controls button:disabled { opacity: .45; cursor: default; }
 .swing-stage {
 	position: absolute;
 	right: 8px;
