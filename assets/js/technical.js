@@ -326,7 +326,7 @@ if (saveDemo) {
       id: 'choose',
       label: 'CHOOSE',
       scene: 'A robot checks two save records and selects the newest readable one.',
-      text: 'On launch, both slots get checked, and the newest readable save for this format wins. If either slot uses a newer format, loading and writes stop instead of guessing.',
+      text: 'On launch, the game checks both slots and picks the newest save it can read. If a slot uses a newer save layout this version does not understand, loading and saving stop so that data is not overwritten.',
     },
     {
       id: 'restore',
