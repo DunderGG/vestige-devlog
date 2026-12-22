@@ -1,6 +1,45 @@
-<p>What happens if you try to harvest with a full bag? The crop stays in the ground.
-  That check is one of 116 farming tests in the editor. Checking whether Escape closes
-  the bag takes a separate run in an off-screen game, where the key reaches the actual menu.</p>
+<p>Testing happens at several levels, from compiling the game to exercising input through its UI. Pick a station to see what each check is for.</p>
+
+<section class="test-console" aria-labelledby="test-console-title" data-test-console hidden>
+  <div class="test-console-head">
+    <div class="test-console-mark" aria-hidden="true"><span></span><span></span><span></span></div>
+    <div class="test-console-heading">
+      <p class="meta">PROJECT VERIFICATION · FIELD REPORT</p>
+      <h4 id="test-console-title">Checks behind the build</h4>
+    </div>
+    <div class="test-console-total">
+      <span data-test-total-label>EDITOR SUITE</span>
+      <strong data-test-total>1,515</strong>
+      <small data-test-total-unit>test methods · 20 Dec</small>
+    </div>
+  </div>
+
+  <div class="test-console-layout">
+    <div class="test-stations" role="group" aria-label="Choose a verification station">
+      <button type="button" data-test-station="build" aria-pressed="false">
+        <span class="test-station-index">01</span><span class="test-station-label">Build</span><span class="test-station-kind">COMPILE</span>
+      </button>
+      <button type="button" data-test-station="editor" aria-pressed="true">
+        <span class="test-station-index">02</span><span class="test-station-label">Editor suite</span><span class="test-station-kind">CQTEST</span>
+      </button>
+      <button type="button" data-test-station="game" aria-pressed="false">
+        <span class="test-station-index">03</span><span class="test-station-label">Game suite</span><span class="test-station-kind">INPUT</span>
+      </button>
+      <button type="button" data-test-station="milestone" aria-pressed="false">
+        <span class="test-station-index">04</span><span class="test-station-label">Milestone</span><span class="test-station-kind">SHIPPING</span>
+      </button>
+    </div>
+
+    <div class="test-console-readout" aria-live="polite" aria-atomic="true">
+      <div class="test-readout-top"><span data-test-kicker>STATION 02 / EDITOR SUITE</span><span class="test-readout-signal" aria-hidden="true"><i></i> CHECK TYPE</span></div>
+      <h5 data-test-title>Game rules, checked in the editor</h5>
+      <p data-test-description>The CQTest suite checks the rules behind farming, inventory and other systems. A full bag blocks a harvest; a dry crop stops growing.</p>
+      <div class="test-readout-footer"><span>GOOD FOR CATCHING</span><strong data-test-purpose>Rule and state regressions</strong></div>
+    </div>
+  </div>
+
+  <p class="test-console-note">Counts are test methods, not a pass rate or code coverage score. The editor and game totals are from 20 December.</p>
+</section>
 
 {{/* Count TEST_METHOD declarations under Source/Vestige/Tests by enclosing class.
      ClientContext goes in Game. Each group uses its largest displayed area as the scale. */}}
@@ -13,45 +52,45 @@
     (dict "area" "Bag" "counts" (slice 0 5 5) "file" "VestigeBagInput" "rule" "Tab closes the bag even when a slot has keyboard focus.")
     (dict "area" "Settings" "counts" (slice 0 0 18) "file" "VestigeSettingsInput" "rule" "Pressing down on the gamepad skips the disabled resolution setting.")))
 }}
-<p class="meta">CQTest methods in 2026. Totals include all areas. Bars compare selected areas
-  within each table. Method counts show suite size. Pass rates and code coverage require separate measurements.</p>
-{{ range $groups }}
-<table>
-  <caption>{{ .name }} run</caption>
-  <thead>
-    <tr><th scope="col">Area</th><th scope="col">15 Nov</th><th scope="col">30 Nov</th><th scope="col">20 Dec</th></tr>
-  </thead>
-  <tbody>
-    {{ $scale := .max }}
-    {{ range .rows }}
-    <tr>
-      <th scope="row">{{ .area }}</th>
-      {{ range .counts }}
-      <td>{{ . }}<svg aria-hidden="true" width="100%" height="5" style="display:block" viewBox="0 0 {{ $scale }} 5" preserveAspectRatio="none"><rect width="{{ . }}" height="5" fill="currentColor"/></svg></td>
+<details class="test-history">
+  <summary>Browse suite growth and example checks</summary>
+  <p class="meta">CQTest methods in 2026. Bars compare selected areas within each table. Counts show suite size.</p>
+  {{ range $groups }}
+  <table>
+    <caption>{{ .name }} run</caption>
+    <thead>
+      <tr><th scope="col">Area</th><th scope="col">15 Nov</th><th scope="col">30 Nov</th><th scope="col">20 Dec</th></tr>
+    </thead>
+    <tbody>
+      {{ $scale := .max }}
+      {{ range .rows }}
+      <tr>
+        <th scope="row">{{ .area }}</th>
+        {{ range .counts }}
+        <td>{{ . }}<svg aria-hidden="true" width="100%" height="5" style="display:block" viewBox="0 0 {{ $scale }} 5" preserveAspectRatio="none"><rect width="{{ . }}" height="5" fill="currentColor"/></svg></td>
+        {{ end }}
+      </tr>
       {{ end }}
-    </tr>
-    {{ end }}
-  </tbody>
-  <tfoot><tr><th scope="row">All areas</th>{{ range .total }}<td>{{ . }}</td>{{ end }}</tr></tfoot>
-</table>
-<details>
-  <summary>What do the {{ lower .name }} tests check?</summary>
-  <ul>
-    {{ range .rows }}
-    <li><a href="{{ site.Params.repo }}/blob/main/Source/Vestige/Tests/{{ .file }}Tests.cpp">{{ .area }}</a> — {{ .rule }}</li>
-    {{ end }}
-  </ul>
-</details>
-{{ end }}
-<details>
-  <summary>How the counts were collected</summary>
-  <p>Each <code>TEST_METHOD</code> in the test folder counts once, including screenshot checks.
-    Classes marked <code>ClientContext</code> go in the game table. One method can check several
-    cases, so combining tests can lower a count while keeping the same rules covered.</p>
-  <p>Browse the snapshots for
-    <a href="{{ site.Params.repo }}/tree/0006231087d5459ab01f916cef75de516f7f0465/Source/Vestige/Tests">15 November</a>,
-    <a href="{{ site.Params.repo }}/tree/8606d483da6e474358e1beb28d2220613f777e89/Source/Vestige/Tests">30 November</a> and
-    <a href="{{ site.Params.repo }}/tree/d9c97e29a932838f010cfc09ce8fb95a23ca83b9/Source/Vestige/Tests">20 December</a>,
-    or see the <a href="{{ site.Params.repo }}/blob/main/Docs/TestStrategy.md">test strategy</a>
-    and <a href="{{ site.Params.repo }}/blob/main/Tools/Verify-Vestige.ps1">run script</a>.</p>
+    </tbody>
+    <tfoot><tr><th scope="row">All areas</th>{{ range .total }}<td>{{ . }}</td>{{ end }}</tr></tfoot>
+  </table>
+  <details>
+    <summary>What do the {{ lower .name }} tests check?</summary>
+    <ul>
+      {{ range .rows }}
+      <li><a href="{{ site.Params.repo }}/blob/main/Source/Vestige/Tests/{{ .file }}Tests.cpp">{{ .area }}</a> — {{ .rule }}</li>
+      {{ end }}
+    </ul>
+  </details>
+  {{ end }}
+  <details>
+    <summary>How the counts were collected</summary>
+    <p>Each <code>TEST_METHOD</code> in the test folder counts once, including screenshot checks. Classes marked <code>ClientContext</code> go in the game table. One method can check several cases, so combining tests can lower a count while keeping the same rules covered.</p>
+    <p>Browse the snapshots for
+      <a href="{{ site.Params.repo }}/tree/0006231087d5459ab01f916cef75de516f7f0465/Source/Vestige/Tests">15 November</a>,
+      <a href="{{ site.Params.repo }}/tree/8606d483da6e474358e1beb28d2220613f777e89/Source/Vestige/Tests">30 November</a> and
+      <a href="{{ site.Params.repo }}/tree/d9c97e29a932838f010cfc09ce8fb95a23ca83b9/Source/Vestige/Tests">20 December</a>,
+      or see the <a href="{{ site.Params.repo }}/blob/main/Docs/TestStrategy.md">test strategy</a>
+      and <a href="{{ site.Params.repo }}/blob/main/Tools/Verify-Vestige.ps1">run script</a>.</p>
+  </details>
 </details>

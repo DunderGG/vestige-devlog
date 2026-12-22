@@ -876,3 +876,75 @@ figcaption { margin-top: 6px; color: var(--muted); font-size: 0.85rem; text-alig
 @media (prefers-reduced-motion: reduce) {
 	.save-frame { transition-duration: .01ms !important; }
 }
+
+/* A selectable overview of the project's testing layers. */
+.test-console {
+	margin: 18px 0 14px;
+	padding: 16px;
+	background: linear-gradient(145deg, rgba(28, 48, 47, .92), rgba(17, 26, 29, .96));
+	border: 1px solid rgba(119, 225, 209, .28);
+	border-radius: 8px;
+	box-shadow: 0 12px 26px rgba(0, 0, 0, .28), inset 0 1px rgba(255, 255, 255, .035);
+}
+.test-console-head { display: flex; align-items: center; gap: 12px; padding: 0 2px 13px; border-bottom: 1px solid rgba(176, 141, 87, .28); }
+.test-console-mark { display: flex; align-items: end; gap: 3px; height: 25px; padding: 5px 7px; border: 1px solid rgba(119, 225, 209, .34); border-radius: 4px; background: rgba(15, 27, 29, .8); }
+.test-console-mark span { width: 4px; border-radius: 2px; background: var(--teal); box-shadow: 0 0 8px rgba(119, 225, 209, .42); }
+.test-console-mark span:nth-child(1) { height: 8px; }
+.test-console-mark span:nth-child(2) { height: 14px; }
+.test-console-mark span:nth-child(3) { height: 10px; }
+.test-console-heading { flex: 1; }
+.test-console-heading .meta { margin: 0 0 2px; font-size: .64rem; letter-spacing: .13em; }
+.test-console h4 { margin: 0; font-size: 1.13rem; }
+.test-console-total { min-width: 112px; padding-left: 13px; border-left: 1px solid rgba(176, 141, 87, .32); text-align: right; }
+.test-console-total > * { display: block; }
+.test-console-total span, .test-console-total small { color: #c1bdad; font-size: .62rem; letter-spacing: .07em; }
+.test-console-total strong { color: #f0d7a4; font-size: 1.42rem; line-height: 1.15; }
+.test-console-total small { letter-spacing: 0; }
+.test-console-layout { display: grid; grid-template-columns: minmax(155px, .75fr) minmax(0, 1.6fr); gap: 10px; padding-top: 12px; }
+.test-stations { display: grid; gap: 5px; }
+.test-stations button {
+	display: grid;
+	grid-template-columns: 29px minmax(0, 1fr) auto;
+	align-items: center;
+	gap: 6px;
+	min-height: 46px;
+	padding: 6px 9px;
+	border: 1px solid rgba(176, 141, 87, .25);
+	border-radius: 5px;
+	color: #c7c7b9;
+	background: rgba(15, 27, 29, .72);
+	font: inherit;
+	text-align: left;
+	cursor: pointer;
+}
+.test-stations button:hover { border-color: var(--brass); color: #f3ead4; }
+.test-stations button[aria-pressed="true"] { border-color: rgba(119, 225, 209, .8); color: #edf3df; background: rgba(38, 69, 66, .72); box-shadow: inset 3px 0 var(--teal); }
+.test-station-index { color: var(--brass); font-size: .64rem; font-weight: 750; }
+.test-station-label { font-size: .84rem; font-weight: 700; }
+.test-station-kind { color: #a4e0d7; font-size: .55rem; letter-spacing: .07em; }
+.test-stations button:focus-visible { outline: 2px solid var(--brass); outline-offset: 2px; }
+.test-console-readout { display: flex; flex-direction: column; min-height: 198px; padding: 13px 15px; border: 1px solid rgba(119, 225, 209, .2); border-radius: 5px; background: radial-gradient(ellipse at 92% 5%, rgba(119, 225, 209, .1), transparent 38%), rgba(10, 20, 22, .76); }
+.test-readout-top { display: flex; justify-content: space-between; gap: 8px; color: #a4e0d7; font-size: .62rem; font-weight: 750; letter-spacing: .09em; }
+.test-readout-signal { color: #c1bdad; }
+.test-readout-signal i { display: inline-block; width: 6px; height: 6px; margin-right: 4px; border-radius: 50%; background: var(--brass); box-shadow: 0 0 7px rgba(217, 183, 126, .65); }
+.test-console-readout h5 { margin: 13px 0 5px; color: #f0d7a4; font-size: 1rem; }
+.test-console-readout > p { margin: 0; color: #d7d4c7; font-size: .86rem; line-height: 1.5; }
+.test-readout-footer { display: flex; flex-wrap: wrap; align-items: baseline; gap: 5px 10px; margin-top: auto; padding-top: 12px; }
+.test-readout-footer span { color: #a4e0d7; font-size: .58rem; font-weight: 750; letter-spacing: .08em; }
+.test-readout-footer strong { color: #e8dccb; font-size: .78rem; }
+.test-console-note { margin: 10px 2px 0; color: #b7b6aa; font-size: .7rem; }
+.test-history { margin-top: 14px !important; }
+@media (max-width: 560px) {
+	.test-console { padding: 11px; }
+	.test-console-head { align-items: start; gap: 8px; }
+	.test-console-mark { margin-top: 3px; }
+	.test-console-heading .meta { font-size: .55rem; }
+	.test-console h4 { font-size: 1rem; }
+	.test-console-total { min-width: 82px; padding-left: 8px; }
+	.test-console-total strong { font-size: 1.18rem; }
+	.test-console-layout { grid-template-columns: 1fr; }
+	.test-stations { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+	.test-stations button { grid-template-columns: 23px minmax(0, 1fr); min-height: 42px; }
+	.test-station-kind { grid-column: 2; }
+	.test-console-readout { min-height: 185px; }
+}

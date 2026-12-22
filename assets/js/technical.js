@@ -405,3 +405,71 @@ if (saveDemo) {
   setSaveStep(0)
   saveDemo.hidden = false
 }
+
+const testConsole = document.querySelector('[data-test-console]')
+if (testConsole) {
+  const stations = {
+    build: {
+      label: 'BUILD TARGETS',
+      total: '2',
+      unit: 'targets · source changes',
+      kicker: 'STATION 01 / BUILD',
+      title: 'Does the game compile?',
+      description: 'Verification builds the editor target. When C++ changes, it also builds the game target, which has no editor-only code.',
+      purpose: 'Compile errors across both targets',
+    },
+    editor: {
+      label: 'EDITOR SUITE',
+      total: '1,515',
+      unit: 'test methods · 20 Dec',
+      kicker: 'STATION 02 / EDITOR SUITE',
+      title: 'Game rules, checked in the editor',
+      description: 'The CQTest suite checks the rules behind farming, inventory and other systems. A full bag blocks a harvest; a dry crop stops growing.',
+      purpose: 'Rule and state regressions',
+    },
+    game: {
+      label: 'GAME SUITE',
+      total: '70',
+      unit: 'test methods · 20 Dec',
+      kicker: 'STATION 03 / GAME SUITE',
+      title: 'Input, exercised in a game window',
+      description: 'ClientContext tests run in an off-screen game so keys reach the real UI. For example, Escape closes the bag even when a slot has focus.',
+      purpose: 'Input and focus regressions',
+    },
+    milestone: {
+      label: 'CHECKPOINT',
+      total: 'QA',
+      unit: 'before milestone play-tests',
+      kicker: 'STATION 04 / MILESTONE',
+      title: 'A shipping build gets a check too',
+      description: 'Before each milestone play-test, the Shipping configuration is built and packaged, then its log is checked for errors.',
+      purpose: 'Problems that appear in a packaged build',
+    },
+  }
+  const stationButtons = [...testConsole.querySelectorAll('[data-test-station]')]
+  const fields = {
+    label: testConsole.querySelector('[data-test-total-label]'),
+    total: testConsole.querySelector('[data-test-total]'),
+    unit: testConsole.querySelector('[data-test-total-unit]'),
+    kicker: testConsole.querySelector('[data-test-kicker]'),
+    title: testConsole.querySelector('[data-test-title]'),
+    description: testConsole.querySelector('[data-test-description]'),
+    purpose: testConsole.querySelector('[data-test-purpose]'),
+  }
+
+  function selectTestStation(name) {
+    const station = stations[name]
+    if (!station) return
+    stationButtons.forEach((button) => {
+      button.setAttribute('aria-pressed', String(button.dataset.testStation === name))
+    })
+    Object.keys(fields).forEach((key) => {
+      fields[key].textContent = station[key]
+    })
+  }
+
+  stationButtons.forEach((button) => {
+    button.addEventListener('click', () => selectTestStation(button.dataset.testStation))
+  })
+  testConsole.hidden = false
+}
