@@ -728,6 +728,21 @@ figcaption { margin-top: 6px; color: var(--muted); font-size: 0.85rem; text-alig
 .performance-time { line-height: 1.3; }
 .performance-limit { color: var(--muted); font-size: .75rem; }
 .performance-method { margin: 14px 0 0; color: var(--muted); font-size: .85rem; }
+@media (hover: hover) and (forced-colors: none) {
+	.performance-dials li:hover {
+		border-color: color-mix(in srgb, var(--dial-ink) 70%, transparent);
+		box-shadow: 0 4px 14px #0006, inset 0 0 26px color-mix(in srgb, var(--dial-ink) 12%, transparent);
+	}
+	.performance-dials li:hover .performance-needle { filter: drop-shadow(0 0 4px var(--dial-ink)); }
+	.performance-dials li:hover .performance-percent { text-shadow: 0 0 10px var(--dial-ink); }
+}
+@media (hover: hover) and (forced-colors: none) and (prefers-reduced-motion: no-preference) {
+	.performance-dials li { transition: border-color .18s ease, box-shadow .18s ease; }
+	.performance-dial { transition: translate .18s ease; }
+	.performance-needle { transition: filter .18s ease; }
+	.performance-percent { transition: text-shadow .18s ease; }
+	.performance-dials li:hover .performance-dial { translate: 0 -2px; }
+}
 @media (forced-colors: active) {
 	.performance-ticks, .performance-needle { forced-color-adjust: none; }
 }
