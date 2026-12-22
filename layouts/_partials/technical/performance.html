@@ -1,4 +1,5 @@
-<p>We time a packaged build on the desktop to see where the farm uses its frame budget. Choose a benchmark to see what fits and what runs over.</p>
+<p>Can the farm keep a steady 60 frames a second when the field is full, the shadows are long, and it’s time to save? Each frame gets about 16.6 milliseconds at 60 fps. We give jobs like drawing the farm their own share of that time, and we give overnight chores a separate allowance during the sleep transition.</p>
+<p>Pick a benchmark to see where the time went. Each needle shows how much of its own budget a measurement used. Past the white tick at 100%, the dial turns amber.</p>
 
 {{/* December measurements from the packaged Home Farm benchmark; November measurements
      from the instanced-tiles retest. Limits come from Architecture.md, section 10. */}}
@@ -6,8 +7,8 @@
 {{ $benchmarks := slice
   (dict "id" "noon" "name" "Farm at noon" "date" "13 December 2026"
     "heading" "GPU time from three farm views"
-    "finding" "All three views exceeded the 3.7 ms desktop GPU budget, with the far corner furthest over."
-    "method" "Median GPU times from stationary noon views with production grass and shadows."
+    "setup" "First we tried standing very still. We stopped at three spots at noon, left the grass and shadows on, and measured the median time the graphics card spent drawing each view."
+    "takeaway" "All three views ran over the desktop GPU budget. The far corner was the priciest, at 4.51 ms against 3.7 ms. The breakdown gives us somewhere to look next. Shadow rendering exceeded its own allowance at the player start and far corner, while clouds went over theirs at the west edge."
     "source" (printf "%s#2026-12-13-packaged-home-farm-ground-benchmark" $results)
     "rows" (slice
       (dict "label" "Player start" "time" "4.181" "value" 4.181 "limit" 3.7)
@@ -15,8 +16,8 @@
       (dict "label" "West edge" "time" "4.276" "value" 4.276 "limit" 3.7)))
   (dict "id" "walk" "name" "Farm walk" "date" "13 December 2026"
     "heading" "A walk through the field and farmhouse"
-    "finding" "The GPU exceeded its budget at low sun and at night. Every frame on both walks finished within the 16 ms desktop hitch limit."
-    "method" "Both walks followed the same 107.5 m route with grass on and started with 400 ripe turnips."
+    "setup" "Then we stretched our legs. Both runs followed the same 107.5 m route through a field of 400 ripe turnips, into the farmhouse and along the west edge. One was at low sun and the other after dark."
+    "takeaway" "The two needles for each walk answer different questions. The median GPU time tells us what drawing a typical frame costs, and the slowest whole frame tells us whether we hit a hitch. Both walks went over the GPU budget, yet even the slowest frame came in under 11 ms against a 16 ms hitch limit. We also tried mowing the grass by turning it off. That shifted the median GPU time by only about a hundredth of a millisecond on this route."
     "source" (printf "%s#L154-L164" $results)
     "rows" (slice
       (dict "label" "Low sun · median GPU" "time" "4.904" "value" 4.904 "limit" 3.7)
@@ -25,8 +26,8 @@
       (dict "label" "Night · slowest frame" "time" "10.490" "value" 10.490 "limit" 16)))
   (dict "id" "field" "name" "Crop stress test" "date" "5 November 2026"
     "heading" "A field of 3,600 ripe turnips"
-    "finding" "The GPU exceeded its desktop budget. The new-day frame, including the save, took just over a quarter of its allowance."
-    "method" "Frame and GPU times are means. The new-day needle shows the slower of two runs following the switch to instanced farm tiles."
+    "setup" "What if the farm went a little overboard on turnips? In the November build, we filled a 60 × 60 test field with ripe crops and let the clock roll into the next day."
+    "takeaway" "Switching from one actor per tile to shared mesh instances cut the game thread’s time to build that field from 237–270 ms to 23–33 ms. The average frame in play was 5.1 ms before and after the change, and the GPU still went over its own budget. When morning came around, the frame that handled the new day and saved the game used just over a quarter of its separate 50 ms allowance in the slower of two runs."
     "source" (printf "%s#L239-L245" $results)
     "rows" (slice
       (dict "label" "Frame time · 60 fps target" "time" "5.1" "value" 5.1 "limit" 16.6)
@@ -50,9 +51,8 @@
     <figcaption>
       <h4>{{ .heading }}</h4>
       <p class="meta">{{ .date }} · Packaged Development · 1080p High</p>
-      <p>{{ .finding }}</p>
+      <p>{{ .setup }}</p>
     </figcaption>
-    <p class="performance-legend">The white tick marks 100% of budget on every dial.</p>
     <ul class="performance-dials" role="list">
       {{ range .rows }}
       {{ $percent := div (mul .value 100.0) .limit }}
@@ -69,13 +69,14 @@
       </li>
       {{ end }}
     </ul>
-    <p class="performance-method">{{ .method }} <a href="{{ site.Params.repo }}/blob/{{ .source }}">Recorded results</a>.</p>
+    <p>{{ .takeaway }}</p>
+    <p class="performance-method"><a href="{{ site.Params.repo }}/blob/{{ .source }}">Recorded results</a></p>
   </figure>
   {{ end }}
 </fieldset>
 
 <details>
   <summary>Why can a fast frame still miss the GPU budget?</summary>
-  <p>The 60 fps goal leaves about 16.6 ms for a whole frame. These off-screen tests ran on a Ryzen 7 9800X3D and RTX 4070 Ti Super, so the project uses tighter desktop limits to allow for slower target hardware. GPU and CPU work overlap during a frame and have separate budgets.</p>
-  <p>These are desktop measurements. The laptop check and confirmation on target-class hardware are still open. See the <a href="{{ site.Params.repo }}/blob/main/Docs/Architecture.md#checking-the-budget-without-the-target-hardware">desktop budget calculations</a>.</p>
+  <p>We’re aiming for 1080p High on an RTX 2060-class PC, with 14 ms set aside for the GPU. The RTX 4070 Ti Super in our test desktop is roughly three times as fast by our estimate. We divide the 14 ms by three and shave off another 20% for uncertainty. That gives us the 3.7 ms line on the GPU dials.</p>
+  <p>The CPU can work on farm rules while the GPU draws, so their times overlap. A low whole-frame time on this desktop can still leave the GPU with too much work for a slower card. We’ll check the estimate with a laptop run and a run on target-class hardware. <a href="{{ site.Params.repo }}/blob/main/Docs/Architecture.md#checking-the-budget-without-the-target-hardware">How we set the desktop budgets</a>.</p>
 </details>

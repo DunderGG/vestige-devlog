@@ -652,7 +652,6 @@ figcaption { margin-top: 6px; color: var(--muted); font-size: 0.85rem; text-alig
 .performance-chart .meta { margin: 3px 0; }
 .performance-chart figcaption { text-align: left; }
 .performance-chart figcaption > p:last-child { margin: 8px 0 12px; }
-.performance-legend { margin: 0 0 8px; color: var(--muted); font-size: .8rem; }
 .performance-dials {
 	display: grid;
 	grid-template-columns: repeat(auto-fit, minmax(min(100%, 116px), 1fr));
