@@ -50,6 +50,18 @@ Every Friday. The draft is ready by the Wednesday before, so there are two days 
 - Repository secrets (Settings > Secrets and variables > Actions): `FTP_SERVER` (`ns7.inleed.net`, the name on Inleed's certificate), `FTP_USERNAME` and `FTP_PASSWORD`, for the FTP account that only reaches the `vestige` folder (`public_html/vestige`).
 - Optional, for previews on Windows: `winget install -e --id Hugo.Hugo` (Hugo 0.172.3 or later).
 
+## Refresh the technical page
+
+Use Node.js 20 or later with the game checked out in a sibling folder named `ProjectVestige`. Run this from the devlog root.
+
+```sh
+node tools/architecture.mjs
+```
+
+The script reads the game repository's current `HEAD` and writes `data/architecture.json`. Check the recorded revision and review the folder summaries and architecture status in `content/technical/index.md`. Preview the page with `hugo server`, then commit the snapshot with the page changes.
+
+Hugo builds the page from the committed snapshot, so a site build requires only Hugo.
+
 ## Where things are
 
 | Path | What |
