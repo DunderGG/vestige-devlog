@@ -728,6 +728,7 @@ figcaption { margin-top: 6px; color: var(--muted); font-size: 0.85rem; text-alig
 .performance-time { line-height: 1.3; }
 .performance-limit { color: var(--muted); font-size: .75rem; }
 .performance-method { margin: 14px 0 0; color: var(--muted); font-size: .85rem; }
+.performance-breakdown thead th { font-size: .8rem; }
 @media (hover: hover) and (forced-colors: none) {
 	.performance-dials li:hover {
 		border-color: color-mix(in srgb, var(--dial-ink) 70%, transparent);

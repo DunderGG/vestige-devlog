@@ -3,12 +3,13 @@
 
 {{/* December measurements from the packaged Home Farm benchmark; November measurements
      from the instanced-tiles retest. Limits come from Architecture.md, section 10. */}}
-{{ $results := "89b521f75e30bf58c79d78e8aac87c91dddab8bf/Docs/PerformanceBaseline.md" }}
+{{ $revision := "89b521f75e30bf58c79d78e8aac87c91dddab8bf" }}
+{{ $results := printf "%s/Docs/PerformanceBaseline.md" $revision }}
 {{ $benchmarks := slice
   (dict "id" "noon" "name" "Farm at noon" "date" "13 December 2026"
     "heading" "GPU time from three farm views"
     "setup" "First we tried standing very still. We stopped at three spots at noon, left the grass and shadows on, and measured the median time the graphics card spent drawing each view."
-    "takeaway" "All three views ran over the desktop GPU budget. The far corner was the priciest, at 4.51 ms against 3.7 ms. The breakdown gives us somewhere to look next. Shadow rendering exceeded its own allowance at the player start and far corner, while clouds went over theirs at the west edge."
+    "takeaway" "All three views ran over the desktop GPU budget. The far corner was the priciest, at 4.51 ms against 3.7 ms. Edge smoothing went over its allowance everywhere, while the cost of shadows and clouds depended on where we stood."
     "source" (printf "%s#2026-12-13-packaged-home-farm-ground-benchmark" $results)
     "rows" (slice
       (dict "label" "Player start" "time" "4.181" "value" 4.181 "limit" 3.7)
@@ -70,6 +71,25 @@
       {{ end }}
     </ul>
     <p>{{ .takeaway }}</p>
+    {{ if eq .id "noon" }}
+    <details>
+      <summary>Where did the GPU spend its time?</summary>
+      <p>Even at a standstill, the GPU has chores. Here are three that went over budget in at least one view. For edge smoothing we use Unreal’s Temporal Super Resolution (TSR), which uses earlier frames to soften jagged edges.</p>
+      <table class="performance-breakdown">
+        <caption>Median times in milliseconds. Bold timings are over budget.</caption>
+        <thead>
+          <tr><th scope="col">View</th><th scope="col">Shadow maps</th><th scope="col">Clouds</th><th scope="col">TSR</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Desktop budget</th><td>0.48</td><td>0.40</td><td>0.53</td></tr>
+          <tr><th scope="row">Player start</th><td><strong>0.508</strong></td><td>0.016</td><td><strong>0.617</strong></td></tr>
+          <tr><th scope="row">Far corner</th><td><strong>0.609</strong></td><td><strong>0.403</strong></td><td><strong>0.574</strong></td></tr>
+          <tr><th scope="row">West edge</th><td>0.400</td><td><strong>0.547</strong></td><td><strong>0.573</strong></td></tr>
+        </tbody>
+      </table>
+      <p>The biggest cloud bill came at the west edge, while building shadow maps cost the most at the far corner. That gives us two good spots to revisit when testing cheaper clouds and sun shadows. <a href="{{ site.Params.repo }}/blob/{{ $revision }}/Docs/Systems/29-Lighting.md#the-performance-budget-for-lighting">Rendering budgets</a>.</p>
+    </details>
+    {{ end }}
     <p class="performance-method"><a href="{{ site.Params.repo }}/blob/{{ .source }}">Recorded results</a></p>
   </figure>
   {{ end }}
