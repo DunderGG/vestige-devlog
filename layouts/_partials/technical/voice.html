@@ -1,15 +1,21 @@
+{{- $post := site.GetPage "/posts/2026-12-04-stars-and-coins" }}
 {{- $stations := slice
-  (dict "clip" (.Resources.GetMatch "caretaker-greeting.mp3") "label" "Caretaker greeting")
+  (dict "clip" (.Resources.GetMatch "caretaker-greeting.mp3") "label" "Caretaker morning greeting")
   (dict "clip" (.Resources.GetMatch "postcard-reading.mp3") "label" "Postcard reading")
+  (dict "clip" (.Resources.GetMatch "caretaker-evening.mp3") "label" "Caretaker evening greeting")
+  (dict "clip" ($post.Resources.GetMatch $post.Params.inworld.audio) "label" "Late transmission")
 }}
 <p>Project Vestige’s voices start with a written description of how a character should sound. I run Qwen3-TTS locally to generate audition takes and pick one by ear. I keep that take and its transcript as the character’s reference. The model uses the same reference for each new line, so the voice stays consistent across takes.</p>
 <p>Whisper transcribes each take so I can compare what it heard with the script and catch skipped or changed words. I listen for delivery and timing. A separate filter gives the caretaker his mechanical sound. In Unreal, each finished clip is linked to an entry in the dialogue string table. The game plays the clip when it shows the matching text.</p>
 
-<h4>Listen to two voices</h4>
-<p>Hear a finished greeting from the game and a dry read of a postcard from the devlog.</p>
+<h4>Listen to the samples</h4>
+<p>Hear two caretaker greetings from the game, a dry postcard reading, and a <a href="{{ $post.RelPermalink }}">transmission</a> with radio effects.</p>
 {{ partial "radio.html" (dict "stations" $stations) }}
 <details>
   <summary>Sample transcripts</summary>
-  <p><strong>Caretaker greeting</strong><br>I opened the shutters at first light. The house likes a bright morning.</p>
+  <p><strong>Caretaker morning greeting</strong><br>I opened the shutters at first light. The house likes a bright morning.</p>
   <p><strong>Postcard reading</strong><br>Put in a row of turnips behind the house where I’m staying. Nobody asked me to. I just wanted to. The ground is mostly stones. Took two days to clear it.</p>
+  <p><strong>Caretaker evening greeting</strong><br>Evening. It gets properly dark out here. Mind the step by the door.</p>
+  <p><strong>Late transmission</strong></p>
+  {{ $post.RenderString (dict "display" "block") $post.Params.inworld.text }}
 </details>
