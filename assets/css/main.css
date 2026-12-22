@@ -620,6 +620,118 @@ figcaption { margin-top: 6px; color: var(--muted); font-size: 0.85rem; text-alig
 .tech-topic th:first-child { width: 31%; }
 .tech-topic th, .tech-topic td { border-bottom: 1px solid var(--line); padding: 6px 4px; text-align: left; }
 .tech-topic code { color: #a4e0d7; }
+/* Performance gauges on the technical page. */
+.performance {
+	min-inline-size: 0;
+	margin: 16px 0;
+	padding: clamp(12px, 3vw, 22px);
+	border: 1px solid var(--line);
+	border-radius: 8px;
+	background: linear-gradient(145deg, rgba(47, 127, 122, .16), transparent 60%), #141c21;
+}
+.performance legend { padding: 0 7px; color: var(--brass); font-weight: 650; }
+.performance-options { display: flex; flex-wrap: wrap; gap: 8px; }
+.performance-options label {
+	display: flex;
+	align-items: center;
+	gap: 7px;
+	padding: 6px 12px;
+	border: 1px solid var(--line);
+	border-radius: 5px;
+	cursor: pointer;
+	font-size: .88rem;
+}
+.performance-options label:has(:checked) { border-color: #8dd4c6; background: rgba(47, 127, 122, .22); }
+.performance-options label:has(:focus-visible) { outline: 2px solid var(--brass); outline-offset: 3px; }
+.performance-options input { margin: 0; accent-color: #8dd4c6; }
+.performance-chart { margin: 16px 0 0; }
+.performance:has([value="noon"]:checked) .performance-chart:not([data-benchmark="noon"]),
+.performance:has([value="walk"]:checked) .performance-chart:not([data-benchmark="walk"]),
+.performance:has([value="field"]:checked) .performance-chart:not([data-benchmark="field"]) { display: none; }
+.performance-chart h4 { margin: 0; }
+.performance-chart .meta { margin: 3px 0; }
+.performance-chart figcaption { text-align: left; }
+.performance-chart figcaption > p:last-child { margin: 8px 0 12px; }
+.performance-legend { margin: 0 0 8px; color: var(--muted); font-size: .8rem; }
+.performance-dials {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 116px), 1fr));
+	gap: 8px;
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+.performance-dials li {
+	--dial-ink: #9de3d5;
+	display: grid;
+	grid-template-rows: subgrid;
+	grid-row: span 4;
+	justify-items: center;
+	gap: 0;
+	padding: 10px 6px 12px;
+	border: 1px solid rgba(157, 227, 213, .22);
+	border-radius: 6px;
+	background: radial-gradient(ellipse at 50% 45%, #223238, #10171b 80%);
+	text-align: center;
+	font-variant-numeric: tabular-nums;
+}
+.performance-dials .performance-over { --dial-ink: #f0c276; }
+.performance-label { align-self: center; font-size: .8rem; line-height: 1.3; }
+.performance-dial {
+	position: relative;
+	width: min(100%, 146px);
+	aspect-ratio: 1;
+	margin-block: 4px -3px;
+	overflow: hidden;
+}
+.performance-ticks,
+.performance-ticks::before,
+.performance-ticks::after,
+.performance-needle { position: absolute; inset: 0; border-radius: 50%; }
+.performance-ticks {
+	background: conic-gradient(from 225deg, #508d86 0deg 180deg, #9b723d 180deg 270deg, transparent 270deg);
+	mask: radial-gradient(farthest-side, transparent 89%, #000 90% 96%, transparent 97%);
+	clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 50%, 0 100%);
+}
+.performance-ticks::before, .performance-ticks::after, .performance-needle::before, .performance-needle::after { content: ""; }
+.performance-ticks::before {
+	background: repeating-conic-gradient(from 224deg, #10171b 0deg 1.5deg, transparent 1.5deg 18deg);
+}
+.performance-ticks::after { background: conic-gradient(from 43deg, #fff4e3 0deg 4deg, transparent 4deg); }
+.performance-needle::before, .performance-needle::after {
+	position: absolute;
+	left: 50%;
+	translate: -50% 0;
+	background: var(--dial-ink);
+}
+.performance-needle::before {
+	top: 12%;
+	bottom: 48%;
+	width: 3px;
+	border-radius: 3px;
+}
+.performance-needle::after {
+	top: 50%;
+	translate: -50% -50%;
+	width: 11px;
+	aspect-ratio: 1;
+	border: 2px solid #29363a;
+	border-radius: 50%;
+}
+.performance-percent {
+	position: absolute;
+	inset: 64% 0 auto;
+	color: var(--dial-ink);
+	font-size: clamp(1.05rem, 3.8vw, 1.55rem);
+	font-weight: 750;
+	line-height: 1;
+}
+.performance-time { line-height: 1.3; }
+.performance-limit { color: var(--muted); font-size: .75rem; }
+.performance-method { margin: 14px 0 0; color: var(--muted); font-size: .85rem; }
+@media (forced-colors: active) {
+	.performance-ticks, .performance-needle { forced-color-adjust: none; }
+}
 .tech-flow { list-style: none; padding: 0; counter-reset: step; }
 .tech-flow > li {
 	position: relative;
