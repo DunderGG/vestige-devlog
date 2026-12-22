@@ -1,15 +1,24 @@
-{{- /* A sound clip played on an old field receiver. Called with (dict "page" .Page "clip" <MP3 resource> "label" "What you hear").
-  The real <audio controls> stays in the page and is what plays the clip; without JavaScript it is all a reader sees.
-  assets/js/radio.js hides it and wires the receiver's button, dial and readout to it. */ -}}
-{{- $clip := .clip }}
-{{- $label := .label | default "Play the clip" }}
+{{- /* A field receiver for one clip or a list of tuneable stations. Each station has an MP3 resource and label.
+  The native players are available until assets/js/radio.js takes over. */ -}}
+{{- $stations := .stations | default (slice (dict "clip" .clip "label" (.label | default "Play the clip"))) }}
+{{- $label := (index $stations 0).label }}
+{{- $canTune := gt (len $stations) 1 }}
 <div class="radio" data-radio>
-  <audio class="radio-native" controls preload="metadata" src="{{ $clip.RelPermalink }}"><a href="{{ $clip.RelPermalink }}">{{ $label }}</a></audio>
+  <div data-radio-native>
+    {{ range $stations }}
+      {{ if not .clip }}{{ errorf "Missing radio clip for %q" .label }}{{ end }}
+      {{ if $canTune }}<p>{{ .label }}</p>{{ end }}
+      <audio class="radio-native" controls preload="{{ if $canTune }}none{{ else }}metadata{{ end }}" src="{{ .clip.RelPermalink }}" aria-label="{{ .label }}"><a href="{{ .clip.RelPermalink }}">{{ .label }}</a></audio>
+    {{ end }}
+  </div>
   <div class="radio-set" hidden>
     <span class="radio-screw radio-screw-tl" aria-hidden="true"></span><span class="radio-screw radio-screw-tr" aria-hidden="true"></span>
     <span class="radio-screw radio-screw-bl" aria-hidden="true"></span><span class="radio-screw radio-screw-br" aria-hidden="true"></span>
     <div class="radio-grille" aria-hidden="true"></div>
     <div class="radio-face">
+      {{ if $canTune }}
+      <div class="radio-station" aria-live="polite" data-radio-station>{{ $label }}</div>
+      {{ end }}
       <div class="radio-dial">
         <div class="radio-scale" aria-hidden="true"><span>2</span><span>4</span><span>6</span><span>8</span><span>10</span><span>12</span></div>
         <div class="radio-needle" aria-hidden="true"></div>
@@ -19,8 +28,13 @@
         <button class="radio-play" type="button" aria-label="Play: {{ $label }}" data-label="{{ $label }}"><span class="radio-play-icon" aria-hidden="true"></span></button>
         <span class="radio-lamp" aria-hidden="true"></span>
         <span class="radio-time" aria-live="off"><span data-radio-now>0:00</span> / <span data-radio-total>0:00</span></span>
+        {{ if $canTune }}
+        <button class="radio-tune" type="button" aria-label="Tune to play a voice">Tune</button>
+        {{ else }}
         <span class="radio-badge" aria-hidden="true">RX&#8209;7</span>
+        {{ end }}
       </div>
+      <div class="radio-error" role="status" hidden></div>
     </div>
   </div>
 </div>

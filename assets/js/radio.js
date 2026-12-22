@@ -1,5 +1,4 @@
-// Drives the field receiver around a sound clip (layouts/_partials/radio.html).
-// The <audio> element plays the clip; this only swaps its controls for the receiver's.
+// Swaps the native audio controls for the field receiver (layouts/_partials/radio.html).
 (function () {
 	function fmt(s) {
 		if (!isFinite(s) || s < 0) s = 0;
@@ -9,19 +8,36 @@
 	document.querySelectorAll("[data-radio]").forEach(function (box) {
 		if (box.hasAttribute("data-radio-ready")) return;
 		box.setAttribute("data-radio-ready", "");
-		var audio = box.querySelector("audio");
+		var native = box.querySelector("[data-radio-native]");
+		var players = native.querySelectorAll("audio");
+		var audio = players[0];
 		var set = box.querySelector(".radio-set");
 		var play = box.querySelector(".radio-play");
+		var tune = box.querySelector(".radio-tune");
+		var station = box.querySelector("[data-radio-station]");
+		var error = box.querySelector(".radio-error");
 		var seek = box.querySelector(".radio-seek");
 		var now = box.querySelector("[data-radio-now]");
 		var total = box.querySelector("[data-radio-total]");
 		var label = play.getAttribute("data-label");
+		var stationIndex = -1;
 		var dragging = false;
 
-		audio.controls = false;
-		audio.hidden = true;
+		native.hidden = true;
 		set.hidden = false;
 
+		function showError() {
+			error.textContent = "Couldn’t play " + label.toLowerCase() + ". Try again or tune to another voice.";
+			if (!tune) error.textContent = "Couldn’t play the clip. Try again.";
+			error.hidden = false;
+		}
+		function start() {
+			error.hidden = true;
+			if (audio.error) audio.load();
+			audio.play().catch(function (failure) {
+				if (failure.name !== "AbortError") showError();
+			});
+		}
 		function progress() {
 			var d = audio.duration, t = audio.currentTime;
 			var p = d > 0 ? t / d : 0;
@@ -41,7 +57,35 @@
 		audio.addEventListener("play", state);
 		audio.addEventListener("pause", state);
 		audio.addEventListener("ended", function () { state(); audio.currentTime = 0; progress(); });
-		play.addEventListener("click", function () { if (audio.paused) audio.play(); else audio.pause(); });
+		audio.addEventListener("error", showError);
+		play.addEventListener("click", function () {
+			if (!audio.paused) {
+				audio.pause();
+				return;
+			}
+			if (stationIndex < 0) stationIndex = 0;
+			start();
+		});
+		if (tune) {
+			var stations = Array.from(players, function (player) {
+				return { src: player.src, label: player.getAttribute("aria-label") };
+			});
+			tune.addEventListener("click", function () {
+				stationIndex = (stationIndex + 1) % stations.length;
+				var selected = stations[stationIndex];
+				if (audio.src !== selected.src) {
+					audio.pause();
+					audio.src = selected.src;
+					total.textContent = fmt(0);
+					dragging = false;
+					progress();
+				}
+				label = selected.label;
+				station.textContent = label;
+				state();
+				start();
+			});
+		}
 		seek.addEventListener("input", function () {
 			dragging = true;
 			var d = audio.duration;

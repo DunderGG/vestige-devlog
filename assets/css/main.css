@@ -444,6 +444,24 @@ figcaption { margin-top: 6px; color: var(--muted); font-size: 0.85rem; text-alig
 }
 .radio-play:active, .radio.is-on .radio-play { transform: translateY(2px); box-shadow: 0 1px 0 #0e2523, 0 2px 3px rgba(0, 0, 0, 0.4); }
 .radio-play:focus-visible { outline: 3px solid var(--brass); outline-offset: 3px; }
+.radio-station { font-size: 0.9rem; }
+.radio-tune {
+	margin-left: auto;
+	flex: 0 0 48px;
+	height: 48px;
+	padding: 6px 0 0;
+	border: 2px solid #12302e;
+	border-radius: 50%;
+	background: linear-gradient(#47341d, #47341d) center 5px / 2px 6px no-repeat,
+		radial-gradient(circle at 40% 35%, #f0dcae, #b48f52 70%);
+	box-shadow: 0 3px 0 #0e2523, 0 4px 6px rgba(0, 0, 0, 0.4);
+	color: #2a1c0c;
+	font: bold 0.75rem Consolas, "Courier New", monospace;
+	cursor: pointer;
+}
+.radio-tune:active { transform: rotate(12deg); }
+.radio-tune:focus-visible { outline: 3px solid var(--brass); outline-offset: 3px; }
+.radio-error { font-size: 0.85rem; }
 .radio-play-icon { width: 0; height: 0; margin-left: 3px; border-style: solid; border-width: 7px 0 7px 12px; border-color: transparent transparent transparent #2a1c0c; }
 .radio.is-on .radio-play-icon { width: 11px; height: 13px; margin: 0; border: 0; border-left: 4px solid #2a1c0c; border-right: 4px solid #2a1c0c; }
 .radio-lamp {
