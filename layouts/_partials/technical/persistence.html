@@ -1,14 +1,31 @@
 <p>One farm save holds a separate record for each system. Follow the bag through a save and the next launch.</p>
-<ol class="tech-flow">
-  <li><strong>Register the bag</strong>
-    When play begins, the inventory component gives the save registry its key, <code>Base.Inventory</code>.</li>
-  <li><strong>Write the farm</strong>
-    Once the new day’s updates finish, the registry collects a versioned record from each owner. The bag records item IDs, counts and slot positions. The save subsystem writes to the other of two slots, keeping the previous save intact.</li>
-  <li><strong>Choose a save</strong>
-    On launch, the subsystem checks both slots and picks the readable save with the highest sequence number for this format. If either save uses a newer format, it stops loading and blocks writes.</li>
-  <li><strong>Restore by key</strong>
-    The registry hands each registered owner its matching record. Owners that join later get theirs when they register. An owner with no record starts with its new-game defaults.</li>
-</ol>
+<section class="save-demo" aria-labelledby="save-demo-title" hidden data-save-demo data-step="register">
+  <div class="save-demo-head">
+    <div>
+      <p class="meta">A FARM SAVE, IN FOUR STEPS</p>
+      <h4 id="save-demo-title">The bag makes a round trip</h4>
+    </div>
+    <button class="save-go" type="button" data-save-play>Play save journey</button>
+  </div>
+  <div class="save-scene" role="img" aria-label="A robot registers the field bag with the save registry" data-save-scene>
+    <img class="save-frame save-frame-register" src="{{ "img/technical-persistence-register.png" | relURL }}" alt="" aria-hidden="true" width="1774" height="887">
+    <img class="save-frame save-frame-write" src="{{ "img/technical-persistence-write.png" | relURL }}" alt="" aria-hidden="true" width="1774" height="887">
+    <img class="save-frame save-frame-choose" src="{{ "img/technical-persistence-choose.png" | relURL }}" alt="" aria-hidden="true" width="1774" height="887">
+    <img class="save-frame save-frame-restore" src="{{ "img/technical-persistence-restore.png" | relURL }}" alt="" aria-hidden="true" width="1774" height="887">
+    <span class="save-stage" aria-hidden="true" data-save-stage>STEP 1 / 4 · REGISTER</span>
+  </div>
+  <div class="save-timeline" role="group" aria-label="Choose a save step">
+    <button type="button" data-save-step="register" aria-current="step"><span>01</span> Register</button>
+    <button type="button" data-save-step="write"><span>02</span> Write</button>
+    <button type="button" data-save-step="choose"><span>03</span> Choose</button>
+    <button type="button" data-save-step="restore"><span>04</span> Restore</button>
+  </div>
+  <div class="save-controls" role="group" aria-label="Save journey controls">
+    <button type="button" data-save-previous aria-label="Previous save step">← Previous</button>
+    <button type="button" data-save-next aria-label="Next save step">Next →</button>
+  </div>
+  <p class="save-status" data-save-status role="status" aria-live="polite">The bag checks in with the save registry under Base.Inventory. The key tells the registry who owns this record; the bag doesn’t have to shout across the workshop.</p>
+</section>
 <details>
   <summary>What if the bag contains an unknown item ID?</summary>
   <p>In this <a href="{{ site.Params.repo }}/blob/main/Source/Vestige/Tests/VestigeInventoryTests.cpp#L219-L227">inventory test</a>, only the seeds exist in the item catalogue.</p>

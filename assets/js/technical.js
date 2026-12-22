@@ -299,3 +299,109 @@ if (morningDemo) {
   setMorningStep(0)
   morningDemo.hidden = false
 }
+
+const saveDemo = document.querySelector('[data-save-demo]')
+if (saveDemo) {
+  const playSave = saveDemo.querySelector('[data-save-play]')
+  const saveStatus = saveDemo.querySelector('[data-save-status]')
+  const saveStage = saveDemo.querySelector('[data-save-stage]')
+  const saveScene = saveDemo.querySelector('[data-save-scene]')
+  const saveStepButtons = [...saveDemo.querySelectorAll('[data-save-step]')]
+  const previousSave = saveDemo.querySelector('[data-save-previous]')
+  const nextSave = saveDemo.querySelector('[data-save-next]')
+  const saveSteps = [
+    {
+      id: 'register',
+      label: 'REGISTER',
+      scene: 'A robot registers the field bag with the save registry.',
+      text: 'The bag checks in with the save registry under Base.Inventory. The key tells the registry who owns this record; the bag doesn’t have to shout across the workshop.',
+    },
+    {
+      id: 'write',
+      label: 'WRITE',
+      scene: 'A robot writes a new record into one of two save slots while keeping the older record.',
+      text: 'After the new-day updates, each owner hands over a versioned record. The subsystem writes into the other slot and leaves the previous save safely on the shelf.',
+    },
+    {
+      id: 'choose',
+      label: 'CHOOSE',
+      scene: 'A robot checks two save records and selects the newest readable one.',
+      text: 'On launch, both slots get checked, and the newest readable save for this format wins. If either slot uses a newer format, loading and writes stop instead of guessing.',
+    },
+    {
+      id: 'restore',
+      label: 'RESTORE',
+      scene: 'A robot restores the chosen inventory record to its bag by key.',
+      text: 'The registry hands each owner the record with its key. A late arrival gets its record when it registers; no matching record means starting from new-game defaults.',
+    },
+  ]
+  const saveFrameDelay = 2800
+  let saveIndex = 0
+  let saveTimer = null
+
+  function stopSavePlayback(label) {
+    if (saveTimer !== null) {
+      window.clearTimeout(saveTimer)
+      saveTimer = null
+    }
+    playSave.textContent = label
+    playSave.setAttribute('aria-pressed', 'false')
+  }
+
+  function setSaveStep(nextIndex) {
+    saveIndex = Math.max(0, Math.min(saveSteps.length - 1, nextIndex))
+    const currentStep = saveSteps[saveIndex]
+    saveDemo.dataset.step = currentStep.id
+    saveStatus.textContent = currentStep.text
+    saveStage.textContent = `STEP ${saveIndex + 1} / 4 · ${currentStep.label}`
+    saveScene.setAttribute('aria-label', currentStep.scene)
+    saveStepButtons.forEach((button) => {
+      if (button.dataset.saveStep === currentStep.id) {
+        button.setAttribute('aria-current', 'step')
+      } else {
+        button.removeAttribute('aria-current')
+      }
+    })
+    previousSave.disabled = saveIndex === 0
+    nextSave.disabled = saveIndex === saveSteps.length - 1
+  }
+
+  function advanceSaveStep() {
+    if (saveIndex === saveSteps.length - 1) {
+      stopSavePlayback('Replay save journey')
+      return
+    }
+    setSaveStep(saveIndex + 1)
+    saveTimer = window.setTimeout(advanceSaveStep, saveFrameDelay)
+  }
+
+  function toggleSavePlayback() {
+    if (saveTimer !== null) {
+      stopSavePlayback('Continue')
+      return
+    }
+    if (saveIndex === saveSteps.length - 1) {
+      setSaveStep(0)
+    }
+    playSave.textContent = 'Pause'
+    playSave.setAttribute('aria-pressed', 'true')
+    saveTimer = window.setTimeout(advanceSaveStep, saveFrameDelay)
+  }
+
+  function stepSaveBy(amount) {
+    stopSavePlayback('Play save journey')
+    setSaveStep(saveIndex + amount)
+  }
+
+  playSave.addEventListener('click', toggleSavePlayback)
+  previousSave.addEventListener('click', () => stepSaveBy(-1))
+  nextSave.addEventListener('click', () => stepSaveBy(1))
+  saveStepButtons.forEach((button, index) => {
+    button.addEventListener('click', () => {
+      stopSavePlayback('Play save journey')
+      setSaveStep(index)
+    })
+  })
+  setSaveStep(0)
+  saveDemo.hidden = false
+}
