@@ -17,28 +17,26 @@
   <div class="test-console-layout">
     <div class="test-stations" role="group" aria-label="Choose a verification station">
       <button type="button" data-test-station="build" aria-pressed="false">
-        <span class="test-station-index">01</span><span class="test-station-label">Build</span><span class="test-station-kind">COMPILE</span>
+        <span class="test-station-label">Build</span>
       </button>
       <button type="button" data-test-station="editor" aria-pressed="true">
-        <span class="test-station-index">02</span><span class="test-station-label">Editor suite</span><span class="test-station-kind">CQTEST</span>
+        <span class="test-station-label">Editor suite</span>
       </button>
       <button type="button" data-test-station="game" aria-pressed="false">
-        <span class="test-station-index">03</span><span class="test-station-label">Game suite</span><span class="test-station-kind">INPUT</span>
+        <span class="test-station-label">Game suite</span>
       </button>
       <button type="button" data-test-station="milestone" aria-pressed="false">
-        <span class="test-station-index">04</span><span class="test-station-label">Milestone</span><span class="test-station-kind">SHIPPING</span>
+        <span class="test-station-label">Milestone</span>
       </button>
     </div>
 
     <div class="test-console-readout" aria-live="polite" aria-atomic="true">
-      <div class="test-readout-top"><span data-test-kicker>STATION 02 / EDITOR SUITE</span><span class="test-readout-signal" aria-hidden="true"><i></i> CHECK TYPE</span></div>
+      <div class="test-readout-top"><span data-test-kicker>EDITOR SUITE</span></div>
       <h5 data-test-title>Game rules, checked in the editor</h5>
-      <p data-test-description>The CQTest suite checks the rules behind farming, inventory and other systems. A full bag blocks a harvest; a dry crop stops growing.</p>
+      <p data-test-description>The CQTest suite gives the farm rules a regular check-up. A full bag blocks a harvest; a dry crop stops growing. We can check those rules without waiting for a whole field to grow.</p>
       <div class="test-readout-footer"><span>GOOD FOR CATCHING</span><strong data-test-purpose>Rule and state regressions</strong></div>
     </div>
   </div>
-
-  <p class="test-console-note">Counts are test methods, not a pass rate or code coverage score. The editor and game totals are from 20 December.</p>
 </section>
 
 {{/* Count TEST_METHOD declarations under Source/Vestige/Tests by enclosing class.
