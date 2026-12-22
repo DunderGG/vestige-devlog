@@ -1,28 +1,66 @@
-<p>How do the crops and the sun know it’s morning? The fields get a signal once a day. The sky checks the time for itself.</p>
-<ol class="tech-flow">
-  <li>
-    <strong>The clock starts a new day</strong>
-    The <a href="{{ site.Params.repo }}/blob/main/Source/Vestige/Time/VestigeClockSubsystem.cpp#L81-L95">clock</a>
-    advances the date, resets the hour and checks for a change of season.
-  </li>
-  <li>
-    <strong>Event · The fields hear the news</strong>
-    The clock broadcasts <code>OnNewDay</code> with the day number.
-    The <a href="{{ site.Params.repo }}/blob/main/Source/Vestige/Farming/FarmFieldSubsystem.cpp#L224-L235">field subsystem</a>
-    advances every field, then runs the sprinklers.
-    <details>
-      <summary>Can a sprinkler make up for a dry night?</summary>
-      <p>No. Each <a href="{{ site.Params.repo }}/blob/main/Source/Vestige/Farming/FarmTileState.cpp#L116-L136">tile</a>
-        checks whether the crop had enough water to grow before it loses water overnight.
-        By the time the sprinklers run, that night’s growth is settled.</p>
-    </details>
-  </li>
-  <li>
-    <strong>Data read · The sky checks the clock</strong>
-    On its next update, the <a href="{{ site.Params.repo }}/blob/main/Source/Vestige/Time/VestigeSkyLighting.cpp#L85-L93">sky</a>
-    reads the hour and the sunrise and sunset times to position the sun. It needs no signal from the fields.
-  </li>
-</ol>
+<p>How do the crops and the sun know it’s morning? The clock sends a day signal to the fields. The sky reads the time for itself.</p>
+<section class="morning-demo" aria-labelledby="morning-demo-title" hidden data-morning-demo data-step="night">
+  <div class="morning-demo-head">
+    <div>
+      <p class="meta">A DAY IN THE GAME</p>
+      <h3 id="morning-demo-title">From night to night</h3>
+    </div>
+    <button class="morning-go" type="button" data-morning-play>Play day cycle</button>
+  </div>
+  <div class="morning-scene">
+    <svg class="morning-art" viewBox="0 0 900 450" role="img" aria-labelledby="morning-art-title morning-art-desc">
+      <title id="morning-art-title">Clock, crops, and the sky through a day</title>
+      <desc id="morning-art-desc">Three scenes show a quiet night with seedlings, the new day when crops grow, and evening as the sun sets.</desc>
+      <defs>
+        <filter id="morning-scene-glow" x="-100%" y="-100%" width="300%" height="300%">
+          <feGaussianBlur stdDeviation="9" result="blur" />
+          <feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge>
+        </filter>
+      </defs>
+      <image class="morning-frame morning-frame-night" href="{{ "img/technical-morning-night.png" | relURL }}" width="900" height="450" preserveAspectRatio="xMidYMid slice" />
+      <image class="morning-frame morning-frame-morning" href="{{ "img/technical-morning-panorama.png" | relURL }}" width="900" height="450" preserveAspectRatio="xMidYMid slice" />
+      <image class="morning-frame morning-frame-evening" href="{{ "img/technical-morning-evening.png" | relURL }}" width="900" height="450" preserveAspectRatio="xMidYMid slice" />
+
+      <circle class="morning-clock-halo" cx="157" cy="250" r="68" />
+      <ellipse class="morning-fields-glow" cx="470" cy="305" rx="172" ry="69" />
+      <circle class="morning-sun-halo" cx="755" cy="233" r="68" />
+
+      <path class="morning-link morning-link-field" d="M207 248 C273 167 341 207 399 302" />
+      <path class="morning-link morning-link-sky" d="M207 269 C371 358 582 337 707 244" />
+      <text class="morning-link-label morning-link-label-field" x="293" y="188">OnNewDay</text>
+      <text class="morning-link-label morning-link-label-sky" x="466" y="349">hour · sunrise · sunset</text>
+
+      <g class="morning-node morning-node-clock">
+        <rect x="88" y="384" width="139" height="30" rx="15" />
+        <text class="morning-node-label" x="157.5" y="404" text-anchor="middle">CLOCK · NEW DAY</text>
+      </g>
+      <g class="morning-node morning-node-fields">
+        <rect x="388" y="385" width="164" height="30" rx="15" />
+        <text class="morning-node-label" x="470" y="405" text-anchor="middle">FIELD SYSTEM</text>
+      </g>
+      <g class="morning-node morning-node-sky">
+        <rect x="682" y="307" width="146" height="30" rx="15" />
+        <text class="morning-node-label" x="755" y="327" text-anchor="middle">SKY · TIME READ</text>
+      </g>
+    </svg>
+  </div>
+  <div class="morning-timeline" role="group" aria-label="Choose a time of day">
+    <button type="button" data-morning-step="night" aria-current="step"><span>01</span> Night</button>
+    <button type="button" data-morning-step="morning"><span>02</span> New day</button>
+    <button type="button" data-morning-step="evening"><span>03</span> Evening</button>
+  </div>
+  <div class="morning-controls" role="group" aria-label="Day cycle controls">
+    <button type="button" data-morning-previous aria-label="Previous scene">← Previous</button>
+    <button type="button" data-morning-next aria-label="Next scene">Next →</button>
+  </div>
+  <p class="morning-status" data-morning-status role="status" aria-live="polite">The moon takes the late shift while the seedlings snooze. The clock keeps time through the dark; when a new day arrives, it will announce the date to the field.</p>
+</section>
+<details class="morning-notes">
+  <summary>Can a sprinkler make up for a dry night?</summary>
+  <p>No. Each <a href="{{ site.Params.repo }}/blob/main/Source/Vestige/Farming/FarmTileState.cpp#L116-L136">tile</a>
+    checks whether the crop had enough water to grow before it loses water overnight.
+    By the time the sprinklers run, that night’s growth is settled.</p>
+</details>
 <details>
   <summary>Why does the include graph point the other way?</summary>
   <p>The event travels from Time to Farming. The code dependency runs from Farming to Time because

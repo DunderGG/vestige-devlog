@@ -696,3 +696,97 @@ figcaption { margin-top: 6px; color: var(--muted); font-size: 0.85rem; text-alig
 @media (prefers-reduced-motion: reduce) {
 	.swing-sequence, .switch-track, .switch-track::after { transition-duration: .01ms !important; }
 }
+
+/* A small animated view of the day cycle. */
+.morning-demo {
+	margin: 18px 0 14px;
+	padding: 14px;
+	background: linear-gradient(145deg, rgba(28, 48, 47, .92), rgba(17, 26, 29, .96));
+	border: 1px solid rgba(119, 225, 209, .28);
+	border-radius: 8px;
+	box-shadow: 0 12px 26px rgba(0, 0, 0, .28), inset 0 1px rgba(255, 255, 255, .035);
+}
+.morning-demo-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0 2px 10px; }
+.morning-demo-head .meta { margin: 0 0 2px; font-size: .68rem; letter-spacing: .14em; }
+.morning-demo h3 { margin: 0; font-size: 1.16rem; }
+.morning-go {
+	flex: 0 0 auto;
+	padding: 9px 14px;
+	border: 1px solid rgba(217, 183, 126, .55);
+	border-radius: 5px;
+	color: #211f1a;
+	background: var(--brass);
+	font: inherit;
+	font-weight: 750;
+	box-shadow: 0 3px 0 #876a3e;
+	cursor: pointer;
+}
+.morning-go:hover { filter: brightness(1.12); }
+.morning-go:focus-visible { outline: 2px solid var(--brass); outline-offset: 3px; }
+.morning-scene { overflow: hidden; border: 1px solid rgba(176, 141, 87, .35); border-radius: 6px; background: #10262c; line-height: 0; }
+.morning-art { display: block; width: 100%; height: auto; }
+.morning-frame { opacity: 0; transition: opacity .55s ease; }
+.morning-demo[data-step="night"] .morning-frame-night,
+.morning-demo[data-step="morning"] .morning-frame-morning,
+.morning-demo[data-step="evening"] .morning-frame-evening { opacity: 1; }
+.morning-link {
+	fill: none;
+	stroke: #77e1d1;
+	stroke-width: 3;
+	stroke-linecap: round;
+	stroke-dasharray: 4 11;
+	opacity: .22;
+	transition: opacity .4s ease;
+}
+.morning-link-field, .morning-link-label-field { opacity: 0; }
+.morning-link-sky { stroke: #f2bd78; }
+.morning-demo[data-step="night"] .morning-link-sky,
+.morning-demo[data-step="night"] .morning-link-label-sky { opacity: 0; }
+.morning-demo[data-step="morning"] .morning-link-field,
+.morning-demo[data-step="evening"] .morning-link-sky { opacity: .95; animation: morning-signal-flow .9s linear infinite; }
+.morning-demo[data-step="morning"] .morning-link-label-field { opacity: 1; }
+.morning-demo[data-step="morning"] .morning-link-sky { opacity: .48; }
+.morning-link-label, .morning-node-label { paint-order: stroke; stroke: rgba(15, 27, 29, .9); stroke-width: 4px; stroke-linejoin: round; }
+.morning-link-label { fill: #d3e2d4; font: 700 11px/1 system-ui, sans-serif; letter-spacing: 1px; }
+.morning-link-label-sky { fill: #f2d4a0; transition: opacity .4s ease; }
+.morning-node rect { fill: rgba(15, 30, 32, .9); stroke: rgba(217, 183, 126, .75); stroke-width: 1.5; }
+.morning-node-fields rect { stroke: rgba(119, 225, 209, .8); }
+.morning-node-sky rect { stroke: rgba(242, 189, 120, .8); }
+.morning-node-label { fill: #edf3df; font: 750 11px/1 system-ui, sans-serif; letter-spacing: 1px; }
+.morning-clock-halo { fill: none; stroke: #77e1d1; stroke-width: 4; opacity: 0; filter: url(#morning-scene-glow); }
+.morning-demo[data-step="morning"] .morning-clock-halo { opacity: .9; animation: morning-clock-pulse .9s ease-in-out infinite alternate; }
+.morning-fields-glow { fill: #77e1d1; opacity: 0; filter: url(#morning-scene-glow); }
+.morning-demo[data-step="morning"] .morning-fields-glow { opacity: .34; }
+.morning-sun-halo { fill: #f2bd78; opacity: 0; filter: url(#morning-scene-glow); }
+.morning-demo[data-step="morning"] .morning-sun-halo,
+.morning-demo[data-step="evening"] .morning-sun-halo { opacity: .42; }
+.morning-timeline { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin: 10px 0 0; }
+.morning-timeline button, .morning-controls button {
+	border: 1px solid rgba(176, 141, 87, .3);
+	border-radius: 5px;
+	padding: 8px 10px;
+	color: #c7c7b9;
+	background: rgba(15, 27, 29, .72);
+	font: inherit;
+	cursor: pointer;
+}
+.morning-timeline button { text-align: left; font-size: .82rem; }
+.morning-timeline button span { margin-right: 5px; color: #b08d57; font-size: .7rem; font-weight: 750; }
+.morning-timeline button[aria-current="step"] { border-color: rgba(119, 225, 209, .8); color: #edf3df; background: rgba(38, 69, 66, .72); }
+.morning-timeline button:disabled, .morning-controls button:disabled { opacity: .45; cursor: default; }
+.morning-controls { display: flex; justify-content: space-between; gap: 8px; margin-top: 7px; }
+.morning-timeline button:hover, .morning-controls button:hover { border-color: var(--brass); color: #f3ead4; }
+.morning-timeline button:focus-visible, .morning-controls button:focus-visible { outline: 2px solid var(--brass); outline-offset: 2px; }
+.morning-status { min-height: 2.8em; margin: 12px 2px 2px; color: #b7e5d7; font-weight: 600; }
+@keyframes morning-signal-flow { to { stroke-dashoffset: -30; } }
+@keyframes morning-clock-pulse { to { opacity: .42; } }
+@media (max-width: 560px) {
+	.morning-demo { padding: 10px; }
+	.morning-demo-head { align-items: stretch; flex-direction: column; }
+	.morning-go { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+	.morning-frame { transition-duration: .01ms !important; }
+	.morning-link, .morning-clock-halo { animation: none !important; }
+	.morning-link { transition-duration: .01ms !important; }
+}

@@ -196,3 +196,86 @@ if (swingDemo) {
   resetSwingDemo()
   swingDemo.hidden = false
 }
+
+const morningDemo = document.querySelector('[data-morning-demo]')
+if (morningDemo) {
+  const playMorning = morningDemo.querySelector('[data-morning-play]')
+  const morningStatus = morningDemo.querySelector('[data-morning-status]')
+  const stepButtons = [...morningDemo.querySelectorAll('[data-morning-step]')]
+  const previousMorning = morningDemo.querySelector('[data-morning-previous]')
+  const nextMorning = morningDemo.querySelector('[data-morning-next]')
+  const morningSteps = [
+    { id: 'night', text: 'The moon takes the late shift while the seedlings snooze. The clock keeps time through the dark; when a new day arrives, it will announce the date to the field.' },
+    { id: 'morning', text: 'The new day arrives, and the clock sends OnNewDay to the field. Crops get their daily growth check before the sprinklers run; even a robot likes to water on a schedule.' },
+    { id: 'evening', text: 'The sky reads the clock separately to place the sun as it climbs and sets. The field keeps the growth it earned at the new-day check, so sunset does not nudge the crops along.' },
+  ]
+  const morningFrameDelay = 2800
+  let morningIndex = 0
+  let morningTimer = null
+
+  function stopMorningPlayback(label) {
+    if (morningTimer !== null) {
+      window.clearTimeout(morningTimer)
+      morningTimer = null
+    }
+    playMorning.textContent = label
+    playMorning.setAttribute('aria-pressed', 'false')
+  }
+
+  function setMorningStep(nextIndex) {
+    morningIndex = Math.max(0, Math.min(morningSteps.length - 1, nextIndex))
+    const currentStep = morningSteps[morningIndex]
+    morningDemo.dataset.step = currentStep.id
+    morningStatus.textContent = currentStep.text
+    stepButtons.forEach((button) => {
+      if (button.dataset.morningStep === currentStep.id) {
+        button.setAttribute('aria-current', 'step')
+      } else {
+        button.removeAttribute('aria-current')
+      }
+    })
+    previousMorning.disabled = morningIndex === 0
+    nextMorning.disabled = morningIndex === morningSteps.length - 1
+  }
+
+  function advanceMorningStep() {
+    if (morningIndex === morningSteps.length - 1) {
+      stopMorningPlayback('Replay day cycle')
+      return
+    }
+
+    setMorningStep(morningIndex + 1)
+    morningTimer = window.setTimeout(advanceMorningStep, morningFrameDelay)
+  }
+
+  function toggleMorningPlayback() {
+    if (morningTimer !== null) {
+      stopMorningPlayback('Continue')
+      return
+    }
+
+    if (morningIndex === morningSteps.length - 1) {
+      setMorningStep(0)
+    }
+    playMorning.textContent = 'Pause'
+    playMorning.setAttribute('aria-pressed', 'true')
+    morningTimer = window.setTimeout(advanceMorningStep, morningFrameDelay)
+  }
+
+  function stepMorningBy(amount) {
+    stopMorningPlayback('Play day cycle')
+    setMorningStep(morningIndex + amount)
+  }
+
+  playMorning.addEventListener('click', toggleMorningPlayback)
+  previousMorning.addEventListener('click', () => stepMorningBy(-1))
+  nextMorning.addEventListener('click', () => stepMorningBy(1))
+  stepButtons.forEach((button, index) => {
+    button.addEventListener('click', () => {
+      stopMorningPlayback('Play day cycle')
+      setMorningStep(index)
+    })
+  })
+  setMorningStep(0)
+  morningDemo.hidden = false
+}
