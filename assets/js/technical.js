@@ -473,3 +473,28 @@ if (testConsole) {
   })
   testConsole.hidden = false
 }
+
+for (const diagram of document.querySelectorAll('[data-history-diagram]')) {
+  const controls = diagram.querySelector('.history-switch')
+  const buttons = [...controls.querySelectorAll('button')]
+  const visual = diagram.querySelector('[data-history-visual]')
+  const caption = diagram.querySelector('.history-caption')
+
+  function showHistoryView(button) {
+    if (diagram.dataset.historyState === button.dataset.historyView) return
+
+    diagram.dataset.historyState = button.dataset.historyView
+    for (const option of buttons) {
+      option.setAttribute('aria-pressed', String(option === button))
+    }
+    visual.setAttribute('aria-label', button.dataset.description)
+    caption.textContent = button.dataset.caption
+  }
+
+  showHistoryView(buttons[0])
+  controls.hidden = false
+  caption.hidden = false
+  for (const button of buttons) {
+    button.addEventListener('click', () => showHistoryView(button))
+  }
+}

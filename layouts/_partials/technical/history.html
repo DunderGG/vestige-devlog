@@ -1,34 +1,34 @@
-<p>Follow the inventory through two changes to the game’s code. Arrows point from a folder to the headers it uses in the first diagram, and to the headers it may use in the second.</p>
+<p>Two changes from the farm’s early days. First we sped up the work of setting out the turnips. Then we let the inventory pack its own bag for saving.</p>
 <ol class="tech-flow">
   <li>
-    <strong>Saving by key</strong>
-    <time class="meta" datetime="2026-11-06">6 November 2026</time>
-    <dl>
-      <dt>Before</dt>
-      <dd>Save → Inventory</dd>
-      <dt>After</dt>
-      <dd>Save → Core ← Inventory</dd>
-    </dl>
-    <p>The save system used to find the player’s inventory and copy its contents into a dedicated field. Now the inventory registers with a shared registry in Core. Each owner supplies a key and a version for its part of the save.</p>
+    <strong>Building a field of 3,600 turnips</strong>
+    <time class="meta" datetime="2026-11-05">5 November 2026</time>
+    <p>A farm tile used to be a whole Unreal actor. In the 60 × 60 test field, that meant 3,600 actors, each with a mesh component for the soil, another for the crop, and two dynamic materials. Unreal had to create and set up all of those objects before the field was ready.</p>
+    {{ partial "technical/history-field.html" . }}
+    <p>With instancing, the grid keeps one mesh component for each mesh and material combination. It gives that component a placement for every tile that shares the look. The game still knows what grows at each coordinate, and the renderer can reuse the same setup across a whole patch. That cut the field-building frame from 237–270 ms to 23–33 ms on the game thread. Opening a farm map pays that setup cost too.</p>
+    <p>Once the field was up, average frame time stayed at 5.1 ms. Nanite was already drawing the old tile meshes together, so removing all those actors mainly helped with setup. Dawn went the other way in this build. The instanced grid rebuilt every instance after the daily crop update, where the old actors could update their existing components. The new-day frame took 12.6–13.5 ms, up from 10.2–11.0 ms.</p>
     <details>
-      <summary>What happens when the player changes maps?</summary>
-      <p>The registry lives on the game instance, which survives the trip. It collects the old inventory’s data before the map closes. When the new inventory registers under the same key, it gets that data back without rereading the file.</p>
-      <p>See the <a href="{{ site.Params.repo }}/blob/main/Source/Vestige/Inventory/VestigeInventoryComponent.cpp">inventory registration</a> and the <a href="{{ site.Params.repo }}/blob/main/Source/Vestige/Core/VestigeSaveRegistry.h">registry’s lifetime rules</a>.</p>
+      <summary>What exactly did we time?</summary>
+      <p>Two runs per version of a packaged Development build, off screen at 1920 × 1080 on High. The build-field and new-day rows show the observed ranges on the game thread. The bars compare the slower build-field time from each pair of runs.</p>
+      <p>GPU time averaged 4.6 ms, with about 100 draw calls in either version. The process working set stayed around 1.55 GB and video memory around 2.58 GB. <a href="{{ site.Params.repo }}/blob/89b521f75e30bf58c79d78e8aac87c91dddab8bf/Docs/PerformanceBaseline.md#L239-L245">Recorded benchmark</a> · <a href="{{ site.Params.repo }}/commit/214dc82">Instancing commit</a>.</p>
     </details>
   </li>
   <li>
-    <strong>Declaring folder dependencies</strong>
-    <time class="meta" datetime="2026-12-20">20 December 2026</time>
-    <dl>
-      <dt>Before</dt>
-      <dd>Inventory → Time → Content</dd>
-      <dt>After</dt>
-      <dd>Inventory → Content ← Time</dd>
-    </dl>
-    <p>Under the old layer order, Inventory could include clock headers just because Time came earlier. Both folders still use Content. Now each needs its own declared link to any other folder outside Core.</p>
+    <strong>Saving by key</strong>
+    <time class="meta" datetime="2026-11-06">6 November 2026</time>
+    <p>Every new kind of saved data used to give the save system one more thing to go looking for. It knew where to find the bag, how to copy its contents, and which field in the save file belonged to it. The clock and farm had their own wiring too.</p>
+    {{ partial "technical/history-diagram.html" (dict
+      "label" "Saving by key" "left" "Save" "right" "Inventory" "shared" "Core" "sharedOnlyAfter" true
+      "description" "Save used to include Inventory directly. Now Save and Inventory each include Core."
+      "beforeDescription" "Save points directly to Inventory."
+      "beforeCaption" "The save system rummages through the player’s bag. Save needs to know how to find Inventory and copy its contents into the save file."
+      "afterDescription" "Save and Inventory each point to Core."
+      "afterCaption" "Inventory packs its own record and labels it with a key and version. Save collects it through the registry in Core, so it can leave the bag-packing to Inventory.") }}
+    <p>The bag now registers under <code>Base.Inventory</code>. The key tells the registry whose record it is, and the version lets Inventory tell which layout it was written in. Save writes a collection of those records. A new system can register its own record without teaching Save where to find it or adding a dedicated field to the file.</p>
     <details>
-      <summary>Could Save start including Inventory again?</summary>
-      <p>The old order still allowed that shortcut after the registry arrived. Today the <a href="{{ site.Params.repo }}/blob/main/Source/Vestige/Tests/VestigeArchitectureTests.cpp">architecture test</a> rejects that include. It also checks the declared links for cycles, even before anyone uses them.</p>
+      <summary>What happens when the player changes maps?</summary>
+      <p>The old loader read the file every time a map started. That could turn a trip across the map boundary into a trip back to the last save. Now the file is read when the game starts, and the registry lives on the game instance, which stays alive between maps.</p>
+      <p>As the old map closes, the registry takes a snapshot while the old inventory is still around. The new inventory registers under the same key and gets the in-memory record back. The bag arrives with what the player was carrying when they left. <a href="{{ site.Params.repo }}/commit/d98df1d">Save registry commit</a>.</p>
     </details>
   </li>
 </ol>

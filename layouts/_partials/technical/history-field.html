@@ -1,0 +1,43 @@
+{{ $beforeMax := 270 }}
+{{ $afterMax := 33 }}
+<figure class="history-diagram history-field" data-history-diagram>
+  <div class="history-switch" role="group" aria-label="Farm tile rendering diagram" hidden>
+    <button type="button" data-history-view="before"
+      data-description="Detail of the test field. Each tile has its own Unreal actor."
+      data-caption="Every tile gets its own actor, two mesh components and two dynamic materials. That’s a lot of setup for a vegetable patch.">Before</button>
+    <button type="button" data-history-view="after"
+      data-description="The same tiles, with matching meshes and materials drawn in batches."
+      data-caption="Each tile still has its own coordinates and crop state. The grid draws matching meshes and materials in batches, so the turnips can share the scenery crew.">After</button>
+  </div>
+  <div class="history-field-layout">
+    <div class="history-field-scene">
+      <p class="history-field-label">60 × 60 test field · detail</p>
+      <div class="history-field-plot" role="img" aria-label="Detail of the test field before instancing. Each tile has its own Unreal actor." data-history-visual>
+        {{ range seq 24 }}<span class="history-field-tile" aria-hidden="true"></span>{{ end }}
+      </div>
+      <p class="history-field-label history-field-mode">
+        <span class="history-field-actors">One actor per tile</span>
+        <span class="history-field-instances">Batches by mesh and material</span>
+      </p>
+    </div>
+    <table class="history-benchmark">
+      <caption>Benchmark times (ms)</caption>
+      <thead>
+        <tr><th scope="col">Measurement</th><th scope="col">Before</th><th scope="col">After</th></tr>
+      </thead>
+      <tbody>
+        <tr class="history-build-time">
+          <th scope="row">Build field</th>
+          <td>237–{{ $beforeMax }} <span class="history-time-bar" aria-hidden="true"></span></td>
+          <td>23–{{ $afterMax }} <span class="history-time-bar" style="width: {{ printf "%.2f" (div (mul $afterMax 100.0) $beforeMax) }}%" aria-hidden="true"></span></td>
+        </tr>
+        <tr><th scope="row">Average frame</th><td>5.1</td><td>5.1</td></tr>
+        <tr><th scope="row">New-day frame</th><td>10.2–11.0</td><td>12.6–13.5</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <figcaption class="history-field-caption">
+    <span class="history-field-summary">The grid replaced individual tile actors with batches of matching meshes and materials. Each tile kept its own crop state.</span>
+    <span class="history-caption" role="status" hidden></span>
+  </figcaption>
+</figure>

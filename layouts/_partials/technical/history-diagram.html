@@ -1,0 +1,21 @@
+<figure class="history-diagram" data-history-diagram{{ if .sharedOnlyAfter }} data-history-shared-after{{ end }}>
+  <div class="history-switch" role="group" aria-label="{{ .label }} diagram" hidden>
+    <button type="button" data-history-view="before" data-description="{{ .beforeDescription }}" data-caption="{{ .beforeCaption }}">Before</button>
+    <button type="button" data-history-view="after" data-description="{{ .afterDescription }}" data-caption="{{ .afterCaption }}">After</button>
+  </div>
+  <div class="history-board" role="img" aria-label="{{ .description }}" data-history-visual>
+    <span class="history-terminal history-terminal-left">{{ .left }}</span>
+    <span class="history-removed" aria-hidden="true"><span>×</span></span>
+    <span class="history-terminal history-terminal-right">{{ .right }}</span>
+    <span class="history-trace history-trace-left" aria-hidden="true"></span>
+    <span class="history-trace history-trace-right" aria-hidden="true"></span>
+    <span class="history-terminal history-terminal-shared">{{ .shared }}</span>
+  </div>
+  <figcaption>
+    <span class="history-key">
+      <span class="history-key-removed">Removed link</span>
+      <span class="history-key-current">Links after the change</span>
+    </span>
+    <span class="history-caption" role="status" hidden></span>
+  </figcaption>
+</figure>
