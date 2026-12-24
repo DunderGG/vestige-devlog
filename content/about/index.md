@@ -22,7 +22,7 @@ Past the fence there's meant to be a robot town that's falling apart because nob
 
 ## Who's making it
 
-Me, DunderGG. There's no studio and no team, though not every hand on it is a human one. I know C++ well, but this is my first game, and Unreal Engine and Blender I'm learning as I go.
+Me, DunderGG. There's no studio and no team, though not every hand on it is a human one. I know C++ well, but this is my first game, and Unreal Engine and Blender I'm learning as I go. Some of the voices and sounds here are made with AI tools.
 
 The code, art and design documents are public [on GitHub](https://github.com/DunderGG/ProjectVestige), along with the setup of the tools that help me write and review it and the notes on why each decision went the way it did. The story notes are in there too, so watch out for spoilers. The code and art have different terms, spelled out in the [licensing guide](https://github.com/DunderGG/ProjectVestige/blob/main/LICENSING.md).
 
