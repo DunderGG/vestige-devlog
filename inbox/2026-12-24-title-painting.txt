@@ -1,0 +1,3 @@
+The title screen has its painting now, and the windmill, birds, crops and flowers move in the wind.
+Spoiler: Hob, the robot standing beside the farmer, and the town in the valley.
+Note: the painting is an AI-made image, so a post that uses this shot needs its line in CREDITS.md.
