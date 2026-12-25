@@ -88,6 +88,17 @@ Every post ends with a short piece of fiction from the game's world, in the `inw
 
 In the devlog repository, write `content/posts/<YYYY-MM-DD>-<slug>/index.md` with the images beside it. Set `title`, `date` (the planned publishing day), `draft: true`, `covers_until` and a one-line `description` in the front matter. Put screenshots in the text as `![alt text](file.png "Caption")`; the site resizes them. Use `## ` headings inside a post. Check that `hugo -D -F` builds without errors if Hugo is installed. Leave it uncommitted for the maintainer, or commit it locally only if he asked you to. Your scratch files go in `../ProjectVestige/Saved/AgentWork/devlog-<YYYY-MM-DD>/`.
 
+## The technical page
+
+Do this with every weekly post, and also in a week with no post. The page at `/technical/` shows numbers and explains code that both change as the game does.
+
+1. Run `node tools/technical.mjs` in the devlog repository. It refreshes the numbers and lists the files the page explains that changed since its text was last checked. If Node isn't installed, say so in your reply instead of typing numbers in by hand.
+2. Give every new week a sentence in `data/growth_notes.yaml`, and check last week's, which was written before that week was over. Say what arrived on the farm, in the same voice as the posts and with the same rules on spoilers and plans.
+3. Read the changes in each listed file. Correct any text that is no longer true and any code link whose lines moved, then set `checked` in `content/technical/index.md` to the commit the script prints. The steps of the interactive demos have their text in `assets/js/technical.js`.
+4. Leave dated things alone (benchmarks, the two early changes, the November test counts). If the game has a new benchmark or a changed voice, suggest it in your reply.
+
+`PUBLISHING.md`, "Refresh the technical page", has the details. Leave the changes uncommitted beside the draft, so the maintainer reads both before anything goes out.
+
 ## What you return
 
 At most about 300 words:
@@ -96,4 +107,5 @@ At most about 300 words:
 2. The commits you counted as visible, one line each, and how many you left out as behind the scenes.
 3. Anything you left out as a possible spoiler or plan, so the maintainer can decide.
 4. The screenshots and sound clips you used, and the ones you wanted but couldn't get.
-5. Questions for the maintainer, each with your suggested answer.
+5. The technical page: the week's sentence, what you corrected, and anything you left for the maintainer.
+6. Questions for the maintainer, each with your suggested answer.
