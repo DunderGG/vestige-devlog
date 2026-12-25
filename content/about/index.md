@@ -18,7 +18,7 @@ A cozy farming, adventuring game in a place that isn't cozy at all. You clear th
 
 Past the fence there's meant to be a robot town that's falling apart because nobody can keep the pump or the power line running, full of robots who would rather not admit they need your help. The plan is for you to use what you grow and build on the farm to get the town working again, one repair at a time. Past the town, the wasteland. The world is grim, but the game isn't: it's full of machines stuck in pre-war routines and old advertising that aged badly.
 
-![The farmer beside a field of green and pink-cracked soil, with a gravel path leading to the well and the teal shipping bin](the-farm.jpg "The farm in daylight, with the path to the well and shipping bin.")
+![A field with rows of crops from seedling to ripe, some of them bright pink, on pale and dark soil. Behind it stand the well, the teal shipping bin and two vending machines](the-farm.jpg "The farm in late December, with every crop at every stage planted at once. Some of the pink ones are mutants.")
 
 ## Who's making it
 
@@ -38,7 +38,7 @@ About one post a week on what changed. Mostly that means what broke, what I trie
 
 The farm is playable through a 28-day spring. You can grow four kinds of crop, sell what you harvest and slowly clean up the poisoned ground. The well only gives so much clean water each day. There's also a source of contaminated water if you're willing to risk making the soil worse. Save up from your harvests and you can buy a sprinkler that waters the plots around it each morning.
 
-I'm still building out that first season. The title screen, the caretaker robot's tutorial and a play-test with people who've never seen the game are still ahead. The town and the wasteland are planned for later.
+I'm still building out that first season. The title screen is in, but the caretaker robot's tutorial and a play-test with people who've never seen the game are still ahead. The town and the wasteland are planned for later.
 
 There's no release date or packaged download yet. If you'd like to try the farm in the Unreal Editor, the [Windows setup guide](https://github.com/DunderGG/ProjectVestige/blob/main/Docs/Setup.md) walks you through building it.
 
