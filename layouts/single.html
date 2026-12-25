@@ -30,6 +30,25 @@
         <span class="pc-line"></span><span class="pc-line"></span><span class="pc-line"></span>
       </div>
     </div>
+    {{- else if eq $kind "photographs" }}
+    <div class="prints">
+      {{- range $index, $photo := .photos }}
+      {{- $n := add $index 1 }}
+      {{- $front := $.Resources.Get (printf "front-%d.jpg" $n) }}
+      {{- $back := $.Resources.Get (printf "back-%d.jpg" $n) }}
+      <label class="print">
+        <input type="checkbox" aria-label="Show back of photograph {{ $n }}" aria-describedby="photo-{{ $n }}">
+        <span class="print-paper" aria-hidden="true">
+          <img src="{{ $front.RelPermalink }}" loading="lazy" alt="">
+          <img src="{{ $back.RelPermalink }}" loading="lazy" alt="">
+        </span>
+        <span class="print-action" aria-hidden="true"></span>
+        <span id="photo-{{ $n }}" class="print-description">
+          <span>{{ $photo.scene }}</span><span>In pencil, {{ $photo.pencil }}</span>
+        </span>
+      </label>
+      {{- end }}
+    </div>
     {{- else }}
     <div class="inworld-{{ $kind }}">
       {{- with .audio }}
