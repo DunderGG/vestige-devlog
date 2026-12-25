@@ -1,0 +1,71 @@
+{{ $weeks := hugo.Data.growth.weeks }}
+{{ $newest := index $weeks (sub (len $weeks) 1) }}
+{{ $source := printf "%s/tree/%%s/Source/Vestige" site.Params.repo }}
+{{ $data := slice }}
+{{ range $weeks }}
+  {{ $note := index hugo.Data.growth_notes .end }}
+  {{ if not $note }}{{ errorf "Missing growth note for the week ending %s" .end }}{{ end }}
+  {{ $data = $data | append (dict
+    "date" (time.Format "2 January" .shown) "total" .total "folders" .folders
+    "note" $note "source" (printf $source .revision)) }}
+{{ end }}
+<h4>How the game grew</h4>
+<p>This is all the C++ that runs the game, week by week. Pick a week to see what turned up on the farm, or a folder to see how that part grew on its own. <strong>Save</strong> is worth a look, because it got shorter before it got longer.</p>
+<div class="growth" data-growth="{{ $data | jsonify }}" hidden>
+  <div class="growth-head">
+    <h5 data-growth-title></h5>
+    <button type="button" data-growth-all>Show all code</button>
+  </div>
+  <div class="growth-scroll">
+    <div class="growth-plot" role="group" aria-label="Weeks">
+      <div class="growth-lines" aria-hidden="true"></div>
+      {{ range $index, $week := $weeks }}
+        {{ $first := or (eq $index 0) (ne (time.Format "Jan" $week.shown) (time.Format "Jan" (index $weeks (sub $index 1)).shown)) }}
+        <button type="button" data-growth-week>
+          <span class="growth-track" aria-hidden="true"><span class="growth-bar"></span></span>
+          <span class="growth-day" aria-hidden="true">{{ time.Format "2" $week.shown }}{{ if $first }}<small>{{ time.Format "Jan" $week.shown }}</small>{{ end }}</span>
+        </button>
+      {{ end }}
+    </div>
+  </div>
+  <div class="growth-readout">
+    <div aria-live="polite">
+      <p class="growth-count"><strong data-growth-count></strong> <span data-growth-change></span></p>
+      <p data-growth-note></p>
+    </div>
+    <a data-growth-source>Browse that week’s code</a>
+  </div>
+  <div class="growth-parts" role="group" aria-label="Folders">
+    {{ range $name, $lines := $newest.folders }}
+      <button type="button" data-growth-part="{{ $name }}" data-summary="{{ index $.Params.systems (lower $name) }}">
+        <span class="growth-name">{{ $name }}</span>
+        <span class="growth-lines-count"></span>
+        <span class="growth-meter" aria-hidden="true"><span></span></span>
+      </button>
+    {{ end }}
+  </div>
+</div>
+<details>
+  <summary>Every week in a table</summary>
+  <div class="growth-table">
+    <table>
+      <thead><tr><th scope="col">Up to</th><th scope="col">Lines</th><th scope="col">Added</th></tr></thead>
+      <tbody>
+        {{ $before := 0 }}
+        {{ range $week := $weeks }}
+          <tr>
+            <th scope="row"><a href="{{ printf $source $week.revision }}">{{ time.Format "2 January" $week.shown }}</a></th>
+            <td>{{ lang.FormatNumber 0 $week.total }}</td>
+            <td>{{ with $before }}{{ lang.FormatNumber 0 (sub $week.total .) }}{{ else }}–{{ end }}</td>
+          </tr>
+          {{ $before = $week.total }}
+        {{ end }}
+      </tbody>
+    </table>
+  </div>
+</details>
+<details>
+  <summary>How the lines were counted</summary>
+  <p>Every line in the game module’s C++ files counts, comments and blank lines included, as the code stood at the end of each Sunday. The last column stops at {{ time.Format "2 January" $newest.shown }}. Tests, editor tools and Epic’s template code are left out, and so are Blueprints, materials and models. The project began in late October, but until November it was mostly the template.</p>
+  <p>More lines don’t make a better game. They do show where the time went, as long as it went into C++.</p>
+</details>

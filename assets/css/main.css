@@ -1117,6 +1117,131 @@ figcaption { margin-top: 6px; color: var(--muted); font-size: 0.85rem; text-alig
 	.swing-sequence, .switch-track, .switch-track::after { transition-duration: .01ms !important; }
 }
 
+/* The size of the code week by week. Weeks and folders share the chart. */
+.growth {
+	--growth-bar: #3f6f6a;
+	--growth-chosen: #8ad8bf;
+	margin: 12px 0 14px;
+	border: 1px solid #42615b;
+	border-radius: 8px;
+	background: #131e21;
+	overflow: hidden;
+}
+.growth-single { --growth-bar: #7d6742; --growth-chosen: var(--brass); }
+.growth button { color: var(--text); font: inherit; cursor: pointer; }
+.growth button:focus-visible { outline: 2px solid var(--brass); outline-offset: -2px; }
+.growth-head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	padding: 8px 8px 8px 14px;
+	border-bottom: 1px solid #42615b;
+	background: #1c2a2d;
+}
+.growth-head h5 { margin: 0; font-size: 1rem; }
+.growth-head button {
+	min-height: 36px;
+	padding: 4px 12px;
+	border: 1px solid #587b75;
+	border-radius: 5px;
+	background: #131e21;
+	font-size: .82rem;
+}
+.growth-head button:hover { border-color: var(--brass); }
+.growth-head button:disabled { visibility: hidden; }
+.growth-scroll { overflow-x: auto; }
+.growth-plot {
+	--plot-height: 180px;
+	position: relative;
+	display: flex;
+	min-width: max-content;
+	padding: 22px 8px 0 50px;
+}
+.growth-lines { position: absolute; inset: 22px 8px auto 0; height: var(--plot-height); }
+.growth-lines span {
+	position: absolute;
+	inset: auto 0 calc(var(--at) * 100%) 50px;
+	border-top: 1px solid rgba(135, 171, 167, .22);
+	line-height: 0;
+	color: var(--muted);
+	font-size: .7rem;
+	font-variant-numeric: tabular-nums;
+	text-indent: -42px;
+}
+.growth-plot button {
+	position: relative;
+	flex: 1 0 24px;
+	padding: 0;
+	border: 0;
+	background: none;
+}
+.growth-track {
+	display: flex;
+	align-items: flex-end;
+	justify-content: center;
+	height: var(--plot-height);
+	border-bottom: 1px solid #587b75;
+}
+.growth-bar {
+	width: min(64%, 38px);
+	height: calc(var(--at) * 100%);
+	border-radius: 4px 4px 0 0;
+	background: var(--growth-bar);
+}
+.growth-plot button:hover .growth-track { background: rgba(138, 216, 191, .07); }
+.growth-plot button[aria-pressed="true"] .growth-bar { background: var(--growth-chosen); }
+.growth-day { display: block; height: 2.7rem; padding-top: 5px; color: var(--muted); font-size: .8rem; line-height: 1.2; }
+.growth-day small { display: block; font-size: .7rem; }
+.growth-plot button[aria-pressed="true"] .growth-day { color: var(--text); font-weight: 700; }
+.growth-readout {
+	min-height: 9rem;
+	padding: 12px 14px;
+	border-block: 1px solid #42615b;
+	background: #1c2a2d;
+	font-size: .92rem;
+}
+.growth-readout p { margin: 0 0 6px; }
+.growth-count strong { color: var(--growth-chosen); font-size: 1.15rem; }
+.growth-count span { color: var(--muted); }
+.growth-parts { display: grid; grid-template-columns: repeat(auto-fill, minmax(max(7.5rem, 34%), 1fr)); gap: 2px 14px; padding: 8px; }
+.growth-parts button {
+	display: grid;
+	grid-template-columns: 1fr auto;
+	gap: 5px 8px;
+	padding: 7px 8px 8px;
+	border: 1px solid transparent;
+	border-radius: 5px;
+	background: none;
+	font-size: .84rem;
+	line-height: 1.2;
+	text-align: left;
+}
+.growth-parts button:hover { border-color: var(--brass); }
+.growth-parts button[aria-pressed="true"] { border-color: var(--brass); background: #3b3326; font-weight: 700; }
+.growth-lines-count { color: var(--muted); font-variant-numeric: tabular-nums; }
+.growth-meter { grid-column: 1 / -1; height: 5px; border-radius: 3px; background: #22332f; }
+.growth-meter span { display: block; width: calc(var(--at) * 100%); height: 100%; border-radius: inherit; background: #5fa69b; }
+.growth-parts button[aria-pressed="true"] .growth-meter span { background: var(--brass); }
+.growth-table { overflow-x: auto; }
+.growth-table table { border-collapse: collapse; font-size: .9rem; font-variant-numeric: tabular-nums; }
+.growth-table :is(th, td) { padding: 4px 18px 4px 0; text-align: right; }
+.growth-table th:first-child { text-align: left; font-weight: 400; white-space: nowrap; }
+@media (max-width: 480px) {
+	.growth-readout { min-height: 13.5rem; }
+	.growth-parts { gap: 2px 4px; padding: 6px; }
+	.growth-parts button { padding-inline: 6px; font-size: .8rem; }
+}
+@media (prefers-reduced-motion: no-preference) {
+	.growth-bar { transition: height .35s ease-in-out, background .2s; }
+	.growth-meter span { transition: width .35s ease-in-out; }
+}
+@media (forced-colors: active) {
+	.growth-bar, .growth-meter span { background: CanvasText; forced-color-adjust: none; }
+	.growth [aria-pressed="true"] :is(.growth-bar, .growth-meter span) { background: Highlight; }
+	.growth-parts button[aria-pressed="true"] { border-color: Highlight; }
+}
+
 /* A small animated view of the day cycle. */
 .morning-demo {
 	margin: 18px 0 14px;

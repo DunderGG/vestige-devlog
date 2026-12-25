@@ -56,9 +56,10 @@ Use Node.js 20 or later with the game checked out in a sibling folder named `Pro
 
 ```sh
 node tools/architecture.mjs
+node tools/growth.mjs
 ```
 
-The script reads the game repository's current `HEAD` and writes `data/architecture.json`. Check the recorded revision and review the folder summaries and architecture status in `content/technical/index.md`. Preview the page with `hugo server`, then commit the snapshot with the page changes.
+Both scripts read the game repository's current `HEAD`, so check that it has been pushed, or the page's links to the code won't work. The first writes `data/architecture.json`. Check the recorded revision and review the folder summaries and architecture status in `content/technical/index.md`. The second writes `data/growth.json`, the lines of code at the end of each week. Every week needs a line in `data/growth_notes.yaml` saying what arrived on the farm (the build stops without one), and the newest week's line may need changing once the week is over. Preview the page with `hugo server`, then commit the snapshots with the page changes.
 
 Hugo builds the page from the committed snapshot, so a site build requires only Hugo.
 

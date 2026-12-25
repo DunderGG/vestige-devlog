@@ -498,3 +498,90 @@ for (const diagram of document.querySelectorAll('[data-history-diagram]')) {
     button.addEventListener('click', () => showHistoryView(button))
   }
 }
+
+const growth = document.querySelector('[data-growth]')
+if (growth) {
+  const weeks = JSON.parse(growth.dataset.growth)
+  const find = (name) => growth.querySelector(`[data-growth-${name}]`)
+  const weekButtons = [...growth.querySelectorAll('[data-growth-week]')]
+  const partButtons = [...growth.querySelectorAll('[data-growth-part]')]
+  const lines = growth.querySelector('.growth-lines')
+  const number = new Intl.NumberFormat('en-GB')
+  const largestPart = Math.max(...weeks.flatMap((week) => Object.values(week.folders)))
+  let chosenWeek = weeks.length - 1
+  let chosenPart = null
+
+  const count = (index, part) => (part ? weeks[index].folders[part] ?? 0 : weeks[index].total)
+
+  function describeChange(index, part) {
+    if (index === 0) return 'when the count starts'
+    const change = count(index, part) - count(index - 1, part)
+    if (change === 0) return 'no change that week'
+    return `${number.format(Math.abs(change))} ${change > 0 ? 'more' : 'fewer'} than the week before`
+  }
+
+  // The largest round step that still draws at least two lines.
+  function gridStep(top) {
+    const power = 10 ** Math.floor(Math.log10(top))
+    return [5, 2, 1, .5].map((factor) => factor * power).find((step) => top / step >= 2)
+  }
+
+  function drawPlot() {
+    const top = Math.max(...weeks.map((week, index) => count(index, chosenPart)))
+    const step = gridStep(top)
+    lines.replaceChildren()
+    for (let value = step; value <= top; value += step) {
+      const line = document.createElement('span')
+      line.textContent = number.format(value)
+      line.style.setProperty('--at', value / top)
+      lines.append(line)
+    }
+    weekButtons.forEach((button, index) => {
+      button.style.setProperty('--at', count(index, chosenPart) / top)
+      button.setAttribute('aria-pressed', String(index === chosenWeek))
+      button.setAttribute('aria-label', `${weeks[index].date}, ${number.format(count(index, chosenPart))} lines`)
+    })
+  }
+
+  function showGrowth() {
+    const week = weeks[chosenWeek]
+    const partButton = partButtons.find((button) => button.dataset.growthPart === chosenPart)
+    growth.classList.toggle('growth-single', Boolean(chosenPart))
+    drawPlot()
+    find('title').textContent = chosenPart ? `Lines in ${chosenPart}` : 'Lines in the whole game'
+    find('all').disabled = !chosenPart
+    find('count').textContent = `${number.format(count(chosenWeek, chosenPart))} lines`
+    find('change').textContent = `on ${week.date}, ${describeChange(chosenWeek, chosenPart)}`
+    find('note').textContent = partButton ? partButton.dataset.summary : week.note
+    find('source').href = chosenPart && week.folders[chosenPart] ? `${week.source}/${chosenPart}` : week.source
+    for (const button of partButtons) {
+      const size = count(chosenWeek, button.dataset.growthPart)
+      button.setAttribute('aria-pressed', String(button === partButton))
+      button.style.setProperty('--at', size / largestPart)
+      button.querySelector('.growth-lines-count').textContent = number.format(size)
+    }
+  }
+
+  weekButtons.forEach((button, index) => {
+    button.addEventListener('click', () => {
+      chosenWeek = index
+      showGrowth()
+    })
+  })
+  for (const button of partButtons) {
+    button.addEventListener('click', () => {
+      chosenPart = button.dataset.growthPart === chosenPart ? null : button.dataset.growthPart
+      showGrowth()
+    })
+  }
+  find('all').addEventListener('click', () => {
+    partButtons.find((button) => button.dataset.growthPart === chosenPart).focus()
+    chosenPart = null
+    showGrowth()
+  })
+  showGrowth()
+  growth.hidden = false
+  // Once the weeks no longer fit, start at the newest.
+  const scroller = growth.querySelector('.growth-scroll')
+  scroller.scrollLeft = scroller.scrollWidth
+}
