@@ -1,7 +1,6 @@
 ---
 title: "A dashboard for the farm"
 date: 2026-12-25
-draft: true
 covers_until: "2026-12-24 13:21:49 +0100"
 description: "How I built the farm’s enamel dashboard in Unreal, and how the hotbar ended up parked on top of the save message."
 cover: "summer-morning.jpg"
