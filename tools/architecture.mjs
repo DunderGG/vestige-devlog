@@ -1,11 +1,5 @@
-import { execFileSync } from 'node:child_process'
-import { writeFileSync } from 'node:fs'
+import { date, git, revision, root, writeData } from './game.mjs'
 
-const cwd = new URL('../../ProjectVestige/', import.meta.url)
-const git = (...args) => execFileSync('git', args, { cwd, encoding: 'utf8', maxBuffer: 16e6 }).trim()
-const revision = git('rev-parse', 'HEAD')
-const date = git('show', '-s', '--format=%cs', revision)
-const root = 'Source/Vestige/'
 const files = new Set(git('ls-tree', '-r', '--name-only', revision, root).split('\n'))
 const folders = {}
 for (const path of files) {
@@ -33,5 +27,4 @@ function visit(name, path = []) {
 Object.keys(folders).forEach(name => visit(name))
 const edges = Object.values(folders).reduce((sum, folder) => sum + folder.uses.length, 0)
 if (!edges) throw Error('No cross-folder includes found')
-writeFileSync(new URL('../data/architecture.json', import.meta.url),
-  JSON.stringify({ revision, date, edges, folders }, null, 2) + '\n')
+writeData('architecture', { revision, date, edges, folders })

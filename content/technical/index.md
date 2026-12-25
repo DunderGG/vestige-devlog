@@ -2,6 +2,8 @@
 title: "Under the hood"
 description: "Explore the C++ systems behind Project Vestige, from the farm clock to the save file."
 layout: technical
+# The game commit that the page's text was last checked against. Its code links open this commit.
+checked: "e8026661d2c1ba4c74f9068a13c7792c5495d66d"
 build:
   list: never
 systems:
@@ -16,7 +18,7 @@ systems:
   Save: Collects registered records and reads and writes save files.
   Player: Connects player input and movement to the character and player state.
   Audio: Plays ambience, music and voices and applies volume settings.
-  UI: Presents the hotbar, bag, dialogue and settings screens.
+  UI: Presents the hotbar, bag, dialogue, settings and title screens.
   Game: The game mode and controller bring the player and HUD together.
 ---
 

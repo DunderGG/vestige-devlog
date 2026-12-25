@@ -29,7 +29,7 @@
     <p>The bag now registers under <code>Base.Inventory</code>. The key tells the registry whose record it is, and the version lets Inventory tell which layout it was written in. Save writes a collection of those records. A new system can register its own record without teaching Save where to find it or adding a dedicated field to the file.</p>
     <details>
       <summary>What happens when the player changes maps?</summary>
-      <p>The old loader read the file every time a map started. That could turn a trip across the map boundary into a trip back to the last save. Now the file is read when the game starts, and the registry lives on the game instance, which stays alive between maps.</p>
+      <p>The old loader read the file every time a map started. That could turn a trip across the map boundary into a trip back to the last save. Now the file is read when you start playing, and the registry lives on the game instance, which stays alive between maps.</p>
       <p>As the old map closes, the registry takes a snapshot while the old inventory is still around. The new inventory registers under the same key and gets the in-memory record back. The bag arrives with what the player was carrying when they left. <a href="{{ site.Params.repo }}/commit/d98df1d">Save registry commit</a>.</p>
     </details>
   </li>

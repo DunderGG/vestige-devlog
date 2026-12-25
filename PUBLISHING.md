@@ -4,7 +4,7 @@ How posts get from a draft to dunder.gg. For the maintainer and the agents.
 
 ## How a post gets out
 
-1. Once a week, the `vestige-devlog-editor` agent drafts a post from the game's commits since the last one: `content/posts/<date>-<slug>/index.md`, with `draft: true`, plus screenshots in the same folder.
+1. Once a week, the `vestige-devlog-editor` agent drafts a post from the game's commits since the last one: `content/posts/<date>-<slug>/index.md`, with `draft: true`, plus screenshots in the same folder. It also refreshes the technical page (see "Refresh the technical page" below).
 2. The writer checks it for spoilers and lore mistakes (it lists problems, it doesn't rewrite), and the editor fixes them.
 3. You read and edit it. To preview, run `hugo server -D -F` and open http://localhost:1313/vestige/.
 4. To publish, delete the `draft: true` line, commit and push. GitHub Actions builds the site and uploads it to Inleed over FTPS (see the Actions tab; the upload uses `lftp`). A post dated in the future waits until a push after that date.
@@ -52,16 +52,22 @@ Every Friday. The draft is ready by the Wednesday before, so there are two days 
 
 ## Refresh the technical page
 
-Use Node.js 20 or later with the game checked out in a sibling folder named `ProjectVestige`. Run this from the devlog root.
+The `vestige-devlog-editor` does this with every weekly post, so the page and the post go out together. It needs Node.js 20 or later and the game in the sibling folder `ProjectVestige`. From the devlog root:
 
 ```sh
-node tools/architecture.mjs
-node tools/growth.mjs
+node tools/technical.mjs
 ```
 
-Both scripts read the game repository's current `HEAD`, so check that it has been pushed, or the page's links to the code won't work. The first writes `data/architecture.json`. Check the recorded revision and review the folder summaries and architecture status in `content/technical/index.md`. The second writes `data/growth.json`, the lines of code at the end of each week. Every week needs a line in `data/growth_notes.yaml` saying what arrived on the farm (the build stops without one), and the newest week's line may need changing once the week is over. Preview the page with `hugo server`, then commit the snapshots with the page changes.
+It counts everything from the game's `origin/main`, so push the game first if the week's work should show. It does two things:
 
-Hugo builds the page from the committed snapshot, so a site build requires only Hugo.
+- **Numbers:** it rewrites `data/architecture.json` (the folder map), `data/growth.json` (lines of code per week) and `data/tests.json` (test counts). Every week in the growth chart needs a sentence in `data/growth_notes.yaml` saying what arrived on the farm, and the site doesn't build without one. The newest week is counted before it's over, so next time its sentence may need a change too.
+- **Text:** it lists the files the page explains that changed since its text was last checked. Read those changes, correct the text and the line numbers in the code links, then set `checked` in `content/technical/index.md` to the commit it prints. The links open that commit, so they keep pointing at the right lines in between.
+
+If a folder joins the map or changes its job, update its summary in `content/technical/index.md`.
+
+Some things on the page have a date and stay as they are: the benchmarks, the two early changes and the November test counts. Add a benchmark when `Docs/PerformanceBaseline.md` in the game repository has a new run worth showing, and change the voice samples when a voice changes.
+
+Preview the page with `hugo server`. Hugo builds it from the committed files in `data/`, so a site build requires only Hugo.
 
 ## Where things are
 

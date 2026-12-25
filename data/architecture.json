@@ -1,7 +1,7 @@
 {
-  "revision": "25c043704ac434a11116d1b770247e1572900e47",
-  "date": "2026-12-20",
-  "edges": 56,
+  "revision": "e8026661d2c1ba4c74f9068a13c7792c5495d66d",
+  "date": "2026-12-25",
+  "edges": 57,
   "folders": {
     "AbilitySystem": {
       "files": 9,
@@ -10,7 +10,7 @@
       ]
     },
     "Audio": {
-      "files": 13,
+      "files": 15,
       "uses": [
         "Characters",
         "Content",
@@ -30,7 +30,7 @@
       ]
     },
     "Content": {
-      "files": 55,
+      "files": 57,
       "uses": [
         "AbilitySystem",
         "Core"
@@ -52,7 +52,7 @@
       ]
     },
     "Game": {
-      "files": 4,
+      "files": 6,
       "uses": [
         "AbilitySystem",
         "Content",
@@ -109,7 +109,7 @@
       ]
     },
     "UI": {
-      "files": 58,
+      "files": 68,
       "uses": [
         "AbilitySystem",
         "Audio",
@@ -120,6 +120,7 @@
         "Interaction",
         "Inventory",
         "Player",
+        "Save",
         "Time"
       ]
     }

@@ -1,3 +1,4 @@
+{{ $code := printf "%s/blob/%s/Source/Vestige" site.Params.repo $.Params.checked }}
 <p>How do the crops and the sun know it’s morning? The clock sends a day signal to the fields. The sky reads the time for itself.</p>
 <section class="morning-demo" aria-labelledby="morning-demo-title" hidden data-morning-demo data-step="night">
   <div class="morning-demo-head">
@@ -57,14 +58,14 @@
 </section>
 <details class="morning-notes">
   <summary>Can a sprinkler make up for a dry night?</summary>
-  <p>No. Each <a href="{{ site.Params.repo }}/blob/main/Source/Vestige/Farming/FarmTileState.cpp#L116-L136">tile</a>
+  <p>No. Each <a href="{{ $code }}/Farming/FarmTileState.cpp#L148-L168">tile</a>
     checks whether the crop had enough water to grow before it loses water overnight.
     By the time the sprinklers run, that night’s growth is settled.</p>
 </details>
 <details>
   <summary>Why does the include graph point the other way?</summary>
   <p>The event travels from Time to Farming. The code dependency runs from Farming to Time because
-    <a href="{{ site.Params.repo }}/blob/main/Source/Vestige/Farming/FarmFieldSubsystem.cpp#L74">Farming subscribes</a>
+    <a href="{{ $code }}/Farming/FarmFieldSubsystem.cpp#L74">Farming subscribes</a>
     using the clock’s header. The clock can announce a new day without knowing what a field is.
     The sky and clock both live in Time, so that read stays within one folder.</p>
 </details>

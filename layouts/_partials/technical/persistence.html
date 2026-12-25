@@ -1,3 +1,4 @@
+{{ $code := printf "%s/blob/%s/Source/Vestige" site.Params.repo $.Params.checked }}
 <p>One farm save holds a separate record for each system. Follow the bag through a save and the next launch.</p>
 <section class="save-demo" aria-labelledby="save-demo-title" hidden data-save-demo data-step="register">
   <div class="save-demo-head">
@@ -28,13 +29,13 @@
 </section>
 <details>
   <summary>What if the bag contains an unknown item ID?</summary>
-  <p>In this <a href="{{ site.Params.repo }}/blob/main/Source/Vestige/Tests/VestigeInventoryTests.cpp#L219-L227">inventory test</a>, only the seeds exist in the item catalogue.</p>
+  <p>In this <a href="{{ $code }}/Tests/VestigeInventoryTests.cpp#L217-L227">inventory test</a>, only the seeds exist in the item catalogue.</p>
   <ul>
     <li><strong>Slot 0</strong> held three <code>SomeMod.Pumpkin</code> items. The bag skips the whole stack and leaves the slot empty.</li>
     <li><strong>Slot 1</strong> held two <code>Base.Seeds</code> items. Both go back into that slot.</li>
   </ul>
   <p>The bag reports one skipped stack. The player gets a missing-content notice and can keep playing.</p>
 </details>
-<p class="meta">Source · <a href="{{ site.Params.repo }}/blob/main/Source/Vestige/Core/VestigeSaveRegistry.cpp">Save registry</a> ·
-  <a href="{{ site.Params.repo }}/blob/main/Source/Vestige/Save/VestigeSaveSubsystem.cpp">Slot selection and saving</a> ·
-  <a href="{{ site.Params.repo }}/blob/main/Source/Vestige/Inventory/VestigeInventoryComponent.cpp">Bag restoration</a></p>
+<p class="meta">Source · <a href="{{ $code }}/Core/VestigeSaveRegistry.cpp">Save registry</a> ·
+  <a href="{{ $code }}/Save/VestigeSaveSubsystem.cpp">Slot selection and saving</a> ·
+  <a href="{{ $code }}/Inventory/VestigeInventoryComponent.cpp">Bag restoration</a></p>

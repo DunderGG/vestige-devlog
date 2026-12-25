@@ -326,7 +326,7 @@ if (saveDemo) {
       id: 'choose',
       label: 'CHOOSE',
       scene: 'A robot checks two save records and selects the newest readable one.',
-      text: 'On launch, the game checks both slots and picks the newest save it can read. If a slot uses a newer save layout this version does not understand, loading and saving stop so that data is not overwritten.',
+      text: 'The title screen checks both slots, and Continue loads the newest save it can read. If a slot uses a newer save layout this version does not understand, loading and saving stop so that data is not overwritten.',
     },
     {
       id: 'restore',
@@ -420,8 +420,8 @@ if (testConsole) {
     },
     editor: {
       label: 'EDITOR SUITE',
-      total: '1,515',
-      unit: 'test methods · 20 Dec',
+      total: testConsole.dataset.editorTests,
+      unit: `test methods · ${testConsole.dataset.counted}`,
       kicker: 'EDITOR SUITE',
       title: 'The rules get a regular check-up',
       description: 'The CQTest suite puts farming, inventory and the rest of the rules through their paces. A full bag blocks a harvest; a dry crop stops growing. No need to wait for a whole field to grow just to check the rule.',
@@ -429,8 +429,8 @@ if (testConsole) {
     },
     game: {
       label: 'GAME SUITE',
-      total: '70',
-      unit: 'test methods · 20 Dec',
+      total: testConsole.dataset.gameTests,
+      unit: `test methods · ${testConsole.dataset.counted}`,
       kicker: 'GAME UI / INPUT',
       title: 'Does that key reach the right screen?',
       description: 'Some input checks need the actual game UI. These tests run in an off-screen game and send keys through the real input path. Escape still closes the bag, even when a focused slot tries to hog the spotlight.',

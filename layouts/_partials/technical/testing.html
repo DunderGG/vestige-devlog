@@ -1,6 +1,10 @@
+{{ $tests := hugo.Data.tests }}
+{{ $editor := lang.FormatNumber 0 $tests.totals.editor }}
+{{ $game := lang.FormatNumber 0 $tests.totals.game }}
+{{ $counted := time.Format "2 Jan" $tests.date }}
 <p>Testing happens at several levels, from compiling the game to exercising input through its UI. Pick a station to see what each check is for.</p>
 
-<section class="test-console" aria-labelledby="test-console-title" data-test-console hidden>
+<section class="test-console" aria-labelledby="test-console-title" data-test-console data-editor-tests="{{ $editor }}" data-game-tests="{{ $game }}" data-counted="{{ $counted }}" hidden>
   <div class="test-console-head">
     <div class="test-console-mark" aria-hidden="true"><span></span><span></span><span></span></div>
     <div class="test-console-heading">
@@ -9,8 +13,8 @@
     </div>
     <div class="test-console-total">
       <span data-test-total-label>EDITOR SUITE</span>
-      <strong data-test-total>1,515</strong>
-      <small data-test-total-unit>test methods · 20 Dec</small>
+      <strong data-test-total>{{ $editor }}</strong>
+      <small data-test-total-unit>test methods · {{ $counted }}</small>
     </div>
   </div>
 
@@ -39,16 +43,16 @@
   </div>
 </section>
 
-{{/* Count TEST_METHOD declarations under Source/Vestige/Tests by enclosing class.
-     ClientContext goes in Game. Each group uses its largest displayed area as the scale. */}}
+{{/* The two November snapshots are fixed; tools/tests.mjs counts the last column.
+     Each group uses its largest displayed area as the scale. */}}
 {{ $groups := slice
-  (dict "name" "Editor" "total" (slice 394 1149 1515) "max" 116 "rows" (slice
-    (dict "area" "Farming" "counts" (slice 51 98 116) "file" "Farming" "rule" "A full bag blocks harvest but still lets you clear a withered crop.")
-    (dict "area" "Tile state" "counts" (slice 7 43 43) "file" "FarmTileState" "rule" "A dry crop stops growing. Watering soaked soil leaves it unchanged.")
-    (dict "area" "Wallet" "counts" (slice 0 21 20) "file" "VestigeWallet" "rule" "Trying to spend more than you have leaves your balance intact.")))
-  (dict "name" "Game" "total" (slice 0 5 70) "max" 18 "rows" (slice
-    (dict "area" "Bag" "counts" (slice 0 5 5) "file" "VestigeBagInput" "rule" "Tab closes the bag even when a slot has keyboard focus.")
-    (dict "area" "Settings" "counts" (slice 0 0 18) "file" "VestigeSettingsInput" "rule" "Pressing down on the gamepad skips the disabled resolution setting.")))
+  (dict "name" "Editor" "total" (slice 394 1149 $tests.totals.editor) "rows" (slice
+    (dict "area" "Farming" "counts" (slice 51 98) "file" "Farming" "rule" "A full bag blocks harvest but still lets you clear a withered crop.")
+    (dict "area" "Tile state" "counts" (slice 7 43) "file" "FarmTileState" "rule" "A dry crop stops growing. Watering soaked soil leaves it unchanged.")
+    (dict "area" "Wallet" "counts" (slice 0 21) "file" "VestigeWallet" "rule" "Trying to spend more than you have leaves your balance intact.")))
+  (dict "name" "Game" "total" (slice 0 5 $tests.totals.game) "rows" (slice
+    (dict "area" "Bag" "counts" (slice 0 5) "file" "VestigeBagInput" "rule" "Tab closes the bag even when a slot has keyboard focus.")
+    (dict "area" "Settings" "counts" (slice 0 0) "file" "VestigeSettingsInput" "rule" "Pressing down on the gamepad skips the disabled resolution setting.")))
 }}
 <details class="test-history">
   <summary>Browse suite growth and example checks</summary>
@@ -57,14 +61,15 @@
   <table>
     <caption>{{ .name }} run</caption>
     <thead>
-      <tr><th scope="col">Area</th><th scope="col">15 Nov</th><th scope="col">30 Nov</th><th scope="col">20 Dec</th></tr>
+      <tr><th scope="col">Area</th><th scope="col">15 Nov</th><th scope="col">30 Nov</th><th scope="col">{{ $counted }}</th></tr>
     </thead>
     <tbody>
-      {{ $scale := .max }}
+      {{ $scale := 0 }}
+      {{ range .rows }}{{ $scale = math.Max $scale (index $tests.files .file) (math.Max .counts) }}{{ end }}
       {{ range .rows }}
       <tr>
         <th scope="row">{{ .area }}</th>
-        {{ range .counts }}
+        {{ range .counts | append (index $tests.files .file) }}
         <td>{{ . }}<svg aria-hidden="true" width="100%" height="5" style="display:block" viewBox="0 0 {{ $scale }} 5" preserveAspectRatio="none"><rect width="{{ . }}" height="5" fill="currentColor"/></svg></td>
         {{ end }}
       </tr>
@@ -87,7 +92,7 @@
     <p>Browse the snapshots for
       <a href="{{ site.Params.repo }}/tree/0006231087d5459ab01f916cef75de516f7f0465/Source/Vestige/Tests">15 November</a>,
       <a href="{{ site.Params.repo }}/tree/8606d483da6e474358e1beb28d2220613f777e89/Source/Vestige/Tests">30 November</a> and
-      <a href="{{ site.Params.repo }}/tree/d9c97e29a932838f010cfc09ce8fb95a23ca83b9/Source/Vestige/Tests">20 December</a>,
+      <a href="{{ site.Params.repo }}/tree/{{ $tests.revision }}/Source/Vestige/Tests">{{ time.Format "2 January" $tests.date }}</a>,
       or see the <a href="{{ site.Params.repo }}/blob/main/Docs/TestStrategy.md">test strategy</a>
       and <a href="{{ site.Params.repo }}/blob/main/Tools/Verify-Vestige.ps1">run script</a>.</p>
   </details>
