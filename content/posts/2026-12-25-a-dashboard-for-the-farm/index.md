@@ -46,13 +46,13 @@ Unreal lets me cut the frame into nine pieces instead. The four corners keep the
 
 The shipping bin uses the panel as well. Stand in front of it and you can read what your harvest will pay in the morning, so any disappointment can now be dealt with the evening before.
 
-When you're not facing anything in particular, the panel shows field notes: farming tips and small facts about the valley. There are forty of them and each stays up for 45 seconds. You'd have to stand in a field doing nothing for half an hour to read the lot, and I fully expect somebody to do it.
+When you're not facing anything in particular, the panel shows field notes: farming tips and small facts about the valley. Each one stays up for 45 seconds. Right now you'd have to stand in a field doing nothing for about half an hour to read the lot, and I fully expect somebody to do it.
 
 ## Forward, mostly
 
 Then there was the walking. W took the farmer forward, which was correct. A, S and D mostly took the farmer forward as well. Jumping still worked, so you could at least go forward with some enthusiasm.
 
-Unreal has a system for letting players pick their own keys, and it's switched on unless you say otherwise. My game doesn't have that feature, but the system went through the controls anyway and muddled up which key meant which way. I've switched it off. There's also a new test that checks every movement key still goes in its own direction, because apparently left needs supervision.
+Unreal has a system for letting players pick their own keys, and it's switched on unless you say otherwise. My game doesn't have that feature, but the system went through the controls anyway and muddled up which key meant which way. I've switched it off. There's also a new test that checks every movement key still goes in its own direction, because apparently three out of four need supervision.
 
 ## A busy morning
 
@@ -66,4 +66,4 @@ If the coins on the left look a bit low for a farmer who just got paid 250, they
 
 All five messages fit, both at 1920 × 1080 and at 1280 × 800. They also all disappear again after three seconds. I'd still like to know how much of that you'd manage to read over breakfast.
 
-I've also been working on something you'll see before you even start a new game.
+I've also been working on something you'll see before you even start a new game, but more on that in the next post.
