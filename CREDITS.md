@@ -10,6 +10,8 @@ The posts, screenshots and site code are licensed under [CC BY-NC-SA 4.0](https:
 
 ## AI-generated material
 
+- `content/posts/2026-12-25-a-dashboard-for-the-farm/front-*.jpg` and `back-*.jpg` in the same folder depict three fictional photographs and their handwritten backs. The sign in the third photograph uses `Images/ConceptArt/HearthwellMechanical-GMN.jpg` from Project Vestige as a logo reference. Generated with OpenAI image generation on 24 December 2026 at @DunderGG's request and included in the devlog's CC BY-NC-SA 4.0 material.
+
 - `content/technical/caretaker-greeting.mp3`, `content/technical/caretaker-evening.mp3`, and `content/technical/postcard-reading.mp3`: synthetic voice samples generated locally using the Qwen team’s Qwen3-TTS models. The greetings are MP3 exports of processed game lines, and the postcard reading is an MP3 export of a dry reference take.
 - `static/img/technical-till-sequence-clear.png` and `static/img/technical-till-sequence.png`: clear-tile and occupied-tile variants of a four-frame robot tilling illustration, generated with OpenAI image generation on 21 December 2026 at @DunderGG's request. The occupied variant shows the rock on the same tile in all four frames; the tile remains untilled in its final frame. The farm screenshot in `content/posts/2026-11-27-hello-from-the-farm/test-field.jpg` was used as a visual reference. Both illustrations are included in the devlog's CC BY-NC-SA 4.0 material.
 - `static/img/technical-morning-*.png`: three matching night, dawn and evening farm illustrations showing the clock and crop growth through a day, generated with OpenAI image generation on 21 December 2026 at @DunderGG's request. They are included in the devlog's CC BY-NC-SA 4.0 material.
