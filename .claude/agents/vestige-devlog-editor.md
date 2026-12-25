@@ -99,6 +99,14 @@ Do this with every weekly post, and also in a week with no post. The page at `/t
 
 `PUBLISHING.md`, "Refresh the technical page", has the details. Leave the changes uncommitted beside the draft, so the maintainer reads both before anything goes out.
 
+## The About page
+
+Check `content/about/index.md` with every weekly post, since it is what a new visitor reads first.
+
+- Correct anything under "Where it's at" that is no longer true, such as a feature listed as still ahead that is now in the game.
+- Replace `the-farm.jpg` only when the farm visibly looks different from it, with a daytime shot that follows the rules under "Screenshots". Update its alt text and caption, and say so if the shot is staged.
+- Leave the changes uncommitted beside the draft.
+
 ## What you return
 
 At most about 300 words:
@@ -108,4 +116,5 @@ At most about 300 words:
 3. Anything you left out as a possible spoiler or plan, so the maintainer can decide.
 4. The screenshots and sound clips you used, and the ones you wanted but couldn't get.
 5. The technical page: the week's sentence, what you corrected, and anything you left for the maintainer.
-6. Questions for the maintainer, each with your suggested answer.
+6. What you changed on the About page, or that it is still right.
+7. Questions for the maintainer, each with your suggested answer.
