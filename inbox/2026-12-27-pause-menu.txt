@@ -1,2 +1,1 @@
-Escape now stops the clock and opens a small menu, in the same enamel buttons as the title screen.
-Spoiler: Hob, the robot by the farmhouse
+Escape stops the clock and opens a small menu in the title screen's enamel buttons. It now has a way back to the title screen, and one to the desktop.
