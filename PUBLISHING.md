@@ -21,7 +21,7 @@ inworld:
   stamp: "18:20. Haze thinning."
 ```
 
-A transmission or notice can carry a sound clip of the piece read aloud: put the MP3 in the post's folder and add `audio: clip.mp3` to the block; the card shows it on an old field receiver above the text (the build stops if the file is missing or isn't MP3). Name the file for what it is (`late-transmission.mp3`), never for the voice. Morrow's clips are made with her locked voice profile in the game repository (`Tools/voice_lines.py`, `Docs/VoiceActing.md` section 17), with any radio sound added at export.
+A transmission or notice can carry a sound clip of the piece read aloud: put the MP3 in the post's folder and add `audio: clip.mp3` to the block; the card shows it on an old field receiver above the text (the build stops if the file is missing or isn't MP3). Name the file for what it is (`late-transmission.mp3`), never for the voice. Clips for an unnamed speaker are made with their locked voice profile in the game repository (`Tools/voice_lines.py`, `Docs/VoiceActing.md` section 17), with any radio sound added at export.
 
 Use `service-tag` for an equipment inspection tag. Put the equipment name first and the stamped result last, each as a separate bold paragraph. In a `form`, **bold** marks typed-in blanks and *italics* marks pencil.
 
