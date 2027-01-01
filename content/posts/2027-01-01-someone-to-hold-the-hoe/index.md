@@ -1,7 +1,6 @@
 ---
 title: "Someone to hold the hoe"
 date: 2027-01-01
-draft: true
 covers_until: "2027-01-01 01:11:38 +0100"
 description: "The farmer finally has a face, and a ponytail that no longer grows when you run in circles."
 cover: "farmer.jpg"
