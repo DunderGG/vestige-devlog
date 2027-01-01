@@ -367,39 +367,69 @@ figcaption { margin-top: 6px; color: var(--muted); font-size: 0.85rem; text-alig
 	color: rgba(47, 79, 75, 0.85);
 }
 
-/* kind: kitchen-printout. A kitchen machine's record on continuous printer paper: white with pale blue bands, one per
-   entry, feed holes down both sides that show the page behind, and violet ink that gets paler with every loaf. */
+/* kind: kitchen-printout. A kitchen machine's record on continuous printer paper, after decades in a drawer: banded white
+   and pale blue gone yellow at the edges, feed holes down both sides that show the page behind, two folds, a torn end,
+   a plum stain and violet ink that gets paler with every entry. */
 .inworld-kitchen-printout {
 	--holes: radial-gradient(circle 4px at 12px 50%, transparent 92%, #000) 0 0 / 100% 22px;
 	--holes-right: radial-gradient(circle 4px at calc(100% - 12px) 50%, transparent 92%, #000) 0 0 / 100% 22px;
 	--tear-top: radial-gradient(circle 2px at 50% 0, transparent 92%, #000) 0 0 / 7px 100%;
-	--tear-bottom: radial-gradient(circle 2px at 50% 100%, transparent 92%, #000) 0 0 / 7px 100%;
+	position: relative;
 	max-width: 470px;
 	margin: 0 auto;
 	padding: 26px 24px 0;
-	background: #fbfbfd;
-	-webkit-mask: var(--holes), var(--holes-right), var(--tear-top), var(--tear-bottom);
+	background: #f5f2e7 url("../img/paper-postcard.jpg") 0 0 / 512px 512px;
+	background-blend-mode: multiply;
+	-webkit-mask: var(--holes), var(--holes-right), var(--tear-top);
 	-webkit-mask-composite: source-in;
-	mask: var(--holes), var(--holes-right), var(--tear-top), var(--tear-bottom);
+	mask: var(--holes), var(--holes-right), var(--tear-top);
 	mask-composite: intersect;
-	color: #4a2f8f;
+	/* Torn off by hand at the bottom, one strip of holes partly gone and a corner missing. */
+	clip-path: polygon(0 0, 91% 0, 94% 1.2%, 97% 1.6%, 100% 3.4%, 100% 57%, 97.6% 58%, 96.4% 60.5%, 96.9% 64%, 95.9% 67%, 97.4% 69.5%, 100% 70.3%, 100% 93.5%, 95% 94.6%, 90% 94%, 83% 95.8%, 76% 95.2%, 69% 97%, 60% 96.3%, 52% 97.9%, 43% 97.3%, 35% 98.8%, 26% 98%, 17% 99.4%, 8% 98.9%, 0 100%);
+	color: #35265f;
 	font: 0.92rem/1.55 "Lucida Console", Consolas, "Courier New", monospace;
 }
+/* The years, over paper and ink alike: blotches, yellowed edges, two folds, a ring from a cup and a plum stain. */
+.inworld-kitchen-printout::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	pointer-events: none;
+	mix-blend-mode: multiply;
+	background:
+		linear-gradient(180deg, transparent 33.1%, rgba(95, 70, 35, 0.1) 33.5%, rgba(95, 70, 35, 0.34) 33.7%, rgba(95, 70, 35, 0.06) 33.95%, transparent 35.5%),
+		linear-gradient(180deg, transparent 66.6%, rgba(95, 70, 35, 0.1) 67%, rgba(95, 70, 35, 0.32) 67.2%, rgba(95, 70, 35, 0.06) 67.45%, transparent 69%),
+		radial-gradient(circle at 83% 15%, transparent 37px, rgba(120, 80, 35, 0.34) 39px, rgba(120, 80, 35, 0.14) 42px, transparent 45px),
+		radial-gradient(ellipse 30px 23px at 24% calc(100% - 62px), rgba(112, 38, 70, 0.42), rgba(112, 38, 70, 0.3) 78%, rgba(90, 25, 55, 0.5) 92%, transparent),
+		radial-gradient(circle 5px at calc(24% + 50px) calc(100% - 42px), rgba(112, 38, 70, 0.45) 80%, transparent),
+		radial-gradient(circle 3px at calc(24% + 62px) calc(100% - 68px), rgba(112, 38, 70, 0.4) 80%, transparent),
+		linear-gradient(90deg, rgba(150, 105, 45, 0.42), transparent 13%, transparent 88%, rgba(150, 105, 45, 0.46)),
+		linear-gradient(180deg, rgba(150, 105, 45, 0.4), transparent 9%, transparent 84%, rgba(150, 105, 45, 0.45));
+}
+.inworld-kitchen-printout::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	pointer-events: none;
+	background: url("../img/paper-blotch.svg") 0 0 / 560px 620px;
+	opacity: 0.3;
+}
+.inworld-kitchen-printout > * { position: relative; }
 /* The lines where the strips with the holes tear off, and the blank paper that runs on below the last entry. */
-.inworld-kitchen-printout .inworld-text { border-inline: 1px dashed #b9bfd0; }
+.inworld-kitchen-printout .inworld-text { border-inline: 1px dashed #b3ab97; }
 .inworld-kitchen-printout .inworld-stamp {
 	margin: 0;
-	padding: 14px 16px 88px;
-	border-inline: 1px dashed #b9bfd0;
-	background: linear-gradient(0deg, #fbfbfd 0 37px, #dfe9f6 37px 74px, transparent 74px);
-	color: #5d4799;
+	padding: 14px 16px 96px;
+	border-inline: 1px dashed #b3ab97;
+	background: linear-gradient(0deg, transparent 0 41px, rgba(150, 185, 205, 0.36) 41px 78px, transparent 78px);
+	color: #3f306a;
 	font-size: 0.76rem;
 }
 .inworld-kitchen-printout .inworld-text p { margin: 0; padding: 12px 16px; }
-.inworld-kitchen-printout .inworld-text p:nth-child(even) { background: #dfe9f6; }
-.inworld-kitchen-printout .inworld-text p:nth-child(4) { color: #553c97; }
-.inworld-kitchen-printout .inworld-text p:nth-child(5) { color: #614a9f; }
-.inworld-kitchen-printout .inworld-text p:nth-child(6) { color: #6a54a6; }
+.inworld-kitchen-printout .inworld-text p:nth-child(even) { background: rgba(150, 185, 205, 0.36); }
+.inworld-kitchen-printout .inworld-text p:nth-child(4) { color: #3a2b65; }
+.inworld-kitchen-printout .inworld-text p:nth-child(5) { color: #3f306a; }
+.inworld-kitchen-printout .inworld-text p:nth-child(6) { color: #44356f; }
 
 /* A field receiver around a sound clip (layouts/_partials/radio.html, assets/js/radio.js).
    Teal-painted steel, a brass tuning dial whose needle shows how far the clip has played,
