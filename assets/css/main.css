@@ -367,6 +367,40 @@ figcaption { margin-top: 6px; color: var(--muted); font-size: 0.85rem; text-alig
 	color: rgba(47, 79, 75, 0.85);
 }
 
+/* kind: kitchen-printout. A kitchen machine's record on continuous printer paper: white with pale blue bands, one per
+   entry, feed holes down both sides that show the page behind, and violet ink that gets paler with every loaf. */
+.inworld-kitchen-printout {
+	--holes: radial-gradient(circle 4px at 12px 50%, transparent 92%, #000) 0 0 / 100% 22px;
+	--holes-right: radial-gradient(circle 4px at calc(100% - 12px) 50%, transparent 92%, #000) 0 0 / 100% 22px;
+	--tear-top: radial-gradient(circle 2px at 50% 0, transparent 92%, #000) 0 0 / 7px 100%;
+	--tear-bottom: radial-gradient(circle 2px at 50% 100%, transparent 92%, #000) 0 0 / 7px 100%;
+	max-width: 470px;
+	margin: 0 auto;
+	padding: 26px 24px 0;
+	background: #fbfbfd;
+	-webkit-mask: var(--holes), var(--holes-right), var(--tear-top), var(--tear-bottom);
+	-webkit-mask-composite: source-in;
+	mask: var(--holes), var(--holes-right), var(--tear-top), var(--tear-bottom);
+	mask-composite: intersect;
+	color: #4a2f8f;
+	font: 0.92rem/1.55 "Lucida Console", Consolas, "Courier New", monospace;
+}
+/* The lines where the strips with the holes tear off, and the blank paper that runs on below the last entry. */
+.inworld-kitchen-printout .inworld-text { border-inline: 1px dashed #b9bfd0; }
+.inworld-kitchen-printout .inworld-stamp {
+	margin: 0;
+	padding: 14px 16px 88px;
+	border-inline: 1px dashed #b9bfd0;
+	background: linear-gradient(0deg, #fbfbfd 0 37px, #dfe9f6 37px 74px, transparent 74px);
+	color: #5d4799;
+	font-size: 0.76rem;
+}
+.inworld-kitchen-printout .inworld-text p { margin: 0; padding: 12px 16px; }
+.inworld-kitchen-printout .inworld-text p:nth-child(even) { background: #dfe9f6; }
+.inworld-kitchen-printout .inworld-text p:nth-child(4) { color: #553c97; }
+.inworld-kitchen-printout .inworld-text p:nth-child(5) { color: #614a9f; }
+.inworld-kitchen-printout .inworld-text p:nth-child(6) { color: #6a54a6; }
+
 /* A field receiver around a sound clip (layouts/_partials/radio.html, assets/js/radio.js).
    Teal-painted steel, a brass tuning dial whose needle shows how far the clip has played,
    a push button and a lamp that warms up while it plays. */
