@@ -1,7 +1,7 @@
 {
-  "revision": "e8026661d2c1ba4c74f9068a13c7792c5495d66d",
-  "date": "2026-12-25",
-  "edges": 57,
+  "revision": "1da5c9e635ac88330a4ed7726fc316f837f041c6",
+  "date": "2027-01-01",
+  "edges": 58,
   "folders": {
     "AbilitySystem": {
       "files": 9,
@@ -10,7 +10,7 @@
       ]
     },
     "Audio": {
-      "files": 15,
+      "files": 21,
       "uses": [
         "Characters",
         "Content",
@@ -67,7 +67,8 @@
     "Interaction": {
       "files": 6,
       "uses": [
-        "AbilitySystem"
+        "AbilitySystem",
+        "Core"
       ]
     },
     "Inventory": {
@@ -109,7 +110,7 @@
       ]
     },
     "UI": {
-      "files": 68,
+      "files": 83,
       "uses": [
         "AbilitySystem",
         "Audio",

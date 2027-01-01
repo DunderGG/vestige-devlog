@@ -3,7 +3,7 @@ title: "Under the hood"
 description: "Explore the C++ systems behind Project Vestige, from the farm clock to the save file."
 layout: technical
 # The game commit that the page's text was last checked against. Its code links open this commit.
-checked: "e8026661d2c1ba4c74f9068a13c7792c5495d66d"
+checked: "1da5c9e635ac88330a4ed7726fc316f837f041c6"
 build:
   list: never
 systems:
@@ -26,4 +26,4 @@ systems:
 
 The game runs in one Unreal module, **Vestige**. Editor tools live in **VestigeEditor**. Inside the game module, the architecture test reads C++ includes. Each folder declares which other folders it can include directly. The test rejects undeclared includes and checks the declarations for cycles. Inventory and Time can both use Content. Neither can include the other, and a dependency of Content does not automatically become available to them.
 
-Every folder can use its own headers and Core. Interaction can include Core, for example, but in this snapshot its only direct dependency is AbilitySystem. That explains the missing arrow from Interaction to Core.
+Every folder can use its own headers and Core. An arrow shows up only when a folder really includes another one. Interaction was allowed to use Core long before it did, so its arrow to Core is a recent one.

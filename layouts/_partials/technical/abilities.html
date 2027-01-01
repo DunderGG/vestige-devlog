@@ -34,8 +34,8 @@
   <ol class="tech-flow">
   <li>
     <strong>Press the tool button</strong>
-    With the hoe in hand, the <a href="{{ $code }}/Player/VestigePlayerCharacter.cpp#L230">character</a>
-    passes the press to the <a href="{{ $code }}/Farming/FarmingComponent.cpp#L131">farming component</a>.
+    With the hoe in hand, the <a href="{{ $code }}/Player/VestigePlayerCharacter.cpp#L248">character</a>
+    passes the press to the <a href="{{ $code }}/Farming/FarmingComponent.cpp#L132">farming component</a>.
     It asks Unreal’s ability system to activate the hoe’s tilling ability.
   </li>
   <li>
@@ -43,14 +43,14 @@
     The hoe needs an unoccupied tile of grass.
     <details>
       <summary>What if the soil is already tilled?</summary>
-      <p>The <a href="{{ $code }}/Farming/FarmTileState.h#L152">tile check</a>
+      <p>The <a href="{{ $code }}/Farming/FarmTileState.h#L155">tile check</a>
       stops the swing before it starts. You spend no stamina. Keep the button down and the ability tries again when your target changes.</p>
     </details>
   </li>
   <li>
     <strong>Lock in the tile and swing time</strong>
     Turning mid-swing won’t move the hit. With zero stamina you can still swing, but the
-    <a href="{{ $code }}/Farming/VestigeGameplayAbility_UseTool.h#L206">default duration doubles</a>.
+    <a href="{{ $code }}/Farming/VestigeGameplayAbility_UseTool.h#L236">default duration doubles</a>.
     A swing that spends your last point still runs at full speed.
   </li>
   <li>
@@ -63,6 +63,7 @@
     <strong>Pay for the change</strong>
     Only after the field changes does the <a href="{{ $code }}/Farming/VestigeGameplayAbility_UseTool.cpp">tool ability</a>
     apply the hoe’s stamina cost through a Gameplay Effect. Hold the button through the end of the swing to try again.
+    Press it at another tile mid-swing and the ability remembers that one press, then works that tile next.
   </li>
 </ol>
 </details>

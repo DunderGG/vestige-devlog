@@ -160,23 +160,44 @@
     },
     {
       "end": "2026-12-27",
-      "shown": "2026-12-25",
-      "revision": "e8026661d2c1ba4c74f9068a13c7792c5495d66d",
-      "total": 33802,
+      "shown": "2026-12-27",
+      "revision": "a4d25f2b337a2e099b5f61e38cd1b517295f8c82",
+      "total": 35638,
       "folders": {
-        "AbilitySystem": 840,
+        "AbilitySystem": 846,
         "Audio": 1346,
         "Characters": 1951,
-        "Content": 4016,
+        "Content": 4024,
         "Core": 1544,
-        "Farming": 8014,
+        "Farming": 8248,
         "Game": 391,
-        "Interaction": 474,
+        "Interaction": 532,
         "Inventory": 1426,
-        "Player": 1863,
-        "Save": 828,
+        "Player": 1997,
+        "Save": 912,
         "Time": 1346,
-        "UI": 9763
+        "UI": 11075
+      }
+    },
+    {
+      "end": "2027-01-03",
+      "shown": "2027-01-01",
+      "revision": "1da5c9e635ac88330a4ed7726fc316f837f041c6",
+      "total": 36422,
+      "folders": {
+        "AbilitySystem": 846,
+        "Audio": 1734,
+        "Characters": 1951,
+        "Content": 4024,
+        "Core": 1544,
+        "Farming": 8258,
+        "Game": 391,
+        "Interaction": 532,
+        "Inventory": 1426,
+        "Player": 1997,
+        "Save": 912,
+        "Time": 1346,
+        "UI": 11461
       }
     }
   ]
