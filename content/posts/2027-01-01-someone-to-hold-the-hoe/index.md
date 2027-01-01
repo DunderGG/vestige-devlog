@@ -30,7 +30,7 @@ Nothing in the setup told the strands to stay the length they were, and they fel
 
 ![The farmer facing the camera, turned slightly to one side, with a high blonde ponytail, a dark top and shorts, holding a mended hoe beside a field of young crops](farmer.jpg "The farmer, the hoe and the ponytail, at its proper length. The round trees and the orange fence are stand-ins.")
 
-This is the first of the farmers you'll be able to choose from. A man is planned too. The body started as a free model from Microsoft's [Rocketbox library](https://github.com/microsoft/Microsoft-Rocketbox) and was reshaped from there. The head follows a character sheet, and the hair is made of actual strands.
+This is the first of the farmers you'll be able to choose from. A man is planned too. The body started as a free model from Microsoft's [Rocketbox library](https://github.com/microsoft/Microsoft-Rocketbox), and the head as Google's free [GNM head model](https://github.com/google/GNM). Both were reshaped to match a character sheet, and the hair is made of actual strands.
 
 Until yesterday the farmer was the grey mannequin that comes with Unreal, and the walk is still borrowed from it. There's also a thin gap between the lips and a few pale specks along the hairline, and now that I've told you, you'll see them too.
 
