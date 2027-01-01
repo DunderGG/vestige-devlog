@@ -5,6 +5,7 @@ How posts get from a draft to dunder.gg. For the maintainer and the agents.
 ## How a post gets out
 
 1. Once a week, the `vestige-devlog-editor` agent drafts a post from the game's commits since the last one: `content/posts/<date>-<slug>/index.md`, with `draft: true`, plus screenshots in the same folder. It also refreshes the technical page (see "Refresh the technical page" below) and checks that the About page is still true.
+   A post takes about three topics; the rest go into [`TOPICS.md`](TOPICS.md) for a slow week.
 2. The writer checks it for spoilers and lore mistakes (it lists problems, it doesn't rewrite), and the editor fixes them.
 3. You read and edit it. To preview, run `hugo server -D -F` and open http://localhost:1313/vestige/.
 4. To publish, delete the `draft: true` line, commit and push. GitHub Actions builds the site and uploads it to Inleed over FTPS (see the Actions tab; the upload uses `lftp`). A post dated in the future waits until a push after that date.
@@ -14,7 +15,7 @@ In-world pieces: every post (never announced as a series) ends with a short piec
 ```yaml
 inworld:
   voice: who-wrote-it  # never shown on the site, see below
-  kind: postcard  # postcard by default. Also supports notice, service-tag, form, and transmission.
+  kind: postcard  # postcard by default. Also supports notice, service-tag, form, transmission, photographs and kitchen-printout.
   header: "A postcard with no address, held at the post office for collection."
   text: |
     A few short lines, in Markdown.
@@ -25,9 +26,11 @@ A transmission or notice can carry a sound clip of the piece read aloud: put the
 
 Use `service-tag` for an equipment inspection tag. Put the equipment name first and the stamped result last, each as a separate bold paragraph. In a `form`, **bold** marks typed-in blanks and *italics* marks pencil.
 
-For `stamp`, use a 24-hour time and the weather on a postcard or a transmission. On a notice, form or service tag, use a short printed line such as a page number or print code.
+Use `kitchen-printout` for a kitchen machine's record on banded printer paper: a **bold** first line as the heading, then one short entry per paragraph, each on its own band.
 
-The `header` is a short in-world description of what the piece is, with no label saying it is fiction: the card styling under the sign-off already sets it apart. The devlog editor never writes these. The writer (`../ProjectVestige/.claude/agents/vestige-writer.md`) writes each one under the rules in `../ProjectVestige/Docs/Spoilers/Devlog.md`, and you approve each piece before it goes out. The voice changes from post to post: unsigned postcards, old ads, notices, short intercepted transmissions, and characters the game already shows. A piece never names or introduces anyone a player hasn't met yet; an unseen writer or speaker stays unnamed and unexplained. Without the field, nothing is shown.
+For `stamp`, use a 24-hour time and the weather on a postcard or a transmission. On a notice, form, service tag or printout, use a short printed line such as a page number or print code.
+
+The `header` is a short in-world description of what the piece is, with no label saying it is fiction: the card styling under the sign-off already sets it apart. The devlog editor never writes these. The writer (`../ProjectVestige/.claude/agents/vestige-writer.md`) writes each one under the rules in `../ProjectVestige/Docs/Spoilers/Devlog.md`, and you approve each piece before it goes out. A piece never looks like an earlier one: look at all the earlier posts, and bring a `kind` back only with paper, colours and layout that are clearly different at a glance. The best ones tell of something that was and is no longer, written by or for one of the characters or made by one of the world's companies. The voice changes from post to post: unsigned postcards, old ads, notices, short intercepted transmissions, and characters the game already shows. A piece never names or introduces anyone a player hasn't met yet; an unseen writer or speaker stays unnamed and unexplained. Without the field, nothing is shown.
 
 The `voice` says who wrote the piece: the character's name in lower case, or, for a printed piece with no character behind it, the brand or source that printed it (`sure-sprout`). It is for you and the agents only, to keep each voice consistent and to make sure two posts in a row don't share one. The writer sets it and reads that voice's sheet before writing: a character's in `../ProjectVestige/Docs/Spoilers/Characters/`, a brand's in `../ProjectVestige/Docs/Spoilers/Brands.md`. A brand gets its entry there before its first piece. No layout reads it, so it is never on the site, in the RSS feed or in the page metadata (checked on 2026-11-28 by building with and without it: the output was identical). It is visible on GitHub, since this repository is public; the sheets it points to are public in the game repository too. To list the pieces by voice, run this in the repository folder (PowerShell):
 
@@ -43,7 +46,7 @@ Sound clips: drop an MP3 in the post's folder and write `{{< audio src="clip.mp3
 
 ## When posts go out
 
-Every Friday. The draft is ready by the Wednesday before, so there are two days to read it and approve the in-world piece. A post is dated its Friday, and its `covers_until` is the last game commit it covers, so the next draft starts from there. If a week has nothing a player would notice, skip it rather than pad it; the next post just covers two weeks.
+Every Friday. The draft is ready by the Wednesday before, so there are two days to read it and approve the in-world piece. A post is dated its Friday, and its `covers_until` is the last game commit it covers, so the next draft starts from there. If a week has little a player would notice, take a topic or two from [`TOPICS.md`](TOPICS.md), after checking that its facts and pictures are still true. If there is nothing worth telling there either, skip the week rather than pad it; the next post just covers two weeks.
 
 ## Setup (once)
 
@@ -75,6 +78,7 @@ Preview the page with `hugo server`. Hugo builds it from the committed files in 
 |---|---|
 | `content/posts/` | The posts, one folder each |
 | `layouts/`, `assets/css/main.css`, `assets/img/` | The page layout, style and background |
+| `TOPICS.md` | Topics kept for a slow week; not part of the site |
 | `content/about/` | The "About the game" page |
 | `.github/workflows/deploy.yml` | Build and upload |
 | `.claude/agents/` | The devlog editor and promoter agents |
