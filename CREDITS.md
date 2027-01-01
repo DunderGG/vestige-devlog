@@ -32,4 +32,4 @@ Every piece of third-party material in the repository is listed here with its so
 
 For both paper textures, the colour map was combined with the normal map's shading and turned into a light, warm detail map that the stylesheet multiplies over the paper colour.
 
-Drawn for the devlog, not third-party: the background `assets/img/bg-dawn.svg` and the age stains `static/img/paper-blotch.svg` (an SVG noise filter).
+Drawn for the devlog, not third-party: the background `assets/img/bg-dawn.svg`, the age stains `static/img/paper-blotch.svg` (an SVG noise filter), and the coffee ring and plum stain on the kitchen printout, `static/img/coffee-ring.png` and `static/img/plum-stain.png` (drawn by `tools/stains.py`).

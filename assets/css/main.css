@@ -389,7 +389,8 @@ figcaption { margin-top: 6px; color: var(--muted); font-size: 0.85rem; text-alig
 	color: #35265f;
 	font: 0.92rem/1.55 "Lucida Console", Consolas, "Courier New", monospace;
 }
-/* The years, over paper and ink alike: blotches, yellowed edges, two folds, a ring from a cup and a plum stain. */
+/* The years, over paper and ink alike: blotches, yellowed edges, two folds, a ring from a cup and a plum stain
+   (tools/stains.py). The ring is as wide as a cup's foot would be on paper with holes half an inch apart. */
 .inworld-kitchen-printout::after {
 	content: "";
 	position: absolute;
@@ -399,10 +400,8 @@ figcaption { margin-top: 6px; color: var(--muted); font-size: 0.85rem; text-alig
 	background:
 		linear-gradient(180deg, transparent 33.1%, rgba(95, 70, 35, 0.1) 33.5%, rgba(95, 70, 35, 0.34) 33.7%, rgba(95, 70, 35, 0.06) 33.95%, transparent 35.5%),
 		linear-gradient(180deg, transparent 66.6%, rgba(95, 70, 35, 0.1) 67%, rgba(95, 70, 35, 0.32) 67.2%, rgba(95, 70, 35, 0.06) 67.45%, transparent 69%),
-		radial-gradient(circle at 83% 15%, transparent 37px, rgba(120, 80, 35, 0.34) 39px, rgba(120, 80, 35, 0.14) 42px, transparent 45px),
-		radial-gradient(ellipse 30px 23px at 24% calc(100% - 62px), rgba(112, 38, 70, 0.42), rgba(112, 38, 70, 0.3) 78%, rgba(90, 25, 55, 0.5) 92%, transparent),
-		radial-gradient(circle 5px at calc(24% + 50px) calc(100% - 42px), rgba(112, 38, 70, 0.45) 80%, transparent),
-		radial-gradient(circle 3px at calc(24% + 62px) calc(100% - 68px), rgba(112, 38, 70, 0.4) 80%, transparent),
+		url("../img/coffee-ring.png") calc(100% + 34px) 74px / 150px 150px no-repeat,
+		url("../img/plum-stain.png") 12% calc(100% - 14px) / 104px 104px no-repeat,
 		linear-gradient(90deg, rgba(150, 105, 45, 0.42), transparent 13%, transparent 88%, rgba(150, 105, 45, 0.46)),
 		linear-gradient(180deg, rgba(150, 105, 45, 0.4), transparent 9%, transparent 84%, rgba(150, 105, 45, 0.45));
 }
